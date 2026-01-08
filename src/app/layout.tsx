@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navigation } from "@/layout/Navigation";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+
 
 // ✅ Google Fonts
 const geistSans = Geist({
@@ -22,7 +21,7 @@ export const metadata: Metadata = {
 
   title: {
     default:
-      "Vaishi Handmade Creations – Phone Charms, Crochet Bags & Hair Accessories",
+      "Vaishi Handmade Creations – Charms, Earrings & Accessories ",
     template: "%s | Vaishi Handmade Creations",
   },
 
@@ -125,12 +124,6 @@ export default function RootLayout({
       >
         <Navigation />
         <main className="pt-20">{children}</main>
-
-        {/* ✅ Vercel Analytics */}
-        <Analytics />
-
-        {/* ✅ Vercel Speed Insights */}
-        <SpeedInsights />
       </body>
     </html>
   );

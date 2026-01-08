@@ -208,8 +208,9 @@ export default function HomePage() {
                           alt={poster.title}
                           width={400}
                           height={300}
+                          quality={75}
                           loading={index === 0 ? "eager" : "lazy"}
-                          sizes="(max-width: 768px) 90vw, (max-width: 1024px) 50vw, 33vw"
+                          sizes="(max-width: 768px) 300px, (max-width: 1024px) 400px, 500px"
                           className="w-full h-full max-h-64 object-contain drop-shadow-2xl"
                         />
                       </div>
@@ -304,9 +305,10 @@ export default function HomePage() {
                             src={thumb as string}
                             alt="thumb"
                             fill
+                            quality={60}
                             sizes="32px"
                             className="object-cover"
-                            loading={index === 0 ? "eager" : "lazy"}
+                            loading="lazy"
                           />
                         </div>
                       ))}
@@ -484,9 +486,11 @@ export default function HomePage() {
                       <Image
                         src={item.image}
                         alt={item.title}
-                        width={400}
-                        height={400}
+                        width={300}
+                        height={300}
+                        quality={75}
                         loading={index === 0 ? "eager" : "lazy"}
+                        sizes="(max-width: 768px) 250px, 300px"
                         className="max-h-[240px] w-auto object-contain drop-shadow-md"
                       />
                     </div>
