@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Contactpage } from "@/components/Contactpage";
-import Footerpage from "@/components/Footerpage";
 
 export const metadata: Metadata = {
   title: "Contact Us – Vaishi Handmade Creations",
@@ -43,9 +42,8 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   return (
-    <div className="bg-pink-50">
+    <main>
       <Contactpage />
-      <Footerpage />
-    </div>
+    </main>
   );
 }

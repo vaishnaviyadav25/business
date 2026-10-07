@@ -15,26 +15,26 @@ import { useRouter } from "next/navigation";
 const Webservices = () => {
   const router = useRouter();
 
-  // Minimal pink aesthetic
-  const primaryColor = "#D6336C"; // deep pink
-  const accentColor = "#FFC1E3"; // soft pink highlight
-  const backgroundColor = "#FFF0F6"; // light pink background
+  // Minimal aesthetic palette
+  const primaryColor = "#132E27"; // dark forest green
+  const accentColor = "#C59B4E"; // gold accent
+  const backgroundColor = "#FAF5ED"; // warm cream background
 
   const services = [
     {
-      icon: <Laptop sx={{ fontSize: 40, color: primaryColor }} />,
+      icon: <Laptop sx={{ fontSize: 40, color: accentColor }} />,
       title: "Portfolio & Business Websites",
       description:
         "Launch a beautiful, responsive website that showcases your story and creativity.",
     },
     {
-      icon: <Store sx={{ fontSize: 40, color: primaryColor }} />,
+      icon: <Store sx={{ fontSize: 40, color: accentColor }} />,
       title: "E-Commerce Store Setup",
       description:
         "Start selling online with a clean, modern store designed to boost your brand.",
     },
     {
-      icon: <TrendingUp sx={{ fontSize: 40, color: primaryColor }} />,
+      icon: <TrendingUp sx={{ fontSize: 40, color: accentColor }} />,
       title: "SEO & Digital Presence",
       description:
         "Enhance your online visibility with smart SEO, analytics, and social media setup.",
@@ -62,7 +62,7 @@ const Webservices = () => {
             fontWeight: 700,
             color: primaryColor,
             mb: 1,
-            fontFamily: "'Poppins', sans-serif",
+            fontFamily: "var(--font-playfair), 'Playfair Display', serif",
           }}
         >
           Vaishi Web Studio
@@ -101,12 +101,13 @@ const Webservices = () => {
             <Card
               sx={{
                 borderRadius: 3,
-                boxShadow: "0 4px 12px rgba(214, 51, 108, 0.12)",
+                boxShadow: "0 4px 12px rgba(19, 46, 39, 0.08)",
                 backgroundColor: "#fff",
+                border: "1px solid #E8DFC8",
                 width: { xs: 260, sm: 280 },
                 "&:hover": {
                   transform: "translateY(-6px)",
-                  boxShadow: "0 6px 20px rgba(214, 51, 108, 0.2)",
+                  boxShadow: "0 6px 20px rgba(19, 46, 39, 0.15)",
                   transition: "0.3s",
                 },
               }}
@@ -119,7 +120,7 @@ const Webservices = () => {
                     fontWeight: 600,
                     color: primaryColor,
                     mb: 1,
-                    fontFamily: "'Poppins', sans-serif",
+                    fontFamily: "var(--font-playfair), 'Playfair Display', serif",
                   }}
                 >
                   {service.title}
@@ -146,18 +147,18 @@ const Webservices = () => {
           variant="contained"
           onClick={() => router.push("/contact")}
           sx={{
-            backgroundColor: primaryColor,
+            backgroundColor: "#16342E",
             color: "#fff",
             px: 5,
             py: 1.5,
             fontWeight: 600,
             borderRadius: "30px",
-            fontFamily: "'Poppins', sans-serif",
-            boxShadow: "0 4px 10px rgba(214, 51, 108, 0.2)",
+            fontFamily: "'Inter', sans-serif",
+            boxShadow: "0 4px 10px rgba(22, 52, 46, 0.2)",
             "&:hover": {
               backgroundColor: accentColor,
-              color: primaryColor,
-              boxShadow: "0 6px 12px rgba(214, 51, 108, 0.25)",
+              color: "#fff",
+              boxShadow: "0 6px 12px rgba(197, 155, 78, 0.3)",
             },
           }}
         >
@@ -175,7 +176,7 @@ const Webservices = () => {
             fontFamily: "'Inter', sans-serif",
           }}
         >
-          Whether you’re an artist, small business, or entrepreneur — we help you launch a digital presence that looks minimal, pink, and aesthetic.
+          Whether you’re an artist, small business, or entrepreneur — we help you launch a digital presence that looks minimal, handcrafted, and aesthetic.
         </Typography>
       </Box>
     </Box>

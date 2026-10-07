@@ -16,9 +16,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     const { isAdmin, email } = req.query;
+    const allowedEmails = ['vaishnaviyadav25march@gmail.com', 'vaishnaviyada25march@gmail.com'];
 
     // Check if user is admin
-    if (isAdmin !== 'true' && email !== 'vaishnaviyadav25march@gmail.com') {
+    if (isAdmin !== 'true' && !allowedEmails.includes(String(email || '').toLowerCase().trim())) {
       return res.status(403).json({ message: 'Forbidden: Admin access required' });
     }
 

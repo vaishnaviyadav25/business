@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Productpage from "@/components/Productpage";
-import Footerpage from "@/components/Footerpage";
 
 export const metadata: Metadata = {
   title: "Handmade Products – Phone Charms, Crochet Bags & Accessories",
@@ -42,11 +41,10 @@ export const metadata: Metadata = {
 
 export default function Product() {
   return (
-    <div className="bg-pink-50">
-      <Suspense fallback={<div>Loading...</div>}>
+    <main>
+      <Suspense fallback={<div className="p-8 text-center text-gray-500">Loading products...</div>}>
         <Productpage />
       </Suspense>
-      <Footerpage />
-    </div>
+    </main>
   );
 }

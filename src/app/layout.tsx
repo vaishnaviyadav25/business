@@ -120,10 +120,10 @@ export default function RootLayout({
       </head>
 
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#FAF5ED] text-[#132E27]`}
       >
         <Navigation />
-        <main className="pt-20">{children}</main>
+        <main className="pt-28 md:pt-32 lg:pt-36">{children}</main>
       </body>
     </html>
   );

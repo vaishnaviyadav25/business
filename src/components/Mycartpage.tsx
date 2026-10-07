@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Trash2, Heart } from "lucide-react";
+import { Trash2, Heart, ShoppingBag, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -32,7 +32,6 @@ const Mycartpage: React.FC = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // 🧠 Load cart data only after component mounts
   useEffect(() => {
     if (typeof window !== "undefined") {
       const storedCart = JSON.parse(localStorage.getItem("cart") || "[]");
@@ -43,7 +42,6 @@ const Mycartpage: React.FC = () => {
     }
   }, []);
 
-  // Load products for liked items
   useEffect(() => {
     const fetchProducts = async () => {
       try {
@@ -57,26 +55,22 @@ const Mycartpage: React.FC = () => {
     if (isLoaded) fetchProducts();
   }, [isLoaded]);
 
-  // 💾 Save cart back to localStorage whenever it changes
   useEffect(() => {
     if (isLoaded) {
       localStorage.setItem("cart", JSON.stringify(cart));
     }
   }, [cart, isLoaded]);
 
-  // 🗑️ Remove item
   const removeItem = (id: number) => {
     const updated = cart.filter((item) => item.id !== id);
     setCart(updated);
   };
 
-  // 🧹 Clear cart
   const clearCart = () => {
     setCart([]);
     localStorage.removeItem("cart");
   };
 
-  // ➕ Update quantity
   const updateQuantity = (id: number, change: number) => {
     setCart((prev) =>
       prev.map((item) =>
@@ -87,7 +81,6 @@ const Mycartpage: React.FC = () => {
     );
   };
 
-  // 🛒 Handle checkout click (✅ Now only redirects, doesn't clear cart)
   const handleCheckout = () => {
     const productNames = cart.map((item) => item.name).join(", ");
     const totalPrice = cart.reduce(
@@ -95,7 +88,6 @@ const Mycartpage: React.FC = () => {
       0
     );
 
-    // ✅ Redirect to order page, but keep cart in localStorage
     window.location.href = `/order?product=${encodeURIComponent(
       productNames
     )}&price=${encodeURIComponent(totalPrice)}`;
@@ -103,30 +95,31 @@ const Mycartpage: React.FC = () => {
 
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-  // 🕓 Wait for client-side render
   if (!isLoaded) {
     return (
-      <div className="flex items-center justify-center h-screen text-pink-500 font-semibold text-xl">
+      <div className="flex items-center justify-center h-screen text-[#132E27] font-semibold text-lg bg-[#FAF5ED]">
         Loading your cart...
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-pink-50 to-white py-12 px-4 sm:px-8">
+    <div className="min-h-screen bg-[#FAF5ED] text-[#132E27] py-12 px-4 sm:px-8">
       <motion.h1
-        initial={{ opacity: 0, y: -30 }}
+        initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="text-4xl font-bold text-center text-pink-600 mb-10"
+        className="font-serif text-3xl sm:text-4xl font-bold text-center text-[#132E27] mb-10"
       >
         My Cart 🛍️
       </motion.h1>
 
       {/* Cart Section */}
       {cart.length > 0 && (
-        <div className="max-w-4xl mx-auto bg-white shadow-xl rounded-3xl p-6 sm:p-10 mb-8">
-          <h2 className="text-2xl font-bold text-pink-600 mb-6">Your Cart</h2>
+        <div className="max-w-4xl mx-auto bg-white border border-[#E8DFC8] shadow-sm rounded-3xl p-6 sm:p-10 mb-8">
+          <h2 className="font-serif text-2xl font-bold text-[#132E27] mb-6 border-b border-[#E8DFC8] pb-3">
+            Your Cart Items
+          </h2>
           <AnimatePresence>
             {cart.map((item) => (
               <motion.div
@@ -136,39 +129,40 @@ const Mycartpage: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.3 }}
-                className="flex flex-col sm:flex-row items-center justify-between border-b border-gray-200 py-4"
+                className="flex flex-col sm:flex-row items-center justify-between border-b border-gray-100 py-4 gap-4"
               >
                 <div className="flex items-center space-x-4">
-                  <Image
-                    src={item.images[0]}
-                    alt={item.name}
-                    width={800}
-                    height={450}
-                    className="w-24 h-24 object-cover rounded-xl shadow-sm"
-                  />
+                  <div className="relative w-20 h-20 bg-[#FAF5ED] rounded-2xl overflow-hidden p-1 flex-shrink-0">
+                    <Image
+                      src={item.images[0]}
+                      alt={item.name}
+                      fill
+                      className="object-contain"
+                    />
+                  </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-800">
+                    <h3 className="text-base font-bold text-[#132E27]">
                       {item.name}
                     </h3>
-                    <p className="text-gray-500">₹{item.price}</p>
+                    <p className="text-xs text-gray-500">₹{item.price}</p>
 
-                    <div className="flex items-center mt-2">
+                    <div className="flex items-center mt-2 border rounded-lg bg-[#FAF5ED] w-max">
                       <button
                         onClick={() => updateQuantity(item.id, -1)}
-                        className="px-3 py-1 text-lg font-bold text-pink-600"
+                        className="px-2.5 py-0.5 text-sm font-bold text-[#132E27]"
                       >
                         −
                       </button>
-                      <span className="px-4">{item.quantity}</span>
+                      <span className="px-3 text-xs font-semibold">{item.quantity}</span>
                       <button
                         onClick={() => updateQuantity(item.id, +1)}
-                        className="px-3 py-1 text-lg font-bold text-pink-600"
+                        className="px-2.5 py-0.5 text-sm font-bold text-[#132E27]"
                       >
                         +
                       </button>
                     </div>
 
-                    <p className="text-pink-600 font-semibold mt-1">
+                    <p className="text-[#C59B4E] font-bold text-sm mt-1">
                       ₹{item.price * item.quantity}
                     </p>
                   </div>
@@ -176,33 +170,32 @@ const Mycartpage: React.FC = () => {
 
                 <button
                   onClick={() => removeItem(item.id)}
-                  className="text-red-500 hover:text-red-600 mt-4 sm:mt-0 flex items-center gap-1"
+                  className="text-rose-500 hover:text-rose-700 text-xs font-semibold flex items-center gap-1"
                 >
-                  <Trash2 size={18} /> Remove
+                  <Trash2 size={16} /> Remove
                 </button>
               </motion.div>
             ))}
           </AnimatePresence>
 
-          <div className="flex justify-between items-center mt-8 text-lg font-semibold text-gray-800">
+          <div className="flex justify-between items-center mt-8 text-lg font-bold text-[#132E27] border-t border-[#E8DFC8] pt-4">
             <span>Total:</span>
-            <span className="text-pink-600">₹{total}</span>
+            <span className="text-[#C59B4E] text-2xl">₹{total}</span>
           </div>
 
-          <div className="flex justify-between mt-8">
+          <div className="flex flex-col sm:flex-row justify-between gap-4 mt-8">
             <button
               onClick={clearCart}
-              className="px-6 py-2 bg-gray-200 rounded-lg hover:bg-gray-300 transition"
+              className="px-6 py-2.5 bg-gray-100 text-gray-700 text-xs font-bold rounded-full hover:bg-gray-200 transition"
             >
               Clear Cart
             </button>
 
-            {/* ✅ Checkout button now only redirects */}
             <button
               onClick={handleCheckout}
-              className="px-6 py-2 bg-pink-500 text-white rounded-lg hover:bg-pink-600 transition"
+              className="px-8 py-3 bg-[#16342E] text-white text-sm font-bold rounded-full hover:bg-[#102722] transition shadow-md flex items-center justify-center gap-2"
             >
-              Proceed to Checkout
+              Proceed to Checkout <ArrowRight size={16} />
             </button>
           </div>
         </div>
@@ -210,38 +203,39 @@ const Mycartpage: React.FC = () => {
 
       {/* Liked Items Section */}
       {likedProducts.length > 0 && (
-        <div className="max-w-4xl mx-auto bg-white shadow-xl rounded-3xl p-6 sm:p-10">
-          <h2 className="text-2xl font-bold text-pink-600 mb-6 flex items-center gap-2">
-            <Heart className="text-red-500" size={24} /> Liked Items
+        <div className="max-w-4xl mx-auto bg-white border border-[#E8DFC8] shadow-sm rounded-3xl p-6 sm:p-10">
+          <h2 className="font-serif text-2xl font-bold text-[#132E27] mb-6 flex items-center gap-2 border-b border-[#E8DFC8] pb-3">
+            <Heart className="text-rose-500 fill-rose-500" size={22} /> Liked Items
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             {products
-              .filter((product) => likedProducts.includes(product.id))
+              .filter((product) => likedProducts.includes(product.id as number))
               .map((product) => (
                 <motion.div
                   key={product.id}
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.3 }}
-                  className="bg-gradient-to-br from-pink-50 to-rose-50 border border-pink-100 rounded-2xl p-4 shadow-md hover:shadow-lg transition-all duration-300"
+                  className="bg-[#FAF5ED] border border-[#E8DFC8] rounded-2xl p-4 shadow-sm hover:shadow-md transition-all duration-300"
                 >
-                  <Image
-                    src={product.images[0]}
-                    alt={product.name}
-                    width={400}
-                    height={400}
-                    className="w-full h-32 object-cover rounded-xl mb-3"
-                  />
-                  <h3 className="text-lg font-semibold text-gray-800 mb-1">
+                  <div className="relative w-full h-32 bg-white rounded-xl overflow-hidden mb-3 p-2">
+                    <Image
+                      src={product.images[0]}
+                      alt={product.name}
+                      fill
+                      className="object-contain"
+                    />
+                  </div>
+                  <h3 className="text-sm font-bold text-[#132E27] mb-1 line-clamp-1">
                     {product.name}
                   </h3>
-                  <p className="text-pink-600 font-bold mb-3">₹{product.price}</p>
+                  <p className="text-[#C59B4E] font-bold text-sm mb-3">₹{product.price}</p>
                   <div className="flex justify-between items-center">
                     <button
                       onClick={() => {
-                        const cartItem = { ...product, quantity: 1 };
+                        const cartItem = { ...product, id: Number(product.id), quantity: 1 };
                         const updatedCart = [...cart];
-                        const existingIndex = updatedCart.findIndex((item) => item.id === product.id);
+                        const existingIndex = updatedCart.findIndex((item) => item.id === Number(product.id));
                         if (existingIndex !== -1) {
                           updatedCart[existingIndex].quantity += 1;
                         } else {
@@ -249,7 +243,7 @@ const Mycartpage: React.FC = () => {
                         }
                         setCart(updatedCart);
                       }}
-                      className="bg-pink-500 text-white px-4 py-2 rounded-full hover:bg-pink-600 transition text-sm"
+                      className="bg-[#16342E] text-white px-4 py-1.5 rounded-full hover:bg-[#102722] transition text-xs font-semibold"
                     >
                       Add to Cart
                     </button>
@@ -259,9 +253,9 @@ const Mycartpage: React.FC = () => {
                         setLikedProducts(updatedLiked);
                         localStorage.setItem("likedProducts", JSON.stringify(updatedLiked));
                       }}
-                      className="text-red-500 hover:text-red-600"
+                      className="text-rose-500 hover:text-rose-600 p-1"
                     >
-                      <Heart size={20} fill="currentColor" />
+                      <Heart size={18} fill="currentColor" />
                     </button>
                   </div>
                 </motion.div>
@@ -271,16 +265,21 @@ const Mycartpage: React.FC = () => {
       )}
 
       {cart.length === 0 && likedProducts.length === 0 && (
-        <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-6">
-          <h2 className="text-2xl font-semibold text-gray-700">
-            Your cart is empty 😔
+        <div className="flex flex-col items-center justify-center min-h-[50vh] text-center space-y-4">
+          <div className="w-16 h-16 rounded-full bg-[#F2E8D8] flex items-center justify-center text-2xl text-[#132E27] mb-2">
+            🛍️
+          </div>
+          <h2 className="font-serif text-2xl font-bold text-[#132E27]">
+            Your cart is empty
           </h2>
-          <p className="text-gray-500">Add something to your cart or like some items!</p>
+          <p className="text-gray-500 text-sm max-w-sm">
+            Add something special to your cart or browse our collections!
+          </p>
           <Link
-            href="/"
-            className="mt-4 bg-pink-500 text-white px-6 py-3 rounded-full hover:bg-pink-600 transition"
+            href="/product"
+            className="mt-4 bg-[#16342E] text-white px-8 py-3 rounded-full hover:bg-[#102722] transition font-bold text-xs shadow-md"
           >
-            Continue Shopping
+            Explore Collections
           </Link>
         </div>
       )}

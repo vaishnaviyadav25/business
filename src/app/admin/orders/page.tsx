@@ -1,13 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { auth } from "@/context/firebase";
 import { onAuthStateChanged, User } from "firebase/auth";
+import { isAdminUser } from "@/utils/admin";
 import { useRouter } from "next/navigation";
-
 import Image from "next/image";
+import Link from "next/link";
 import axios from "axios";
+import {
+  Search,
+  Printer,
+  Filter,
+  ChevronDown,
+  ChevronUp,
+  Package,
+  DollarSign,
+  Clock,
+  CheckCircle2,
+  Phone,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Star
+} from "lucide-react";
+
 interface Order {
   _id: string;
   orderId: string;
@@ -44,13 +62,17 @@ export default function AdminOrdersPage() {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [paymentFilter, setPaymentFilter] = useState("all");
+  const [expandedOrderId, setExpandedOrderId] = useState<string | null>(null);
 
   const router = useRouter();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setCurrentUser(user);
-      if (!user || user.uid !== "St2c5SF4MPXWHilp4a1C6HZNACF3") {
+      if (!isAdminUser(user)) {
         router.push("/");
         return;
       }
@@ -73,10 +95,13 @@ export default function AdminOrdersPage() {
 
   const updateOrderStatus = async (orderId: string, newStatus: string) => {
     try {
-      const response = await axios.patch(`/api/admin/update-order-status?isAdmin=true&email=${encodeURIComponent(currentUser!.email || '')}`, {
-        orderId,
-        newStatus,
-      });
+      const response = await axios.patch(
+        `/api/admin/update-order-status?isAdmin=true&email=${encodeURIComponent(currentUser!.email || '')}`,
+        {
+          orderId,
+          newStatus,
+        }
+      );
 
       if ((response.data as { success: boolean }).success) {
         setOrders(orders.map(order =>
@@ -84,7 +109,6 @@ export default function AdminOrdersPage() {
             ? { ...order, orderStatus: newStatus as Order['orderStatus'] }
             : order
         ));
-        alert(`Order status updated to ${newStatus}`);
       } else {
         alert('Failed to update order status');
       }
@@ -96,10 +120,13 @@ export default function AdminOrdersPage() {
 
   const updatePaymentStatus = async (orderId: string, newPaymentStatus: string) => {
     try {
-      const response = await axios.patch(`/api/admin/update-order-status?isAdmin=true&email=${encodeURIComponent(currentUser!.email || '')}`, {
-        orderId,
-        newPaymentStatus,
-      });
+      const response = await axios.patch(
+        `/api/admin/update-order-status?isAdmin=true&email=${encodeURIComponent(currentUser!.email || '')}`,
+        {
+          orderId,
+          newPaymentStatus,
+        }
+      );
 
       if ((response.data as { success: boolean }).success) {
         setOrders(orders.map(order =>
@@ -107,7 +134,6 @@ export default function AdminOrdersPage() {
             ? { ...order, payment: { ...order.payment, status: newPaymentStatus as Order['payment']['status'] } }
             : order
         ));
-        alert(`Payment status updated to ${newPaymentStatus}`);
       } else {
         alert('Failed to update payment status');
       }
@@ -133,52 +159,61 @@ export default function AdminOrdersPage() {
       <!DOCTYPE html>
       <html>
         <head>
-          <title>Order #${order.orderId}</title>
+          <title>Order #${order.orderId} - Vaishi Handmade</title>
           <style>
-            body { font-family: Arial, sans-serif; margin: 20px; }
-            .header { border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
-            .section { margin-bottom: 20px; }
-            .section h3 { margin-bottom: 10px; color: #333; }
-            .product { margin-bottom: 10px; padding: 10px; border: 1px solid #ddd; }
-            .total { font-weight: bold; font-size: 18px; text-align: right; }
-            table { width: 100%; border-collapse: collapse; }
-            th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-            th { background-color: #f2f2f2; }
+            body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 30px; color: #132E27; }
+            .header { border-bottom: 2px solid #C59B4E; padding-bottom: 15px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; }
+            .logo { font-size: 24px; font-weight: bold; color: #132E27; }
+            .section { margin-bottom: 25px; background: #FAF5ED; padding: 15px; border-radius: 12px; border: 1px solid #E8DFC8; }
+            .section h3 { margin-top: 0; color: #132E27; border-bottom: 1px solid #E8DFC8; padding-bottom: 8px; }
+            .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+            table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+            th, td { border: 1px solid #E8DFC8; padding: 10px; text-align: left; }
+            th { background-color: #16342E; color: white; }
+            .total { font-weight: bold; font-size: 20px; text-align: right; margin-top: 15px; color: #C59B4E; }
+            .status-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; text-transform: uppercase; }
           </style>
         </head>
         <body>
           <div class="header">
-            <h1>Order #${order.orderId}</h1>
-            <p><strong>Order Date:</strong> ${orderDate}</p>
-            <p><strong>Status:</strong> ${order.orderStatus}</p>
-            <p><strong>Payment Status:</strong> ${order.payment.status}</p>
+            <div>
+              <div class="logo">🌸 Vaishi Handmade Creations</div>
+              <p style="margin: 4px 0 0 0; font-size: 14px; color: #666;">Invoice / Order Summary</p>
+            </div>
+            <div style="text-align: right;">
+              <h2 style="margin: 0; color: #132E27;">Order #${order.orderId}</h2>
+              <p style="margin: 4px 0 0 0; font-size: 13px;">Date: ${orderDate}</p>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="section">
+              <h3>Customer Information</h3>
+              <p><strong>Name:</strong> ${order.customer.name}</p>
+              <p><strong>Email:</strong> ${order.customer.email}</p>
+              <p><strong>Phone:</strong> ${order.customer.phone}</p>
+              <p><strong>Address:</strong> ${order.customer.address}</p>
+            </div>
+
+            <div class="section">
+              <h3>Order Status & Payment</h3>
+              <p><strong>Order Status:</strong> <span class="status-badge" style="background: #16342E; color: #fff;">${order.orderStatus}</span></p>
+              <p><strong>Payment Status:</strong> ${order.payment.status}</p>
+              <p><strong>Payment Method:</strong> ${order.payment.method}</p>
+              ${order.payment.paymentId ? `<p><strong>Payment ID:</strong> ${order.payment.paymentId}</p>` : ''}
+              ${order.message ? `<p><strong>Custom Note:</strong> ${order.message}</p>` : ''}
+            </div>
           </div>
 
           <div class="section">
-            <h3>Customer Details</h3>
-            <p><strong>Name:</strong> ${order.customer.name}</p>
-            <p><strong>Email:</strong> ${order.customer.email}</p>
-            <p><strong>Phone:</strong> ${order.customer.phone}</p>
-            <p><strong>Address:</strong> ${order.customer.address}</p>
-          </div>
-
-          <div class="section">
-            <h3>Order Details</h3>
-            <p><strong>Payment Method:</strong> ${order.payment.method}</p>
-            <p><strong>Payment Amount:</strong> ₹${order.payment.amount}</p>
-            ${order.payment.paymentId ? `<p><strong>Payment ID:</strong> ${order.payment.paymentId}</p>` : ''}
-            ${order.message ? `<p><strong>Message:</strong> ${order.message}</p>` : ''}
-          </div>
-
-          <div class="section">
-            <h3>Products</h3>
+            <h3>Items Ordered</h3>
             <table>
               <thead>
                 <tr>
                   <th>Product</th>
                   <th>Price</th>
                   <th>Quantity</th>
-                  <th>Total</th>
+                  <th>Subtotal</th>
                 </tr>
               </thead>
               <tbody>
@@ -192,14 +227,14 @@ export default function AdminOrdersPage() {
                 `).join('')}
               </tbody>
             </table>
-            <div class="total">Total: ₹${order.payment.amount}</div>
+            <div class="total">Total Paid: ₹${order.payment.amount}</div>
           </div>
 
           ${order.review ? `
             <div class="section">
-              <h3>Review</h3>
-              <p><strong>Rating:</strong> ${order.review.rating}/5</p>
-              ${order.review.comment ? `<p><strong>Comment:</strong> ${order.review.comment}</p>` : ''}
+              <h3>Customer Feedback</h3>
+              <p><strong>Rating:</strong> ${order.review.rating}/5 ⭐</p>
+              ${order.review.comment ? `<p><strong>Comment:</strong> "${order.review.comment}"</p>` : ''}
             </div>
           ` : ''}
         </body>
@@ -211,34 +246,79 @@ export default function AdminOrdersPage() {
     printWindow.print();
   };
 
-  const getStatusColor = (status: string) => {
+  // Filtered orders list based on search and status filters
+  const filteredOrders = useMemo(() => {
+    return orders.filter(order => {
+      const matchesSearch =
+        order.orderId.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        order.customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        order.customer.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        order.customer.phone.includes(searchTerm);
+
+      const matchesStatus =
+        statusFilter === "all" || order.orderStatus.toLowerCase() === statusFilter.toLowerCase();
+
+      const matchesPayment =
+        paymentFilter === "all" || order.payment.status.toLowerCase() === paymentFilter.toLowerCase();
+
+      return matchesSearch && matchesStatus && matchesPayment;
+    });
+  }, [orders, searchTerm, statusFilter, paymentFilter]);
+
+  // Statistics calculation
+  const stats = useMemo(() => {
+    const totalRevenue = orders.reduce((sum, order) => sum + (order.payment.amount || 0), 0);
+    const pendingCount = orders.filter(o => o.orderStatus === 'pending').length;
+    const confirmedCount = orders.filter(o => o.orderStatus === 'confirmed' || o.orderStatus === 'processing').length;
+    const completedCount = orders.filter(o => o.orderStatus === 'delivered').length;
+    return { totalRevenue, pendingCount, confirmedCount, completedCount };
+  }, [orders]);
+
+  const getStatusBadge = (status: string) => {
     switch (status.toLowerCase()) {
-      case 'delivered': return 'text-green-600 bg-green-100';
-      case 'shipped': return 'text-blue-600 bg-blue-100';
-      case 'processing': return 'text-yellow-600 bg-yellow-100';
-      case 'confirmed': return 'text-purple-600 bg-purple-100';
-      case 'pending': return 'text-orange-600 bg-orange-100';
-      case 'cancelled': return 'text-red-600 bg-red-100';
-      default: return 'text-gray-600 bg-gray-100';
+      case 'delivered':
+        return 'bg-emerald-100 text-emerald-800 border-emerald-300';
+      case 'shipped':
+        return 'bg-blue-100 text-blue-800 border-blue-300';
+      case 'processing':
+        return 'bg-amber-100 text-amber-800 border-amber-300';
+      case 'confirmed':
+        return 'bg-purple-100 text-purple-800 border-purple-300';
+      case 'pending':
+        return 'bg-orange-100 text-orange-800 border-orange-300';
+      case 'cancelled':
+        return 'bg-rose-100 text-rose-800 border-rose-300';
+      default:
+        return 'bg-gray-100 text-gray-800 border-gray-300';
     }
   };
 
-  const getPaymentStatusColor = (status: string) => {
+  const getPaymentBadge = (status: string) => {
     switch (status.toLowerCase()) {
-      case 'completed': return 'text-green-600 bg-green-100';
-      case 'pending': return 'text-orange-600 bg-orange-100';
-      case 'failed': return 'text-red-600 bg-red-100';
-      default: return 'text-gray-600 bg-gray-100';
+      case 'completed':
+        return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      case 'pending':
+        return 'bg-amber-50 text-amber-700 border-amber-200';
+      case 'failed':
+        return 'bg-rose-50 text-rose-700 border-rose-200';
+      default:
+        return 'bg-gray-50 text-gray-700 border-gray-200';
     }
   };
 
-  if (!currentUser || currentUser.uid !== "St2c5SF4MPXWHilp4a1C6HZNACF3") {
+  if (!isAdminUser(currentUser)) {
     return (
-      <div className="min-h-screen bg-pink-50 flex items-center justify-center">
-        <div className="text-center">
+      <div className="min-h-screen bg-[#FAF5ED] flex items-center justify-center p-4">
+        <div className="text-center p-8 bg-white rounded-3xl border border-[#E8DFC8] shadow-md max-w-md">
           <div className="text-6xl mb-4">🔒</div>
-          <h1 className="text-2xl font-bold text-pink-700 mb-2">Access Denied</h1>
-          <p className="text-gray-600">You don&apos;t have permission to view this page.</p>
+          <h1 className="text-2xl font-serif font-bold text-[#132E27] mb-2">Access Denied</h1>
+          <p className="text-[#132E27]/70 mb-6">You don&apos;t have permission to view this page.</p>
+          <button
+            onClick={() => router.push("/")}
+            className="bg-[#16342E] text-white px-6 py-2.5 rounded-full font-medium text-sm hover:bg-[#132E27] transition-all"
+          >
+            Return to Home
+          </button>
         </div>
       </div>
     );
@@ -246,194 +326,381 @@ export default function AdminOrdersPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-pink-50 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAF5ED] flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin text-6xl mb-4">🔄</div>
-          <p className="text-gray-600">Loading orders...</p>
+          <div className="animate-spin text-5xl mb-4 text-[#C59B4E]">🌿</div>
+          <p className="text-[#132E27] font-medium">Loading orders dashboard...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-pink-50 py-20 px-4 sm:px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="bg-white rounded-2xl shadow-lg p-8">
-          <div className="flex items-center justify-between mb-8">
-            <h1 className="text-3xl font-bold text-pink-700">
-              📦 Admin Orders Dashboard
-            </h1>
-            <div className="text-sm text-gray-600">
-              Total Orders: {orders.length}
+    <div className="min-h-screen bg-[#FAF5ED] py-8 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto space-y-6">
+
+        {/* Dashboard Header */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-[#E8DFC8] shadow-sm">
+          <div>
+            <div className="flex items-center gap-3 mb-1">
+              <h1 className="text-3xl font-serif font-bold text-[#132E27]">
+                Orders Management
+              </h1>
+              <span className="bg-[#16342E] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                Admin
+              </span>
+            </div>
+            <p className="text-[#132E27]/70 text-sm">
+              Overview, track customer orders, and manage fulfillment
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Link
+              href="/admin/custom-items"
+              className="inline-flex items-center gap-2 bg-[#16342E] text-white px-4 py-2.5 rounded-full text-xs font-semibold hover:bg-[#132E27] transition-all shadow-sm"
+            >
+              🎨 Custom Studio Items
+            </Link>
+
+            <button
+              onClick={fetchOrders}
+              className="inline-flex items-center gap-2 bg-[#FAF5ED] text-[#132E27] border border-[#E8DFC8] px-4 py-2.5 rounded-full text-xs font-semibold hover:bg-[#E8DFC8]/50 transition-all shadow-sm"
+            >
+              🔄 Refresh Orders
+            </button>
+          </div>
+        </div>
+
+        {/* Metric Cards Row */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="bg-white p-5 rounded-2xl border border-[#E8DFC8] shadow-sm flex items-center gap-4">
+            <div className="p-3 bg-[#FAF5ED] text-[#132E27] rounded-xl border border-[#E8DFC8]">
+              <Package size={22} />
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-[#132E27]/60 uppercase tracking-wider">Total Orders</p>
+              <p className="text-2xl font-serif font-bold text-[#132E27]">{orders.length}</p>
             </div>
           </div>
 
-          {orders.length === 0 ? (
-            <div className="text-center py-12">
-              <div className="text-6xl mb-4">📦</div>
-              <h2 className="text-xl font-semibold text-gray-600 mb-2">No orders yet</h2>
-              <p className="text-gray-500">Orders will appear here when customers place them.</p>
+          <div className="bg-white p-5 rounded-2xl border border-[#E8DFC8] shadow-sm flex items-center gap-4">
+            <div className="p-3 bg-amber-50 text-[#C59B4E] rounded-xl border border-amber-200">
+              <DollarSign size={22} />
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-[#132E27]/60 uppercase tracking-wider">Total Revenue</p>
+              <p className="text-2xl font-serif font-bold text-[#C59B4E]">₹{stats.totalRevenue.toLocaleString()}</p>
+            </div>
+          </div>
+
+          <div className="bg-white p-5 rounded-2xl border border-[#E8DFC8] shadow-sm flex items-center gap-4">
+            <div className="p-3 bg-orange-50 text-orange-600 rounded-xl border border-orange-200">
+              <Clock size={22} />
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-[#132E27]/60 uppercase tracking-wider">Pending Fulfillment</p>
+              <p className="text-2xl font-serif font-bold text-orange-600">{stats.pendingCount}</p>
+            </div>
+          </div>
+
+          <div className="bg-white p-5 rounded-2xl border border-[#E8DFC8] shadow-sm flex items-center gap-4">
+            <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl border border-emerald-200">
+              <CheckCircle2 size={22} />
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-[#132E27]/60 uppercase tracking-wider">Completed Orders</p>
+              <p className="text-2xl font-serif font-bold text-emerald-700">{stats.completedCount}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Filter & Search Bar */}
+        <div className="bg-white p-5 rounded-2xl border border-[#E8DFC8] shadow-sm flex flex-col md:flex-row gap-4 justify-between items-center">
+          {/* Search Input */}
+          <div className="relative w-full md:w-80">
+            <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#132E27]/50" />
+            <input
+              type="text"
+              placeholder="Search by Order ID, Name, Phone..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full pl-10 pr-4 py-2.5 border border-[#E8DFC8] rounded-full text-xs text-[#132E27] focus:outline-none focus:border-[#C59B4E] bg-[#FAF5ED]"
+            />
+          </div>
+
+          {/* Filters */}
+          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto justify-end">
+            <div className="flex items-center gap-2">
+              <Filter size={14} className="text-[#132E27]/60" />
+              <span className="text-xs font-semibold text-[#132E27]/70">Status:</span>
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="px-3 py-2 border border-[#E8DFC8] rounded-xl text-xs bg-[#FAF5ED] text-[#132E27] focus:outline-none focus:border-[#C59B4E] font-medium"
+              >
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="processing">Processing</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold text-[#132E27]/70">Payment:</span>
+              <select
+                value={paymentFilter}
+                onChange={(e) => setPaymentFilter(e.target.value)}
+                className="px-3 py-2 border border-[#E8DFC8] rounded-xl text-xs bg-[#FAF5ED] text-[#132E27] focus:outline-none focus:border-[#C59B4E] font-medium"
+              >
+                <option value="all">All Payments</option>
+                <option value="completed">Completed</option>
+                <option value="pending">Pending</option>
+                <option value="failed">Failed</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        {/* Professional Orders Data Table */}
+        <div className="bg-white rounded-3xl border border-[#E8DFC8] shadow-sm overflow-hidden">
+          {filteredOrders.length === 0 ? (
+            <div className="text-center py-16 px-4">
+              <div className="text-5xl mb-3 text-gray-400">🔍</div>
+              <h3 className="text-lg font-serif font-bold text-[#132E27] mb-1">No Matching Orders Found</h3>
+              <p className="text-xs text-[#132E27]/60 max-w-sm mx-auto">
+                Try adjusting your search criteria or status filters to view orders.
+              </p>
             </div>
           ) : (
-            <div className="space-y-6">
-              {orders.map((order) => (
-                <motion.div
-                  key={order._id}
-                  className="border border-pink-200 rounded-xl p-6 bg-pink-50/50 hover:shadow-md transition-shadow"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <div className="flex flex-col gap-6">
-                    <div className="flex-1">
-                      <div className="flex flex-wrap items-center gap-2 mb-4">
-                        <h3 className="text-lg font-semibold text-pink-700">
-                          Order #{order.orderId}
-                        </h3>
-                        <span className={`px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(order.orderStatus)}`}>
-                          {order.orderStatus}
-                        </span>
-                        <span className={`px-3 py-1 rounded-full text-sm font-medium ${getPaymentStatusColor(order.payment.status)}`}>
-                          Payment: {order.payment.status}
-                        </span>
-                      </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-[#16342E] text-white text-xs uppercase tracking-wider">
+                    <th className="py-4 px-6 font-semibold">Order ID & Date</th>
+                    <th className="py-4 px-6 font-semibold">Customer</th>
+                    <th className="py-4 px-6 font-semibold">Products</th>
+                    <th className="py-4 px-6 font-semibold">Total & Payment</th>
+                    <th className="py-4 px-6 font-semibold">Fulfillment Status</th>
+                    <th className="py-4 px-6 font-semibold text-center">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E8DFC8]/60 text-xs text-[#132E27]">
+                  {filteredOrders.map((order) => {
+                    const isExpanded = expandedOrderId === order._id;
+                    const orderDateStr = new Date(order.orderDate).toLocaleDateString('en-IN', {
+                      day: '2-digit',
+                      month: 'short',
+                      year: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit'
+                    });
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                        <div>
-                          <h4 className="font-semibold text-gray-700 mb-2">Customer Details</h4>
-                          <div className="text-sm text-gray-600 space-y-1">
-                            <p><strong>Name:</strong> {order.customer.name}</p>
-                            <p><strong>Email:</strong> {order.customer.email}</p>
-                            <p><strong>Phone:</strong> {order.customer.phone}</p>
-                            <p><strong>Address:</strong> {order.customer.address}</p>
-                          </div>
-                        </div>
+                    return (
+                      <React.Fragment key={order._id}>
+                        <tr
+                          className={`hover:bg-[#FAF5ED]/60 transition-colors ${
+                            isExpanded ? "bg-[#FAF5ED]/80 font-medium" : ""
+                          }`}
+                        >
+                          {/* Order ID & Date */}
+                          <td className="py-4 px-6 align-top">
+                            <div className="font-serif font-bold text-[#132E27] text-sm">
+                              #{order.orderId}
+                            </div>
+                            <div className="text-[11px] text-[#132E27]/60 mt-1">
+                              {orderDateStr}
+                            </div>
+                          </td>
 
-                        <div>
-                          <h4 className="font-semibold text-gray-700 mb-2">Order Details</h4>
-                          <div className="text-sm text-gray-600 space-y-1">
-                            <p><strong>Date:</strong> {new Date(order.orderDate).toLocaleDateString('en-IN', {
-                              year: 'numeric',
-                              month: 'long',
-                              day: 'numeric',
-                              hour: '2-digit',
-                              minute: '2-digit'
-                            })}</p>
-                            <p><strong>Payment:</strong> {order.payment.method} - ₹{order.payment.amount}</p>
-                            {order.payment.paymentId && (
-                              <p><strong>Payment ID:</strong> {order.payment.paymentId}</p>
-                            )}
-                            {order.message && (
-                            <p><strong>Message:</strong> {order.message}</p>
-                            )}
-                          </div>
-                        </div>
-                      </div>
+                          {/* Customer Details */}
+                          <td className="py-4 px-6 align-top">
+                            <div className="font-bold text-[#132E27]">
+                              {order.customer.name}
+                            </div>
+                            <div className="flex items-center gap-1 text-[11px] text-[#132E27]/70 mt-1">
+                              <Phone size={11} className="text-[#C59B4E]" />
+                              <a href={`tel:${order.customer.phone}`} className="hover:underline">
+                                {order.customer.phone}
+                              </a>
+                            </div>
+                            <div className="flex items-center gap-1 text-[11px] text-[#132E27]/70 mt-0.5 truncate max-w-[180px]">
+                              <Mail size={11} className="text-[#C59B4E]" />
+                              <span title={order.customer.email}>{order.customer.email}</span>
+                            </div>
+                          </td>
 
-                      <div>
-                        <h4 className="font-semibold text-gray-700 mb-2">Products</h4>
-                        <div className="space-y-2">
-                          {order.products.map((product, index) => (
-                            <div key={index} className="flex items-center justify-between bg-white/60 rounded-lg p-3">
-                              <div className="flex items-center gap-3">
-                                {product.images && product.images[0] && (
-                                  <Image
-                                    src={product.images[0]}
-                                    alt={product.name}
-                                    width={48}
-                                    height={48}
-                                    className="w-12 h-12 object-cover rounded-lg"
-                                  />
-                                )}
-                                <div>
-                                  <p className="font-medium text-gray-800">{product.name}</p>
-                                  <p className="text-sm text-gray-600">
-                                    ₹{product.price} × {product.quantity} = ₹{product.price * product.quantity}
-                                  </p>
+                          {/* Products Summary */}
+                          <td className="py-4 px-6 align-top">
+                            <div className="space-y-1.5 max-w-xs">
+                              {order.products.map((p, idx) => (
+                                <div key={idx} className="flex items-center gap-2">
+                                  {p.images && p.images[0] ? (
+                                    <Image
+                                      src={p.images[0]}
+                                      alt={p.name}
+                                      width={28}
+                                      height={28}
+                                      className="w-7 h-7 object-cover rounded-md border border-[#E8DFC8] flex-shrink-0"
+                                    />
+                                  ) : (
+                                    <div className="w-7 h-7 bg-gray-100 rounded-md border flex items-center justify-center text-[10px]">
+                                      🛍️
+                                    </div>
+                                  )}
+                                  <div className="truncate text-xs">
+                                    <span className="font-semibold text-[#132E27]">{p.name}</span>
+                                    <span className="text-[#132E27]/60 ml-1">(x{p.quantity})</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </td>
+
+                          {/* Total & Payment */}
+                          <td className="py-4 px-6 align-top">
+                            <div className="font-bold text-[#C59B4E] text-sm">
+                              ₹{order.payment.amount}
+                            </div>
+                            <div className="text-[11px] text-[#132E27]/70 capitalize mt-0.5">
+                              Method: {order.payment.method}
+                            </div>
+                            <div className="mt-1">
+                              <select
+                                value={order.payment.status}
+                                onChange={(e) => updatePaymentStatus(order._id, e.target.value)}
+                                className={`text-[10px] font-bold px-2 py-0.5 rounded-full border outline-none cursor-pointer ${getPaymentBadge(order.payment.status)}`}
+                              >
+                                <option value="pending">Payment: Pending</option>
+                                <option value="completed">Payment: Completed</option>
+                                <option value="failed">Payment: Failed</option>
+                              </select>
+                            </div>
+                          </td>
+
+                          {/* Fulfillment Status */}
+                          <td className="py-4 px-6 align-top">
+                            <div className="space-y-1">
+                              <select
+                                value={order.orderStatus}
+                                onChange={(e) => updateOrderStatus(order._id, e.target.value)}
+                                className={`text-xs font-bold px-3 py-1 rounded-full border outline-none cursor-pointer ${getStatusBadge(order.orderStatus)}`}
+                              >
+                                <option value="pending">Pending</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="processing">Processing</option>
+                                <option value="shipped">Shipped</option>
+                                <option value="delivered">Delivered</option>
+                                <option value="cancelled">Cancelled</option>
+                              </select>
+                            </div>
+                          </td>
+
+                          {/* Actions */}
+                          <td className="py-4 px-6 align-top text-center">
+                            <div className="flex items-center justify-center gap-2">
+                              <button
+                                onClick={() => setExpandedOrderId(isExpanded ? null : order._id)}
+                                className="p-2 bg-[#FAF5ED] text-[#132E27] border border-[#E8DFC8] rounded-xl hover:bg-[#E8DFC8]/60 transition-colors"
+                                title="Expand Details"
+                              >
+                                {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                              </button>
+
+                              <button
+                                onClick={() => printOrder(order)}
+                                className="p-2 bg-[#16342E] text-white rounded-xl hover:bg-[#132E27] transition-colors"
+                                title="Print Invoice"
+                              >
+                                <Printer size={16} />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+
+                        {/* Expanded Order Detail Drawer */}
+                        {isExpanded && (
+                          <tr className="bg-[#FAF5ED]/90">
+                            <td colSpan={6} className="p-6 border-b border-[#E8DFC8]">
+                              <div className="bg-white rounded-2xl p-6 border border-[#E8DFC8] shadow-inner space-y-4">
+                                <div className="flex justify-between items-center border-b border-[#E8DFC8]/60 pb-3">
+                                  <h4 className="font-serif font-bold text-[#132E27] text-sm">
+                                    Full Details for Order #{order.orderId}
+                                  </h4>
+                                  <div className="flex gap-2">
+                                    <button
+                                      onClick={() => printOrder(order)}
+                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#16342E] text-white rounded-lg text-xs font-semibold hover:bg-[#132E27]"
+                                    >
+                                      <Printer size={13} /> Print Invoice
+                                    </button>
+                                  </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-[#132E27]">
+                                  {/* Delivery Address */}
+                                  <div className="space-y-1 bg-[#FAF5ED] p-4 rounded-xl border border-[#E8DFC8]">
+                                    <div className="flex items-center gap-1.5 font-bold text-[#132E27] mb-1">
+                                      <MapPin size={14} className="text-[#C59B4E]" />
+                                      Delivery Address
+                                    </div>
+                                    <p className="leading-relaxed text-[#132E27]/80">{order.customer.address}</p>
+                                  </div>
+
+                                  {/* Payment Details */}
+                                  <div className="space-y-1 bg-[#FAF5ED] p-4 rounded-xl border border-[#E8DFC8]">
+                                    <div className="flex items-center gap-1.5 font-bold text-[#132E27] mb-1">
+                                      <DollarSign size={14} className="text-[#C59B4E]" />
+                                      Payment Metadata
+                                    </div>
+                                    <p><strong>Method:</strong> {order.payment.method}</p>
+                                    <p><strong>Status:</strong> {order.payment.status}</p>
+                                    {order.payment.paymentId && (
+                                      <p className="truncate"><strong>Payment ID:</strong> {order.payment.paymentId}</p>
+                                    )}
+                                  </div>
+
+                                  {/* Special Message / Review */}
+                                  <div className="space-y-1 bg-[#FAF5ED] p-4 rounded-xl border border-[#E8DFC8]">
+                                    <div className="flex items-center gap-1.5 font-bold text-[#132E27] mb-1">
+                                      <MessageSquare size={14} className="text-[#C59B4E]" />
+                                      Notes & Feedback
+                                    </div>
+                                    {order.message && (
+                                      <p className="italic text-[#132E27]/80">&quot;{order.message}&quot;</p>
+                                    )}
+                                    {order.review ? (
+                                      <div className="mt-2 pt-2 border-t border-[#E8DFC8]">
+                                        <div className="flex items-center gap-1 font-bold text-[#C59B4E]">
+                                          <Star size={13} fill="#C59B4E" />
+                                          {order.review.rating} / 5
+                                        </div>
+                                        {order.review.comment && (
+                                          <p className="italic text-[#132E27]/80 mt-1">&quot;{order.review.comment}&quot;</p>
+                                        )}
+                                      </div>
+                                    ) : (
+                                      !order.message && <p className="text-gray-400">No custom notes or review attached.</p>
+                                    )}
+                                  </div>
                                 </div>
                               </div>
-                            </div>
-                          ))}
-                        </div>
-                        <div className="mt-3 pt-3 border-t border-pink-200">
-                          <p className="font-semibold text-right text-pink-700">
-                            Total: ₹{order.payment.amount}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-col gap-3 min-w-[200px] w-full lg:w-auto">
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Update Order Status
-                        </label>
-                        <select
-                          value={order.orderStatus}
-                          onChange={(e) => updateOrderStatus(order._id, e.target.value)}
-                          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent"
-                        >
-                          <option value="pending">Pending</option>
-                          <option value="confirmed">Confirmed</option>
-                          <option value="processing">Processing</option>
-                          <option value="shipped">Shipped</option>
-                          <option value="delivered">Delivered</option>
-                          <option value="cancelled">Cancelled</option>
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Update Payment Status
-                        </label>
-                        <select
-                          value={order.payment.status}
-                          onChange={(e) => updatePaymentStatus(order._id, e.target.value)}
-                          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent"
-                        >
-                          <option value="pending">Pending</option>
-                          <option value="completed">Completed</option>
-                          <option value="failed">Failed</option>
-                        </select>
-                      </div>
-
-                      <button
-                        onClick={() => printOrder(order)}
-                        className="w-full px-3 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
-                      >
-                        🖨️ Print Order
-                      </button>
-
-                      {order.orderStatus === 'delivered' && order.review && (
-                        <div className="bg-green-100 border border-green-200 rounded-lg p-3">
-                          <div className="flex items-center gap-1 mb-1">
-                            <span className="text-yellow-500">
-                              {"★".repeat(order.review.rating)}
-                              {"☆".repeat(5 - order.review.rating)}
-                            </span>
-                            <span className="text-sm font-medium text-green-700">
-                              {order.review.rating}/5
-                            </span>
-                          </div>
-                          {order.review.comment && (
-                            <p className="text-sm text-green-600 italic">
-                              &ldquo;{order.review.comment}&rdquo;
-                            </p>
-                          )}
-                        </div>
-                      )}
-
-
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
+                            </td>
+                          </tr>
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
           )}
         </div>
+
       </div>
-
-
     </div>
   );
 }

@@ -35,20 +35,20 @@ function OrderSuccessContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-green-50 px-6 py-10">
-      <div className="max-w-lg w-full bg-white rounded-2xl shadow-lg p-8 text-center">
-        <h1 className="text-4xl font-bold text-green-600 mb-4">
-          🎉 Order Placed Successfully!
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[#FAF5ED] px-6 py-12">
+      <div className="max-w-lg w-full bg-white rounded-3xl shadow-xl p-8 text-center border border-[#E8DFC8]">
+        <div className="text-6xl mb-4">🎉</div>
+        <h1 className="text-3xl font-serif font-bold text-[#132E27] mb-3">
+          Order Placed Successfully!
         </h1>
-        <p className="text-gray-700 text-lg mb-6">
-          Thank you for placing your order. We’ve received your details and will
-          contact you soon.
+        <p className="text-[#132E27]/80 text-base mb-6 leading-relaxed">
+          Thank you for placing your handcrafted order. We&apos;ve received your details and will contact you soon.
         </p>
 
-        <div className="flex flex-col gap-4 items-center">
+        <div className="flex flex-col gap-3 items-center">
           <Link
             href="/"
-            className="bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 transition"
+            className="w-full bg-[#16342E] text-white px-6 py-3 rounded-full hover:bg-[#132E27] shadow-md transition-all duration-300 font-medium"
           >
             Go Back to Home
           </Link>
@@ -56,17 +56,17 @@ function OrderSuccessContent() {
           {orderId && (
             <button
               onClick={() => setShowReviewModal(true)}
-              className="bg-yellow-500 text-white px-6 py-2 rounded-lg hover:bg-yellow-600 transition"
+              className="w-full bg-[#C59B4E] hover:bg-[#B88E3D] text-white px-6 py-3 rounded-full shadow-md transition-all duration-300 font-medium"
             >
               ⭐ Leave a Review
             </button>
           )}
 
-          <p className="text-gray-700 mt-4">
+          <p className="text-[#132E27]/70 text-sm mt-4">
             Want to know about your delivery?{" "}
             <a
               href="/contact"
-              className="text-green-600 font-medium hover:underline"
+              className="text-[#C59B4E] font-semibold hover:underline"
             >
               Contact us on WhatsApp
             </a>

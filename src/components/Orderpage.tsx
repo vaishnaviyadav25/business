@@ -74,7 +74,6 @@ export default function OrderPage() {
     0
   );
 
-  // 📍 Get current location
   const handleGetLocation = () => {
     if (!navigator.geolocation) {
       alert("Geolocation is not supported by your browser.");
@@ -108,75 +107,55 @@ export default function OrderPage() {
     );
   };
 
-  // 📨 Form submit handler
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("loading");
 
- if (!itemsToShow?.length) {
-  setStatus("error");
-  return;
-}
-
-
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-
-    const name = formData.get("name") as string;
-    const email = formData.get("email") as string;
-    const phone = formData.get("phone") as string;
-    const address = formData.get("address") as string;
-    const message = formData.get("message") as string;
-
-    // Generate unique order ID
-    const orderId = `ORD-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-
-    // Prepare order data for API
-    const orderData = {
-      orderId,
-      customer: {
-        name,
-        email,
-        phone,
-        address,
-      },
-      products: itemsToShow.map(item => ({
-        name: item.name,
-        price: item.price,
-        quantity: item.quantity,
-        images: item.images || [],
-      })),
-      payment: {
-        method: paymentMethod,
-        status: paymentMethod === "COD" ? "pending" : "pending",
-        amount: grandTotal,
-      },
-      message,
-    };
+    if (!itemsToShow?.length) {
+      setStatus("error");
+      return;
+    }
 
     try {
-      // Save order to database via API
+      const orderId = "ORD-" + Math.floor(100000 + Math.random() * 900000);
+      const form = e.currentTarget;
+      const formData = new FormData(form);
+
+      const orderData = {
+        orderId,
+        customerName: formData.get("name"),
+        customerEmail: formData.get("email"),
+        customerPhone: formData.get("phone"),
+        address: formData.get("address"),
+        specialInstructions: formData.get("message"),
+        products: itemsToShow.map(item => ({
+          name: item.name,
+          price: item.price,
+          quantity: item.quantity,
+          subtotal: item.price * item.quantity
+        })),
+        grandTotal,
+        totalQuantity,
+        paymentMethod,
+        orderDate: new Date().toISOString(),
+        orderStatus: paymentMethod === "Online" ? "Payment Pending" : "Pending"
+      };
+
       const response = await fetch("/api/orders", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(orderData),
       });
 
       if (!response.ok) {
-        throw new Error("Failed to create order");
+        throw new Error("Failed to save order to database");
       }
 
-      const result = await response.json();
-      console.log("Order created:", result);
-
-      // Submit to Formspree for both COD and Online payments
       try {
         const productSummary = itemsToShow
           .map(
-            (it) =>
-              `${it.name} — ₹${it.price} × ${it.quantity} = ₹${it.price * it.quantity}`
+            (item) =>
+              `${item.name} (Qty: ${item.quantity}, Price: ₹${item.price})`
           )
           .join(" | ");
 
@@ -193,17 +172,14 @@ export default function OrderPage() {
         });
       } catch (formspreeError) {
         console.warn("Formspree submission failed:", formspreeError);
-        // Don't fail the order if Formspree fails
       }
 
       if (paymentMethod === "Online") {
-        // For online payment, save order data and redirect to payment page
         localStorage.setItem("pendingOrder", JSON.stringify(orderData));
         window.location.href = "/payment";
         return;
       }
 
-      // Clear cart and show success for COD
       if (typeof window !== "undefined") {
         localStorage.removeItem("cart");
       }
@@ -216,50 +192,48 @@ export default function OrderPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-pink-50 px-6 py-10">
-      <div className="max-w-lg w-full bg-white rounded-2xl shadow-lg p-8">
-        <h1 className="text-3xl font-bold text-center text-pink-700 mb-6">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[#FAF5ED] text-[#132E27] px-4 py-12">
+      <div className="max-w-lg w-full bg-white border border-[#E8DFC8] rounded-3xl shadow-xl p-6 sm:p-8">
+        <h1 className="font-serif text-3xl font-bold text-center text-[#132E27] mb-6">
           Place Your Order 🛍️
         </h1>
 
         {itemsToShow.length === 0 ? (
-          <p className="text-center text-gray-600 mb-4">Your cart is empty 🛒</p>
+          <p className="text-center text-gray-600 mb-4 text-sm">Your cart is empty 🛒</p>
         ) : (
           <>
-            <div className="mb-4 border border-pink-200 rounded-lg p-4 bg-pink-50">
-              <h2 className="text-lg font-semibold text-pink-600 mb-3">
+            <div className="mb-6 border border-[#E8DFC8] rounded-2xl p-4 bg-[#FAF5ED]">
+              <h2 className="font-serif text-lg font-bold text-[#132E27] mb-3 border-b border-[#E8DFC8] pb-2">
                 Order Summary
               </h2>
 
-              <ul className="space-y-3 text-gray-700">
+              <ul className="space-y-3 text-gray-700 text-sm">
                 {itemsToShow.map((item, idx) => (
                   <li
                     key={idx}
-                    className="flex items-center justify-between border-b border-pink-100 pb-3 gap-4"
+                    className="flex items-center justify-between border-b border-gray-200/60 pb-3 gap-3"
                   >
-                    {/* Image */}
                     {item.images?.[0] && (
-                      <Image
-                        src={item.images[0]}
-                        alt={item.name}
-                        width={60}
-                        height={60}
-                        className="object-cover rounded-lg border flex-shrink-0"
-                      />
+                      <div className="relative w-12 h-12 bg-white rounded-xl overflow-hidden p-1 flex-shrink-0 border border-[#E8DFC8]">
+                        <Image
+                          src={item.images[0]}
+                          alt={item.name}
+                          fill
+                          className="object-contain"
+                        />
+                      </div>
                     )}
 
-                    {/* Product Info */}
-                    <div className="flex-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 w-full">
+                    <div className="flex-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 w-full">
                       <div className="flex-1">
-                        <div className="font-medium">{item.name}</div>
-                        <div className="text-sm text-gray-500">₹{item.price}</div>
+                        <div className="font-bold text-[#132E27]">{item.name}</div>
+                        <div className="text-xs text-gray-500">₹{item.price}</div>
                       </div>
 
-                      {/* Quantity & subtotal */}
-                      <div className="flex items-center gap-4 text-center">
+                      <div className="flex items-center gap-3 text-center">
                         {urlProduct && cartItems.length === 1 ? (
                           <div className="flex items-center gap-1">
-                            <label className="text-sm text-gray-600">Qty</label>
+                            <label className="text-xs text-gray-600">Qty</label>
                             <input
                               type="number"
                               min={1}
@@ -269,16 +243,16 @@ export default function OrderPage() {
                                   Math.max(1, Number(e.target.value) || 1)
                                 )
                               }
-                              className="w-16 border border-gray-300 rounded px-2 py-1"
+                              className="w-14 border border-[#E8DFC8] rounded-lg px-2 py-1 text-xs bg-white"
                             />
                           </div>
                         ) : (
-                          <div className="text-sm font-semibold">
+                          <div className="text-xs font-semibold">
                             Qty: {item.quantity}
                           </div>
                         )}
 
-                        <div className="font-semibold">
+                        <div className="font-bold text-[#C59B4E] text-sm">
                           ₹{item.price * item.quantity}
                         </div>
                       </div>
@@ -287,68 +261,66 @@ export default function OrderPage() {
                 ))}
               </ul>
 
-              <hr className="my-3" />
-
-              <div className="flex justify-between text-gray-700 mb-1">
-                <div className="font-medium">Total items</div>
-                <div className="font-semibold">{totalQuantity}</div>
+              <div className="flex justify-between text-gray-700 text-xs mt-3 pt-2 border-t border-[#E8DFC8]">
+                <div className="font-semibold">Total items</div>
+                <div className="font-bold">{totalQuantity}</div>
               </div>
 
-              <div className="flex justify-between text-pink-700 font-bold text-lg">
+              <div className="flex justify-between text-[#132E27] font-bold text-base mt-2">
                 <div>Grand Total</div>
-                <div>₹{grandTotal}</div>
+                <div className="text-[#C59B4E] text-xl">₹{grandTotal}</div>
               </div>
             </div>
           </>
         )}
 
         {status === "success" ? (
-          <div className="text-center">
-            <div className="text-green-600 font-semibold text-lg">
+          <div className="text-center space-y-4">
+            <div className="text-emerald-700 font-bold text-lg bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
               ✅ Thank you! Your order has been placed successfully.
             </div>
 
-            <div className="flex gap-4 mt-6">
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <Link
                 href="/"
-                className="inline-block bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 transition"
+                className="flex-1 bg-[#16342E] text-white px-5 py-2.5 rounded-full text-xs font-bold hover:bg-[#102722] transition text-center"
               >
                 Go Back to Home
               </Link>
               <Link
                 href="/my-orders"
-                className="inline-block bg-orange-500 text-white px-6 py-2 rounded-lg hover:bg-orange-600 transition"
+                className="flex-1 bg-[#C59B4E] text-[#132E27] px-5 py-2.5 rounded-full text-xs font-bold hover:bg-[#b0873a] transition text-center"
               >
                 View My Orders
               </Link>
             </div>
 
-            <p className="text-gray-700 mt-4">
-              Want to know about your delivery?{" "}
+            <p className="text-xs text-gray-600 pt-2">
+              Questions about delivery?{" "}
               <Link
                 href="/contact"
-                className="text-green-600 font-medium hover:underline"
+                className="text-[#C59B4E] font-bold hover:underline"
               >
                 Contact us on WhatsApp
               </Link>
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-3">
             <input
               type="text"
               name="name"
               required
               placeholder="Full name"
-              className="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-pink-400"
+              className="w-full border border-[#E0D4BB] rounded-xl p-3 text-sm focus:outline-none focus:border-[#C59B4E] bg-[#FAF5ED]"
             />
 
             <input
               type="email"
               name="email"
               required
-              placeholder="Email"
-              className="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-pink-400"
+              placeholder="Email address"
+              className="w-full border border-[#E0D4BB] rounded-xl p-3 text-sm focus:outline-none focus:border-[#C59B4E] bg-[#FAF5ED]"
             />
 
             <input
@@ -356,7 +328,7 @@ export default function OrderPage() {
               name="phone"
               required
               placeholder="Phone number"
-              className="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-pink-400"
+              className="w-full border border-[#E0D4BB] rounded-xl p-3 text-sm focus:outline-none focus:border-[#C59B4E] bg-[#FAF5ED]"
             />
 
             <div>
@@ -367,13 +339,13 @@ export default function OrderPage() {
                 placeholder="Delivery address"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-pink-400"
+                className="w-full border border-[#E0D4BB] rounded-xl p-3 text-sm focus:outline-none focus:border-[#C59B4E] bg-[#FAF5ED] resize-none"
               />
               <button
                 type="button"
                 onClick={handleGetLocation}
                 disabled={loadingLocation}
-                className="mt-2 text-sm text-pink-600 hover:text-pink-700 font-medium"
+                className="mt-1 text-xs text-[#C59B4E] hover:underline font-bold"
               >
                 {loadingLocation
                   ? "Fetching location..."
@@ -385,51 +357,53 @@ export default function OrderPage() {
               name="message"
               rows={2}
               placeholder="Any special instructions — e.g., mention color preference"
-              className="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-pink-400 placeholder:text-pink-400 text-sm"
+              className="w-full border border-[#E0D4BB] rounded-xl p-3 text-sm focus:outline-none focus:border-[#C59B4E] bg-[#FAF5ED] resize-none"
             />
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-xs font-bold text-gray-700 mb-2">
                 Payment Method
               </label>
-              <div className="flex gap-4">
-                <label className="flex items-center">
+              <div className="flex gap-4 text-xs font-medium">
+                <label className="flex items-center gap-1.5 cursor-pointer">
                   <input
                     type="radio"
                     name="paymentMethod"
                     value="COD"
                     checked={paymentMethod === "COD"}
                     onChange={(e) => setPaymentMethod(e.target.value)}
-                    className="mr-2"
+                    className="accent-[#C59B4E]"
                   />
                   Cash on Delivery (COD)
                 </label>
-                <label className="flex items-center">
+                <label className="flex items-center gap-1.5 cursor-pointer">
                   <input
                     type="radio"
                     name="paymentMethod"
                     value="Online"
                     checked={paymentMethod === "Online"}
                     onChange={(e) => setPaymentMethod(e.target.value)}
-                    className="mr-2"
+                    className="accent-[#C59B4E]"
                   />
                   Online Payment
                 </label>
               </div>
             </div>
 
-            <button
-              type="submit"
-              disabled={status === "loading"}
-              className="w-full bg-pink-500 text-white font-semibold py-2 rounded-lg hover:bg-pink-600 transition"
-            >
-              {status === "loading" ? "Sending Order..." : "Place Order"}
-            </button>
+            <div className="pt-2">
+              <button
+                type="submit"
+                disabled={status === "loading"}
+                className="w-full bg-[#16342E] text-white font-bold py-3 rounded-xl hover:bg-[#102722] transition shadow-md text-sm"
+              >
+                {status === "loading" ? "Sending Order..." : "Place Order"}
+              </button>
+            </div>
           </form>
         )}
 
         {status === "error" && (
-          <p className="text-red-600 text-center mt-4">
+          <p className="text-rose-600 text-center text-xs mt-4 font-semibold">
             ❌ Something went wrong. Please try again.
           </p>
         )}

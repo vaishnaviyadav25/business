@@ -3,529 +3,289 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/autoplay";
-import "swiper/css/pagination";
-import { Autoplay, Pagination } from "swiper/modules";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { Heart, ShieldCheck, RotateCcw, PackageCheck, Truck, Award } from "lucide-react";
 import ReviewModal from "./ReviewModal";
 
-
 export default function HomePage() {
-
-  const [reviews, setReviews] = useState<Array<{ text: string; name: string; rating: number; date: string }>>([]);
-  const [promotionalPosters, setPromotionalPosters] = useState<Array<{ title: string; subtitle: string; description: string; image: string; gradient: string; link: string; badge: string; }>>([
-    {
-      title: "Macramé Sling Bag",
-      subtitle: "₹450",
-      description: "Stylish & Handcrafted",
-      image: "/Bag.jpeg",
-      gradient: "from-pink-300 via-rose-300 to-pink-300",
-      link: "/product",
-      badge: "Best Seller",
-    },
-    {
-      title: "Beaded Keychain",
-      subtitle: "₹159",
-      description: " Keychain pack of 1 ",
-      image: "/Keychain.jpeg",
-      gradient: "from-purple-300 via-pink-300 to-purple-300",
-      link: "/product",
-      badge: "New",
-    },
-  ]);
-  const [bestSellers, setBestSellers] = useState<Array<{ title: string; subtitle: string; description: string; image: string; gradient: string; link: string; badge: string; }>>([]);
+  const [reviews, setReviews] = useState<Array<{ text: string; name: string; rating: number; date: string; avatar?: string }>>([]);
   const [showReviewModal, setShowReviewModal] = useState(false);
+  const [wishlist, setWishlist] = useState<number[]>([]);
+
+  const toggleWishlist = (id: number) => {
+    setWishlist(prev => 
+      prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
+    );
+  };
 
   useEffect(() => {
     const fetchReviews = async () => {
       try {
-        const response = await axios.get('/api/reviews');
-        setReviews((response.data as any).reviews);
+        const response = await axios.get<{ reviews: Array<{ text: string; name: string; rating: number; date: string; avatar?: string }> }>('/api/reviews');
+        const data = response.data as any;
+        if (data?.reviews?.length > 0) {
+          setReviews(data.reviews);
+        } else {
+          throw new Error('No reviews');
+        }
       } catch (error) {
-        console.error('Error fetching reviews:', error);
-        // Fallback to default reviews if API fails
         setReviews([
-          { text: "The macramé sling bag is stunning — perfect for daily use!", name: "Varsha", rating: 5, date: "" },
-          { text: "The resin pendant I ordered is unique and so pretty!", name: "Gaytri", rating: 5, date: "" },
-          { text: "Loved the silk thread earrings — super elegant!", name: "Riya", rating: 5, date: "" },
-          { text: "Amazing packaging and fast delivery! Definitely ordering again 💕", name: "Sneha", rating: 5, date: "" },
-          { text: "The wall hanging added such warmth to my living room ✨", name: "Prachi", rating: 5, date: "" },
-          { text: "Beautiful craftsmanship — every detail is perfect ❤️", name: "Ananya", rating: 5, date: "" },
+          {
+            text: "The bouquet was even more beautiful in person! Perfect gift for my sister. Highly recommend! 💕",
+            name: "Priya S.",
+            rating: 5,
+            date: "2 days ago",
+            avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80"
+          },
+          {
+            text: "Loved the quality and packaging. Everything was so thoughtfully handmade.",
+            name: "Ananya R.",
+            rating: 5,
+            date: "1 week ago",
+            avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
+          },
+          {
+            text: "Custom order was exactly how I imagined. Thank you so much! ✨",
+            name: "Neha M.",
+            rating: 5,
+            date: "2 weeks ago",
+            avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=80"
+          },
         ]);
       }
     };
-
-    const fetchPromotionalProducts = async () => {
-      try {
-        const response = await axios.get('/api/promotional');
-        setPromotionalPosters(response.data as Array<{ title: string; subtitle: string; description: string; image: string; gradient: string; link: string; badge: string; }>);
-      } catch (error) {
-        console.error('Error fetching promotional products:', error);
-        // Fallback to default promotional posters if API fails
-        setPromotionalPosters([
-          {
-            title: "Macramé Sling Bag",
-            subtitle: "₹450",
-            description: "Stylish & Handcrafted",
-            image: "/Bag.jpeg",
-            gradient: "from-pink-300 via-rose-300 to-pink-300",
-            link: "/product",
-            badge: "Best Seller",
-          },
-          {
-            title: "Beaded Keychain",
-            subtitle: "₹159",
-            description: " Keychain pack of 1 ",
-            image: "/Keychain.jpeg",
-            gradient: "from-purple-300 via-pink-300 to-purple-300",
-            link: "/product",
-            badge: "New",
-          },
-
-        ]);
-      }
-    };
-
-    const fetchBestSellers = async () => {
-      try {
-        const response = await axios.get('/api/best-sellers');
-        setBestSellers(response.data as Array<{ title: string; subtitle: string; description: string; image: string; gradient: string; link: string; badge: string; }>);
-      } catch (error) {
-        console.error('Error fetching best sellers:', error);
-        // Fallback to default best sellers if API fails
-        setBestSellers([
-          {
-            title: "Macramé Sling Bag",
-            subtitle: "₹450",
-            description: "Stylish & Handcrafted",
-            image: "/Bag.jpeg",
-            gradient: "from-pink-300 via-rose-300 to-pink-300",
-            link: "/product",
-            badge: "Best Seller",
-          },
-          {
-            title: "Beaded Keychain",
-            subtitle: "₹159",
-            description: " Keychain pack of 1 ",
-            image: "/Keychain.jpeg",
-            gradient: "from-purple-300 via-pink-300 to-purple-300",
-            link: "/product",
-            badge: "New",
-          },
-
-        ]);
-      }
-    };
-
     fetchReviews();
-    fetchPromotionalProducts();
-    fetchBestSellers();
   }, []);
 
-  // Promotional posters for the scrolling banner - Professional with product focus
   const handleSubmitReview = async (rating: number, comment: string) => {
     try {
-      await axios.post('/api/review', {
-        rating,
-        comment,
-        type: 'general'
-      });
-      // Refresh reviews after submission
+      await axios.post('/api/review', { rating, comment, type: 'general' });
       const response = await axios.get('/api/reviews');
-      setReviews((response.data as any).reviews);
+      const data = response.data as any;
+      setReviews(data.reviews);
     } catch (error) {
       console.error('Error submitting review:', error);
       throw error;
     }
   };
 
+  // Categories list
+  const categories = [
+    { title: "Crochet Flowers", image: "/cat_crochet.jpg", link: "/product?category=crochet" },
+    { title: "Macramé Bags", image: "/Bag.jpeg", link: "/product?category=bags" },
+    { title: "Embroidery & Hair Clips", image: "/Butterflies.jpeg", link: "/product?category=clips" },
+    { title: "Keychains & Charms", image: "/beadskeychain.jpeg", link: "/product?category=keychains" },
+    { title: "Gift Hampers", image: "/potli.jpeg", link: "/product?category=hampers" },
+    { title: "Rakhi Collection", image: "/bracelet.jpeg", link: "/product?category=rakhi" },
+  ];
 
+  // Best Sellers list
+  const bestSellersList = [
+    {
+      id: 1,
+      title: "Crochet Tulip Bouquet",
+      rating: 5.0,
+      reviewsCount: 48,
+      price: "₹599",
+      image: "/hero_crochet_flowers.jpg",
+      badge: "Bestseller",
+      badgeColor: "bg-amber-100 text-amber-900 border-amber-300",
+    },
+    {
+      id: 2,
+      title: "Handmade Embroidered Hair Clip",
+      rating: 4.9,
+      reviewsCount: 38,
+      price: "₹89",
+      image: "/Butterflies.jpeg",
+      badge: "New",
+      badgeColor: "bg-emerald-100 text-emerald-900 border-emerald-300",
+    },
+    {
+      id: 3,
+      title: "Crochet Sunflower",
+      rating: 5.0,
+      reviewsCount: 52,
+      price: "₹120",
+      image: "/rose.jpeg",
+      badge: "Bestseller",
+      badgeColor: "bg-amber-100 text-amber-900 border-amber-300",
+    },
+    {
+      id: 4,
+      title: "Macramé Keychain",
+      rating: 4.8,
+      reviewsCount: 15,
+      price: "₹129",
+      image: "/Keychain.jpeg",
+      badge: "New",
+      badgeColor: "bg-emerald-100 text-emerald-900 border-emerald-300",
+    },
+  ];
+
+  // Why choose handmade
+  const whyHandmadeFeatures = [
+    {
+      icon: "💖",
+      title: "Made with Love",
+      description: "Each piece is crafted with care and passion",
+    },
+    {
+      icon: "🌸",
+      title: "Unique Designs",
+      description: "Thoughtful designs you won't find anywhere else",
+    },
+    {
+      icon: "🌱",
+      title: "Eco-Friendly",
+      description: "Sustainable materials for a better tomorrow",
+    },
+    {
+      icon: "🎁",
+      title: "Perfect for Gifting",
+      description: "Ideal for every occasion and celebration",
+    },
+    {
+      icon: "🎀",
+      title: "Support Small Business",
+      description: "Your support helps a small business grow",
+    },
+  ];
+
+  // Service Perks
+  const servicePerks = [
+    { icon: <ShieldCheck className="w-6 h-6 text-[#C59B4E]" />, title: "Secure Payments" },
+    { icon: <RotateCcw className="w-6 h-6 text-[#C59B4E]" />, title: "Easy Returns" },
+    { icon: <PackageCheck className="w-6 h-6 text-[#C59B4E]" />, title: "7-Days Replacement" },
+    { icon: <Award className="w-6 h-6 text-[#C59B4E]" />, title: "Premium Packaging" },
+    { icon: <Truck className="w-6 h-6 text-[#C59B4E]" />, title: "On-Time Delivery" },
+  ];
+
+  // Instagram gallery
+  const instagramGallery = [
+    { image: "/rose.jpeg", title: "Crochet Sunflower" },
+    { image: "/Bag.jpeg", title: "Macrame Bag" },
+    { image: "/hero_crochet_flowers.jpg", title: "Tulip Bouquet" },
+    { image: "/beadskeychain.jpeg", title: "Beaded Charms" },
+    { image: "/minicharm.jpeg", title: "Mini Charms" },
+    { image: "/potli.jpeg", title: "Gift Potli" },
+  ];
 
   return (
-    <main className="bg-gradient-to-b from-pink-50 to-white text-gray-800">
-      {/* 🎨 Scrolling Promotional Banner */}
-    <section className="relative w-full h-[500px] md:h-[600px] overflow-hidden">
-  <Swiper
-    modules={[Autoplay, Pagination]}
-    autoplay={{
-      delay: 2000,
-      disableOnInteraction: false,
-      pauseOnMouseEnter: true,
-    }}
-    speed={800}
-    loop={promotionalPosters.length > 1}
-    pagination={{
-      clickable: true,
-      dynamicBullets: true,
-    }}
-    className="h-full w-full mt-10"
-  >
-    {promotionalPosters.map((poster, index) => (
-      <SwiperSlide key={index} className="pointer-events-auto">
-        <div className={`relative h-full w-full bg-gradient-to-br ${poster.gradient} flex items-center justify-center overflow-hidden`}>
-
-          {/* Ambient glow layers - Desktop only */}
-          <div className="hidden md:block">
-            <motion.div
-              className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-white/20 blur-[50px]"
-              animate={{ opacity: [0.25, 0.4, 0.25], scale: [1, 1.1, 1] }}
-              transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-            />
-            <motion.div
-              className="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-rose-200/30 blur-[70px]"
-              animate={{ opacity: [0.15, 0.3, 0.15], scale: [1, 1.12, 1] }}
-              transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-            />
-          </div>
-
-          {/* Main Square Container */}
-          <Link
-            href="/product"
-            className="group pointer-events-auto block relative w-[90%] h-[80%] max-w-4xl max-h-[450px] flex flex-col md:flex-row items-center justify-between bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 shadow-2xl overflow-hidden md:hover:bg-white/15 transition-all duration-300 cursor-pointer"
-          >
-            {/* Left Side - Product Image */}
-            <div className="relative w-full md:w-1/2 h-full flex items-center justify-center p-6 md:p-8">
-              <motion.div
-                initial={{ scale: 0.9, opacity: 0, rotate: -6 }}
-                animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                transition={{ duration: 0.8, delay: 0.2, type: "spring", stiffness: 120 }}
-                className="relative z-10 w-full h-full flex items-center justify-center"
-              >
-                <div className="relative w-full h-full max-w-xs max-h-80 p-2 rounded-xl bg-gradient-to-br from-white/70 via-white/30 to-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
-                  <div className="relative w-full h-full bg-white/20 backdrop-blur-md rounded-lg border border-white/30 overflow-hidden">
-                    <motion.div
-                      initial={{ y: 20, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      transition={{ delay: 0.35, duration: 0.6 }}
-                      className="w-full h-full flex items-center justify-center md:group-hover:-translate-y-2 transition-transform duration-300"
-                    >
-                      <div className="relative w-full h-full flex items-center justify-center p-4">
-                        <Image
-                          src={poster.image}
-                          alt={poster.title}
-                          width={400}
-                          height={300}
-                          quality={75}
-                          loading={index === 0 ? "eager" : "lazy"}
-                          sizes="(max-width: 768px) 300px, (max-width: 1024px) 400px, 500px"
-                          className="w-full h-full max-h-64 object-contain drop-shadow-2xl"
-                        />
-                      </div>
-                    </motion.div>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Floating Badge */}
-              <motion.div
-                className="absolute top-4 left-4 bg-white text-pink-600 font-bold px-3 py-1 rounded-lg text-sm shadow-[0_10px_30px_rgba(255,255,255,0.4)] border border-white/70"
-                initial={{ scale: 0, rotate: -180 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ delay: 0.6, type: "spring" }}
-              >
-                {poster.badge}
-              </motion.div>
-            </div>
-
-            {/* Right Side - Content (Desktop only) */}
-            <div className="absolute md:relative w-full md:w-1/2 h-full flex items-center justify-center p-6 md:p-8 bg-gradient-to-l md:bg-gradient-to-r from-black/40 md:from-transparent to-transparent">
-              <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
-                className="text-center md:text-left z-20 w-full max-w-md"
-              >
-                <div className="hidden md:block">
-                  <motion.h2
-                    className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3 drop-shadow-2xl leading-tight"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 }}
-                  >
-                    {poster.title}
-                  </motion.h2>
-                  <motion.p
-                    className="text-xl md:text-2xl text-white/95 mb-2 font-extrabold drop-shadow-lg tracking-tight"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.6 }}
-                  >
-                    {poster.subtitle}
-                  </motion.p>
-
-                  {/* Rating */}
-                  <motion.div
-                    className="flex items-center justify-center md:justify-start gap-2 text-white/90 mb-3"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.65 }}
-                  >
-                    <span className="text-yellow-300">★★★★★</span>
-                    <span className="text-xs">4.9/5 • 120+ reviews</span>
-                  </motion.div>
-
-                  <motion.p
-                    className="text-sm md:text-base text-white/90 mb-6 drop-shadow-md leading-relaxed"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.7 }}
-                  >
-                    {poster.description}
-                  </motion.p>
-
-                  <motion.div
-                    className="flex items-center justify-center md:justify-start gap-2"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.8 }}
-                  >
-                    <span className="inline-block bg-white text-pink-600 font-bold py-2 px-5 rounded-lg shadow-2xl md:hover:bg-pink-50 md:hover:shadow-pink-500/50 transition-all duration-300 transform md:group-hover:scale-105 text-sm cursor-pointer">
-                      Shop Now →
-                    </span>
-                    <span className="inline-block bg-white/15 text-white font-semibold py-2 px-5 rounded-lg border border-white/40 md:hover:bg-white/25 transition-all duration-300 text-sm cursor-pointer">
-                      View Details
-                    </span>
-                  </motion.div>
-
-                  {/* Small preview chips */}
-                  <motion.div
-                    className="mt-4 hidden md:flex items-center gap-2"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.9 }}
-                  >
-                    {[bestSellers[0]?.image, bestSellers[1]?.image, bestSellers[2]?.image]
-                      .filter(Boolean)
-                      .map((thumb, i) => (
-                        <div key={`thumb-${i}`} className="w-8 h-8 relative rounded-lg overflow-hidden ring-2 ring-white/70 shadow">
-                          <Image
-                            src={thumb as string}
-                            alt="thumb"
-                            fill
-                            quality={60}
-                            sizes="32px"
-                            className="object-cover"
-                            loading="lazy"
-                          />
-                        </div>
-                      ))}
-                    <span className="text-white/90 text-xs">More colors &amp; styles</span>
-                  </motion.div>
-                </div>
-              </motion.div>
-            </div>
-          </Link>
-
-          {/* Animated Background Pattern - Desktop only */}
-          <div className="hidden md:block pointer-events-none absolute inset-0 opacity-10">
-            <motion.div
-              className="absolute top-0 right-0 w-64 h-64 bg-white rounded-lg blur-3xl"
-              animate={{
-                scale: [1, 1.2, 1],
-                x: [0, 50, 0],
-                y: [0, 30, 0],
-              }}
-              transition={{
-                duration: 8,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
-          </div>
-        </div>
-      </SwiperSlide>
-    ))}
-  </Swiper>
-
-  <div className="mt-12 text-center">
-    <p className="text-gray-600 mb-6 text-lg">Loved our products? Share your experience!</p>
-    <button
-      onClick={() => setShowReviewModal(true)}
-      className="inline-block bg-gradient-to-r from-pink-500 to-rose-500 md:hover:from-pink-600 md:hover:to-rose-600 text-white font-semibold py-3 px-8 rounded-full shadow-xl md:hover:shadow-2xl transition-all duration-300 transform md:group-hover:scale-105"
-    >
-      Write a Review ⭐
-    </button>
-  </div>
-</section>
-
-      {/* 🎁 Offer Banner */}
-      <div className="bg-pink-500 text-white py-3 overflow-hidden relative">
-        <motion.div
-          className="whitespace-nowrap text-center text-lg font-medium tracking-wide flex"
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-        >
-          <span className="mr-[400px]">
-            🎁 Special Offer: Get a FREE GIFT on your FIRST order above ₹250 💖
-          </span>
-          <span className="w-[400px] inline-block"></span>
-          <span className="mr-[400px]">
-            For <span className="font-semibold text-white">customized hampers 🎀</span>,
-            <span className="font-medium text-yellow-200">DM me on WhatsApp 💬</span>!
-
-          </span>
-        </motion.div>
-      </div>
-
-      {/* 🌸 Hero Section */}
-      <section className="relative text-center py-16 md:py-24 bg-gradient-to-br from-pink-50 via-white to-rose-50">
-        <div className="max-w-5xl mx-auto px-6 md:px-12">
+    <div className="bg-[#FAF5ED] text-[#132E27] font-sans">
+      
+      {/* 🌸 HERO SECTION */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#FAF5ED] via-[#F6EFE3] to-[#FAF5ED] pt-4 pb-12 md:py-16">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          
+          {/* Left Column */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="flex flex-col items-start space-y-6 text-left"
           >
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-transparent">
-              Every Piece Tells a Story — Crafted with Love 💖
+            {/* Tag Badge */}
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F2E8D8] border border-[#E0D4BB] text-[#B88E3D] text-xs md:text-sm font-bold tracking-wide">
+              <span>💖</span> MADE WITH LOVE, JUST FOR YOU <span className="text-xs">♡</span>
+            </span>
+
+            {/* Hero Heading */}
+            <h1 className="font-serif text-4xl md:text-6xl lg:text-6xl font-bold tracking-tight text-[#132E27] leading-[1.15]">
+              Handcrafted <br className="hidden sm:inline" />
+              Gifts Made <br className="hidden sm:inline" />
+              with <span className="relative text-[#B88E3D] inline-block font-serif italic">
+                Love
+                <svg className="absolute -bottom-1 left-0 w-full h-3 text-[#C59B4E]/40" viewBox="0 0 100 20" preserveAspectRatio="none">
+                  <path d="M0 15 Q 50 0, 100 15" stroke="currentColor" strokeWidth="4" fill="none" strokeLinecap="round" />
+                </svg>
+              </span> <span className="text-[#B88E3D] text-3xl md:text-5xl inline-block ml-1">♡</span>
             </h1>
-            <p className="text-lg md:text-xl mb-10 text-gray-600 max-w-2xl mx-auto leading-relaxed">
-              Macramé Bags &amp; Aesthetic Phone Charms  • Flower Keychains • Embriodery Hair clips • Customized Hampers
+
+            {/* Subtitle Description */}
+            <p className="text-gray-700 text-base md:text-lg max-w-lg leading-relaxed font-normal">
+              Crochet flowers, macramé bags, embroidery, keychains &amp; more — everything handmade to make your moments special.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+
+            {/* Call to Action Buttons */}
+            <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href="/product"
-                className="inline-block bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold py-4 px-10 rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#16342E] text-white font-medium text-sm md:text-base hover:bg-[#102722] shadow-lg transition-all duration-300 transform hover:-translate-y-0.5"
               >
-                Shop Now
+                Shop Collection
+                <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs">
+                  →
+                </span>
               </Link>
-              <button
-                onClick={() => setShowReviewModal(true)}
-                className="inline-block bg-white text-pink-600 border-2 border-pink-600 hover:bg-pink-50 font-semibold py-3 px-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 text-sm"
+
+              <Link
+                href="/custom-order"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#132E27] border border-[#C59B4E] font-semibold text-sm md:text-base hover:bg-[#F2E8D8] transition-all duration-300 shadow-sm"
               >
-                Write a Review ⭐
-              </button>
+                Custom Order Studio
+                <span className="w-5 h-5 rounded-full bg-[#C59B4E] text-[#132E27] flex items-center justify-center text-[10px] font-bold">
+                  🌿
+                </span>
+              </Link>
+            </div>
+
+            {/* Trust Highlights Grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 w-full border-t border-[#E8DFC8]">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-full bg-[#F2E8D8] flex items-center justify-center text-[#132E27] text-sm font-bold">
+                  💖
+                </div>
+                <span className="text-xs text-gray-800 font-medium">100% Handmade</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-full bg-[#F2E8D8] flex items-center justify-center text-[#132E27] text-sm font-bold">
+                  💎
+                </div>
+                <span className="text-xs text-gray-800 font-medium">Premium Quality</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-full bg-[#F2E8D8] flex items-center justify-center text-[#132E27] text-sm font-bold">
+                  🎁
+                </div>
+                <span className="text-xs text-gray-800 font-medium">Customized Gifts</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-full bg-[#F2E8D8] flex items-center justify-center text-[#132E27] text-sm font-bold">
+                  🚚
+                </div>
+                <span className="text-xs text-gray-800 font-medium">Pan India Shipping</span>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Column Image */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="relative flex items-center justify-center"
+          >
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white p-2.5 max-w-md w-full">
+              <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden">
+                <Image
+                  src="/hero_crochet_flowers.jpg"
+                  alt="Handcrafted Crochet Bouquet"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 500px"
+                  className="object-cover hover:scale-105 transition-transform duration-700"
+                  priority
+                />
+              </div>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* 🌿 About Section */}
-      <section className="text-center py-20 px-6 md:px-20 bg-gradient-to-b from-white to-pink-50">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-transparent">
-              About Me
-            </h2>
-            <div className="w-24 h-1.5 bg-gradient-to-r from-pink-400 to-rose-400 mx-auto mb-8 rounded-full"></div>
-            <p className="max-w-3xl mx-auto text-lg md:text-xl leading-relaxed text-gray-700">
-              Hi, I&apos;m <span className="font-semibold text-pink-600">Vaishnavi</span> — a passionate
-              artist who finds beauty in handmade creations. From intricate{" "}
-              <span className="font-medium text-pink-600">macramé bags</span>, dreamy{" "}
-              <span className="font-medium text-pink-600">aesthetic beads phone charms</span>, vibrant{" "}
-              <span className="font-medium text-pink-600">flower bouquet keychains</span>, delicate{" "}
-              <span className="font-medium text-pink-600">embroidery hair clips</span>, to charming{" "}
-              <span className="font-medium text-pink-600">macramé daisy keychains</span>, every piece I create
-              carries a touch of warmth, patience, and love. My goal is to turn simple materials
-              into meaningful treasures that bring joy and elegance to your everyday life ✨
-            </p>
 
-          </motion.div>
-        </div>
-      </section>
-
-      {/* 🛍️ Featured Products — Auto Slide */}
-      <section className="py-20 px-6 md:px-20 bg-gradient-to-b from-white to-pink-50 relative overflow-hidden">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-transparent">
-            Best Sellers ✨
-          </h2>
-          <div className="w-24 h-1.5 bg-gradient-to-r from-pink-400 to-rose-400 mx-auto rounded-full"></div>
-        </motion.div>
-
-        <Swiper
-          modules={[Autoplay]}
-          autoplay={{
-            delay: 1000,
-            disableOnInteraction: false,
-            pauseOnMouseEnter: true,
-          }}
-          speed={2000}
-          loop={bestSellers.length > 3}
-          spaceBetween={30}
-          slidesPerView={1}
-          breakpoints={{
-            640: { slidesPerView: 1 },
-            768: { slidesPerView: 2 },
-            1024: { slidesPerView: 3 },
-          }}
-        >
-          {bestSellers.map((item, index) => (
-            <SwiperSlide key={index}>
-              <motion.div
-                whileHover={{
-                  rotateY: index % 2 === 0 ? 10 : -10,
-                  scale: 1.05,
-                  boxShadow: "0 20px 60px rgba(236, 72, 153, 0.4)",
-                }}
-                className="relative bg-white rounded-3xl shadow-2xl p-6 border border-pink-100 flex flex-col items-center justify-center overflow-hidden group"
-              >
-                <div className="absolute top-5 right-6 text-3xl text-pink-300 animate-bounce">✨</div>
-
-                <div className="w-full h-64 bg-gradient-to-br from-pink-100 to-white rounded-2xl overflow-hidden flex items-center justify-center mb-5 shadow-inner">
-                  <motion.div whileHover={{ scale: 1.1 }} transition={{ duration: 0.4 }} className="max-h-[240px] w-auto">
-                    <div className="relative max-h-[240px] w-auto">
-                      <Image
-                        src={item.image}
-                        alt={item.title}
-                        width={300}
-                        height={300}
-                        quality={75}
-                        loading={index === 0 ? "eager" : "lazy"}
-                        sizes="(max-width: 768px) 250px, 300px"
-                        className="max-h-[240px] w-auto object-contain drop-shadow-md"
-                      />
-                    </div>
-                  </motion.div>
-                </div>
-
-                <h3 className="text-2xl font-bold text-gray-800 mb-2" title={item.title}>
-                  {item.title.length > 25 ? `${item.title.substring(0, 25)}...` : item.title}
-                </h3>
-                <p className="text-pink-600 font-semibold text-lg">{item.subtitle}</p>
-
-                <Link
-                  href="/product"
-                  className="mt-4 bg-pink-500 hover:bg-pink-600 text-white font-semibold py-2 px-6 rounded-full shadow-lg transition"
-                >
-                  View
-                </Link>
-              </motion.div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-
-        <div className="text-center mt-20">
-          <Link
-            href="/product"
-            className="bg-pink-500 hover:bg-pink-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition"
-          >
-            Explore More →
-          </Link>
-        </div>
-      </section>
-
-      {/* 💬 Testimonials */}
-      {/* 💬 Testimonials – Auto Scrolling Carousel */}
-      <section className="py-20 text-center px-6 md:px-20 bg-gradient-to-b from-pink-50 to-white">
+      {/* 🌼 SHOP BY CATEGORY SECTION */}
+      <section className="py-16 md:py-20 px-4 md:px-8 max-w-7xl mx-auto text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -533,149 +293,398 @@ export default function HomePage() {
           transition={{ duration: 0.6 }}
           className="mb-12"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-transparent">
-            Customer Love ❤️
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#132E27] mb-2">
+            Shop by Category
           </h2>
-          <div className="w-24 h-1.5 bg-gradient-to-r from-pink-400 to-rose-400 mx-auto rounded-full"></div>
+          <p className="text-gray-600 text-sm md:text-base">
+            Explore our most-loved handmade collections
+          </p>
         </motion.div>
 
-        <Swiper
-          modules={[Autoplay, Pagination]}
-          autoplay={{
-            delay: 2500,
-            disableOnInteraction: false,
-          }}
-          loop={true}
-          spaceBetween={30}
-          slidesPerView={1}
-          pagination={{ clickable: true }}
-          breakpoints={{
-            768: { slidesPerView: 2 },
-            1024: { slidesPerView: 3 },
-          }}
-          className="max-w-6xl mx-auto"
-        >
-          {reviews.map((review, index) => (
-            <SwiperSlide key={index}>
+        {/* Categories Circle Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 md:gap-8">
+          {categories.map((category, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+            >
+              <Link href={category.link} className="group flex flex-col items-center">
+                <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[#F2E8D8] p-2 border border-[#E0D4BB] shadow-sm group-hover:shadow-md group-hover:border-[#C59B4E] transition-all duration-300 mb-3 flex items-center justify-center">
+                  <div className="relative w-full h-full rounded-full overflow-hidden">
+                    <Image
+                      src={category.image}
+                      alt={category.title}
+                      fill
+                      sizes="144px"
+                      className="object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                  </div>
+                </div>
+                <span className="font-semibold text-xs sm:text-sm text-[#132E27] group-hover:text-[#C59B4E] transition-colors text-center px-1">
+                  {category.title}
+                </span>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* View All Collections Button */}
+        <div className="mt-12">
+          <Link
+            href="/product"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#C59B4E] text-[#132E27] text-sm font-bold hover:bg-[#F2E8D8] transition-colors"
+          >
+            View All Collections
+            <span className="w-5 h-5 rounded-full bg-[#C59B4E] text-[#132E27] flex items-center justify-center text-xs">
+              →
+            </span>
+          </Link>
+        </div>
+      </section>
+
+
+      {/* ✨ BEST SELLERS SECTION */}
+      <section className="py-16 md:py-20 bg-[#F5EFE4] border-y border-[#E8DFC8]">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          
+          <div className="flex items-end justify-between mb-10">
+            <div>
+              <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#132E27] flex items-center gap-2">
+                Best Sellers <span className="text-xl">✨</span>
+              </h2>
+              <p className="text-gray-600 text-sm md:text-base mt-1">
+                Handpicked favorites, just for you
+              </p>
+            </div>
+            <Link
+              href="/product"
+              className="text-xs md:text-sm font-bold text-[#132E27] hover:text-[#C59B4E] flex items-center gap-1 transition-colors"
+            >
+              View all <span className="text-xs">→</span>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {bestSellersList.map((item) => (
               <motion.div
-                initial={{ opacity: 0, y: 30 }}
+                key={item.id}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-white p-8 rounded-3xl shadow-xl border border-pink-100 hover:shadow-2xl hover:scale-105 transition-all duration-300 mx-4"
+                transition={{ duration: 0.5 }}
+                className="bg-white rounded-2xl border border-[#E8DFC8] shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col group relative"
               >
-                <div className="text-4xl mb-4">💕</div>
-                <p className="italic text-gray-700 mb-6 text-lg leading-relaxed">
-                  &quot;{review.text}&quot;
-                </p>
-                <h4 className="font-semibold text-pink-600 text-lg">– {review.name}</h4>
+                <div className="relative aspect-square w-full bg-[#FAF5ED] p-4 overflow-hidden">
+                  <span className={`absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${item.badgeColor}`}>
+                    {item.badge}
+                  </span>
+
+                  <button
+                    onClick={() => toggleWishlist(item.id)}
+                    className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-gray-400 hover:text-rose-500 transition-colors shadow-sm"
+                    aria-label="Wishlist"
+                  >
+                    <Heart
+                      size={16}
+                      className={wishlist.includes(item.id) ? "fill-rose-500 text-rose-500" : ""}
+                    />
+                  </button>
+
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 300px"
+                    className="object-cover rounded-xl group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+
+                <div className="p-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="font-bold text-[#132E27] text-sm md:text-base mb-1 group-hover:text-[#C59B4E] transition-colors">
+                      {item.title}
+                    </h3>
+                    
+                    <div className="flex items-center gap-1.5 text-xs text-amber-500 mb-3">
+                      <div className="flex text-amber-400">
+                        {"★".repeat(Math.floor(item.rating))}
+                      </div>
+                      <span className="font-semibold text-gray-700">({item.reviewsCount})</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+                    <span className="font-bold text-[#132E27] text-base md:text-lg">
+                      {item.price}
+                    </span>
+
+                    <div className="flex items-center gap-2">
+                      <Link
+                        href="/product"
+                        className="px-4 py-1.5 rounded-full bg-[#16342E] hover:bg-[#102722] text-white text-xs font-bold shadow-sm transition-colors flex items-center gap-1"
+                      >
+                        Add to Cart
+                      </Link>
+                    </div>
+                  </div>
+                </div>
               </motion.div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* 💌 Contact / WhatsApp */}
-      <section className="text-center py-20 px-6 md:px-20 bg-gradient-to-br from-green-50 via-pink-50 to-white">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="max-w-2xl mx-auto"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-green-600 to-pink-600 bg-clip-text text-transparent">
-            Stay Connected 💌
-          </h2>
-          <div className="w-24 h-1.5 bg-gradient-to-r from-green-400 to-pink-400 mx-auto mb-8 rounded-full"></div>
-          <p className="text-gray-700 mb-10 text-lg md:text-xl leading-relaxed">
-            Be the first to know about new arrivals, discounts, and exclusive designs!
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold py-4 px-10 rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
-          >
-            Contact Us on WhatsApp
-          </Link>
-        </motion.div>
-      </section>
 
-      {/* 💕 Why Choose Us */}
-      <section className="py-20 bg-gradient-to-b from-white to-pink-50 text-center relative overflow-hidden">
+      {/* 💖 WHY CHOOSE HANDMADE SECTION */}
+      <section className="py-16 md:py-20 px-4 md:px-8 max-w-7xl mx-auto text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-16"
+          className="mb-12"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-transparent">
-            Why Choose Us 💕
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#132E27] mb-1">
+            Why Choose Handmade?
           </h2>
-          <div className="w-24 h-1.5 bg-gradient-to-r from-pink-400 to-rose-400 mx-auto rounded-full"></div>
+          <div className="text-[#C59B4E] text-sm">💕</div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 px-6 md:px-20">
-          {[
-            {
-              title: "Made Just for You",
-              desc: "Every product is crafted with personal attention — made in small batches to bring you something truly special 🎁",
-              icon: "🪡",
-            },
-            {
-              title: "Trendy & Timeless",
-              desc: "Our designs blend the latest trends with a touch of elegance, so they never go out of style ✨",
-              icon: "🌷",
-            },
-            {
-              title: "Packed with Care",
-              desc: "Each order is wrapped with love and attention — because unboxing should feel as special as the product itself 🎀",
-              icon: "📦",
-            },
-          ].map((item, index) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          {whyHandmadeFeatures.map((feat, i) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 50 }}
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
               viewport={{ once: true }}
-              className="bg-white rounded-3xl shadow-lg p-8 relative border border-pink-100 hover:shadow-2xl hover:scale-105 transition-transform duration-300"
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="p-6 rounded-2xl bg-[#FAF5ED] border border-[#E8DFC8] shadow-sm hover:shadow-md transition-shadow text-center flex flex-col items-center"
             >
-              <div className="text-5xl mb-4">{item.icon}</div>
-              <h3 className="text-2xl font-semibold text-pink-600 mb-3">{item.title}</h3>
-              <p className="text-gray-600">{item.desc}</p>
+              <div className="w-12 h-12 rounded-full bg-[#F2E8D8] flex items-center justify-center text-xl mb-4">
+                {feat.icon}
+              </div>
+              <h3 className="font-bold text-[#132E27] text-sm mb-1.5">
+                {feat.title}
+              </h3>
+              <p className="text-xs text-gray-600 leading-relaxed">
+                {feat.description}
+              </p>
             </motion.div>
           ))}
         </div>
       </section>
 
-      {/* 💬 Floating WhatsApp Button - Small Round */}
+
+      {/* 🌸 ABOUT ME SECTION ("Hi, I'm Vaishnavi") */}
+      <section id="about-section" className="py-16 md:py-24 bg-[#F5EFE4] border-t border-[#E8DFC8]">
+        <div className="max-w-6xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="relative flex justify-center"
+          >
+            <div className="relative rounded-3xl overflow-hidden border-4 border-white shadow-xl max-w-md w-full">
+              <div className="relative aspect-[4/3] w-full">
+                <Image
+                  src="/artisan_vaishnavi.jpg"
+                  alt="Vaishnavi - Artisan & Creator"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 500px"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-lg border border-[#E8DFC8] flex items-center gap-3">
+                <div className="flex -space-x-2">
+                  <div className="w-7 h-7 rounded-full border-2 border-white bg-[#C59B4E] overflow-hidden text-[9px] flex items-center justify-center text-white font-bold">🌸</div>
+                  <div className="w-7 h-7 rounded-full border-2 border-white bg-amber-400 overflow-hidden text-[9px] flex items-center justify-center text-white font-bold">✨</div>
+                  <div className="w-7 h-7 rounded-full border-2 border-white bg-emerald-600 overflow-hidden text-[9px] flex items-center justify-center text-white font-bold">💖</div>
+                </div>
+                <div className="text-left">
+                  <div className="font-bold text-[#132E27] text-xs">100+</div>
+                  <div className="text-[10px] text-gray-600 font-semibold">Happy Customers</div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="flex flex-col items-start space-y-5 text-left"
+          >
+            <span className="inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-[#F2E8D8] text-[#B88E3D] text-xs font-bold">
+              🌸 ABOUT ME <span className="text-[10px]">♡</span>
+            </span>
+
+            <h2 className="font-serif text-3xl md:text-5xl font-bold text-[#132E27]">
+              Hi, I&apos;m <span className="text-[#B88E3D] font-serif italic">Vaishnavi</span>
+            </h2>
+
+            <p className="text-gray-700 text-sm md:text-base leading-relaxed">
+              A passionate artist who finds beauty in handmade creations. From intricate macramé knotwork, vibrant aesthetic bead art, to charming crochet flowers and customized hampers — everything I make is crafted with love.
+            </p>
+
+            <p className="text-gray-700 text-sm md:text-base leading-relaxed">
+              My goal is to turn simple materials into meaningful keep-sakes that bring joy and add a touch of magic everyday life. ✨
+            </p>
+
+            <div className="pt-2">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#16342E] hover:bg-[#102722] text-white text-sm font-bold shadow-md transition-colors"
+              >
+                Read My Story
+                <span className="text-xs">→</span>
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+
+      {/* 💕 CUSTOMER LOVE TESTIMONIALS SECTION */}
+      <section className="py-16 md:py-20 px-4 md:px-8 max-w-7xl mx-auto text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-12"
+        >
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#132E27] flex items-center justify-center gap-2">
+            Customer Love <span className="text-[#C59B4E]">💕</span>
+          </h2>
+          <p className="text-gray-600 text-sm md:text-base mt-1">
+            What our lovely customers say
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {reviews.slice(0, 3).map((review, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="bg-white p-6 rounded-2xl border border-[#E8DFC8] shadow-sm flex flex-col justify-between text-left relative"
+            >
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-full bg-[#F2E8D8] text-[#132E27] flex items-center justify-center font-bold text-sm">
+                    {review.name.charAt(0)}
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-[#132E27] text-sm">{review.name}</h4>
+                    <div className="flex text-amber-400 text-xs">
+                      {"★".repeat(review.rating)}
+                    </div>
+                  </div>
+                </div>
+
+                <p className="text-gray-700 text-xs md:text-sm leading-relaxed mb-4 italic">
+                  &quot;{review.text}&quot;
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="mt-10">
+          <button
+            onClick={() => setShowReviewModal(true)}
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#C59B4E] text-[#132E27] text-xs md:text-sm font-bold hover:bg-[#F2E8D8] transition-colors"
+          >
+            Write a Review ⭐
+          </button>
+        </div>
+      </section>
+
+
+      {/* 📷 FOLLOW OUR JOURNEY SECTION */}
+      <section className="py-16 md:py-20 bg-[#F5EFE4] border-t border-[#E8DFC8]">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">
+          <div className="flex flex-col sm:flex-row items-center justify-between mb-10">
+            <div className="text-center sm:text-left mb-4 sm:mb-0">
+              <h2 className="font-serif text-2xl md:text-3xl font-bold text-[#132E27] flex items-center gap-2">
+                <span>🌸</span> Follow Our Journey
+              </h2>
+              <p className="text-gray-600 text-xs md:text-sm mt-1">
+                Behind the scenes, new creations &amp; happy moments
+              </p>
+            </div>
+            <a
+              href="https://www.instagram.com/vaishi2059/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-2 rounded-full bg-[#16342E] text-white text-xs font-bold hover:bg-[#102722] transition-colors"
+            >
+              Follow Us
+            </a>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            {instagramGallery.map((item, idx) => (
+              <motion.div
+                key={idx}
+                whileHover={{ scale: 1.03 }}
+                className="relative aspect-square rounded-2xl overflow-hidden border border-[#E8DFC8] shadow-sm group"
+              >
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  sizes="200px"
+                  className="object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-semibold">
+                  {item.title}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+
+      {/* 🛡️ SERVICE PERKS BAR */}
+      <section className="py-10 bg-white border-t border-[#E8DFC8]">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-center">
+          {servicePerks.map((perk, i) => (
+            <div key={i} className="flex flex-col items-center justify-center p-3">
+              <div className="mb-2">{perk.icon}</div>
+              <span className="text-xs font-semibold text-[#132E27]">{perk.title}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+
+      {/* 💬 FLOATING WHATSAPP BUTTON */}
       <motion.a
         href="https://wa.me/917722893524?text=Hi!%20I%27m%20interested%20in%20your%20handmade%20products%20%E2%9C%A8"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] hover:bg-[#20BA5A] text-white rounded-full flex items-center justify-center shadow-2xl hover:shadow-green-500/50 transition-all duration-300"
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#C59B4E] hover:bg-[#b0873a] text-[#132E27] rounded-full flex items-center justify-center shadow-2xl transition-all duration-300"
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 1, type: "spring", stiffness: 200 }}
-        whileHover={{ scale: 1.15, rotate: 5 }}
+        transition={{ delay: 0.8, type: "spring", stiffness: 200 }}
+        whileHover={{ scale: 1.1, rotate: 5 }}
         whileTap={{ scale: 0.9 }}
+        aria-label="Chat on WhatsApp"
       >
-        <svg className="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <svg className="w-7 h-7 fill-current" viewBox="0 0 24 24">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
         </svg>
-        <motion.div
-          className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"
-          animate={{
-            scale: [1, 1.3, 1],
-            opacity: [1, 0.7, 1],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
       </motion.a>
 
       {/* Review Modal */}
@@ -684,6 +693,6 @@ export default function HomePage() {
         onClose={() => setShowReviewModal(false)}
         onSubmitReview={handleSubmitReview}
       />
-    </main>
+    </div>
   );
 }

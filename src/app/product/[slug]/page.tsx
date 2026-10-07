@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ProductPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-pink-50 to-pink-100">
+    <div className="min-h-screen bg-[#FAF5ED]">
       <ProductDetailClient />
       <Footerpage />
     </div>

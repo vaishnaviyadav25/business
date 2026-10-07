@@ -12,6 +12,8 @@ import {
 } from "firebase/auth";
 import axios from "axios";
 
+import { isAdminUser } from "@/utils/admin";
+
 const LoginPage: React.FC = () => {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -31,6 +33,14 @@ const LoginPage: React.FC = () => {
     }
   };
 
+  const redirectUser = (user: any) => {
+    if (isAdminUser(user)) {
+      router.push("/admin/orders");
+    } else {
+      router.push("/");
+    }
+  };
+
   const handleEmailLogin = async () => {
     setLoading(true);
     try {
@@ -38,7 +48,7 @@ const LoginPage: React.FC = () => {
       const user = userCredential.user;
       await storeUser(user);
       setError(null);
-      router.push("/");
+      redirectUser(user);
     } catch (err: any) {
       console.error(err);
       setError(err.message);
@@ -59,7 +69,7 @@ const LoginPage: React.FC = () => {
       const user = result.user;
       await storeUser(user);
       setError(null);
-      router.push("/");
+      redirectUser(user);
     } catch (err: any) {
       console.error(err);
       setError(err.message);
@@ -70,21 +80,28 @@ const LoginPage: React.FC = () => {
 
   useEffect(() => {
     if (!auth) return;
-    const unsubscribe = onAuthStateChanged(auth, () => {});
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user && isAdminUser(user)) {
+        // If user visits login page while already logged in as admin, redirect to admin dashboard
+        router.push("/admin/orders");
+      }
+    });
     return () => unsubscribe();
-  }, []);
+  }, [router]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-pink-50 to-pink-100 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-[#FAF5ED] text-[#132E27] flex items-center justify-center px-4 py-12">
       <motion.div
-        className="bg-white/80 backdrop-blur-lg border border-white/30 shadow-2xl rounded-3xl max-w-md w-full p-8"
+        className="bg-white border border-[#E8DFC8] shadow-xl rounded-3xl max-w-md w-full p-8"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-extrabold text-pink-700 mb-2">Welcome Back! 🌸</h1>
-          <p className="text-gray-600">Sign in to your Vaishi account</p>
+          <h1 className="font-serif text-3xl font-bold text-[#132E27] mb-2">
+            Welcome Back! <span className="text-[#C59B4E]">🌸</span>
+          </h1>
+          <p className="text-gray-600 text-sm">Sign in to your Vaishi account</p>
         </div>
 
         <div className="space-y-4">
@@ -94,7 +111,7 @@ const LoginPage: React.FC = () => {
               placeholder="Email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3 border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all bg-white/70 backdrop-blur-sm"
+              className="w-full px-4 py-3 border border-[#E0D4BB] rounded-xl focus:outline-none focus:border-[#C59B4E] transition-all bg-[#FAF5ED] text-[#132E27] text-sm"
             />
           </div>
           <div>
@@ -103,29 +120,29 @@ const LoginPage: React.FC = () => {
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all bg-white/70 backdrop-blur-sm"
+              className="w-full px-4 py-3 border border-[#E0D4BB] rounded-xl focus:outline-none focus:border-[#C59B4E] transition-all bg-[#FAF5ED] text-[#132E27] text-sm"
             />
           </div>
 
           <motion.button
             onClick={handleEmailLogin}
             disabled={loading}
-            className="w-full bg-gradient-to-r from-pink-500 to-rose-500 text-white py-3 rounded-xl font-medium hover:scale-105 hover:shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-[#16342E] text-white py-3 rounded-xl font-bold text-sm hover:bg-[#102722] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
             whileTap={{ scale: 0.98 }}
           >
             {loading ? "Signing in..." : "Sign In"}
           </motion.button>
 
           <div className="flex items-center my-6">
-            <div className="flex-1 border-t border-pink-200"></div>
-            <span className="px-4 text-gray-500 text-sm">OR</span>
-            <div className="flex-1 border-t border-pink-200"></div>
+            <div className="flex-1 border-t border-[#E8DFC8]"></div>
+            <span className="px-4 text-gray-400 text-xs font-semibold">OR</span>
+            <div className="flex-1 border-t border-[#E8DFC8]"></div>
           </div>
 
           <motion.button
             onClick={handleGoogleLogin}
             disabled={loading}
-            className="w-full border-2 border-pink-200 text-gray-700 py-3 rounded-xl font-medium hover:bg-pink-50 hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="w-full border border-[#E8DFC8] text-[#132E27] py-3 rounded-xl font-semibold text-sm hover:bg-[#FAF5ED] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             whileTap={{ scale: 0.98 }}
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -139,7 +156,7 @@ const LoginPage: React.FC = () => {
 
           {error && (
             <motion.div
-              className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm"
+              className="bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 rounded-xl text-xs"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
             >

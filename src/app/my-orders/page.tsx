@@ -114,14 +114,14 @@ export default function MyOrdersPage() {
 
   if (!currentUser) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-pink-50 to-pink-100 py-20 px-4 sm:px-6 flex items-center justify-center">
-        <div className="text-center">
+      <div className="min-h-screen bg-[#FAF5ED] py-20 px-4 sm:px-6 flex items-center justify-center">
+        <div className="text-center max-w-md bg-white p-8 rounded-3xl shadow-lg border border-[#E8DFC8]">
           <div className="text-6xl mb-4">🔒</div>
-          <h1 className="text-2xl font-bold text-pink-700 mb-2">Please Login</h1>
-          <p className="text-gray-600">You need to be logged in to view your orders.</p>
+          <h1 className="text-2xl font-serif font-bold text-[#132E27] mb-2">Please Login</h1>
+          <p className="text-[#132E27]/70 mb-6">You need to be logged in to view your orders.</p>
           <Link
             href="/login"
-            className="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-6 py-3 rounded-full hover:scale-105 hover:shadow-lg transition-all duration-300 font-medium mt-4 inline-block"
+            className="bg-[#C59B4E] hover:bg-[#B88E3D] text-white px-8 py-3 rounded-full hover:scale-105 shadow-md transition-all duration-300 font-medium inline-block"
           >
             Login 🌸
           </Link>
@@ -132,33 +132,33 @@ export default function MyOrdersPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-pink-50 to-pink-100 py-20 px-4 sm:px-6 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAF5ED] py-20 px-4 sm:px-6 flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin text-6xl mb-4">🔄</div>
-          <p className="text-gray-600">Loading your orders...</p>
+          <div className="animate-spin text-5xl mb-4 text-[#C59B4E]">🌿</div>
+          <p className="text-[#132E27]/80 font-medium">Loading your orders...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-pink-50 to-pink-100 py-20 px-4 sm:px-6">
+    <div className="min-h-screen bg-[#FAF5ED] py-12 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-pink-700 mb-4">My Orders</h1>
-          <p className="text-gray-600">Track and manage your orders</p>
+          <h1 className="text-4xl font-serif font-bold text-[#132E27] mb-3">My Orders</h1>
+          <p className="text-[#132E27]/70">Track and manage your handcrafted orders</p>
         </div>
 
         {orders.length === 0 ? (
-          <div className="text-center py-20">
+          <div className="text-center py-16 bg-white rounded-3xl border border-[#E8DFC8] shadow-sm max-w-xl mx-auto p-8">
             <div className="text-6xl mb-4">📦</div>
-            <h2 className="text-2xl font-bold text-pink-700 mb-2">No Orders Yet</h2>
-            <p className="text-gray-600 mb-6">You haven&apos;t placed any orders yet.</p>
+            <h2 className="text-2xl font-serif font-bold text-[#132E27] mb-2">No Orders Yet</h2>
+            <p className="text-[#132E27]/70 mb-6">You haven&apos;t placed any handcrafted orders yet.</p>
             <Link
               href="/product"
-              className="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-6 py-3 rounded-full hover:scale-105 hover:shadow-lg transition-all duration-300 font-medium"
+              className="bg-[#16342E] text-white px-8 py-3 rounded-full hover:bg-[#132E27] shadow-md hover:scale-105 transition-all duration-300 font-medium inline-block"
             >
-              Start Shopping 🌸
+              Start Shopping ✨
             </Link>
           </div>
         ) : (
@@ -166,81 +166,83 @@ export default function MyOrdersPage() {
             {orders.map((order) => (
               <div
                 key={order._id}
-                className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-pink-100"
+                className="bg-white rounded-2xl shadow-md hover:shadow-lg transition-all duration-300 p-6 border border-[#E8DFC8] flex flex-col justify-between"
               >
-                <div className="flex flex-wrap justify-between items-start mb-4 gap-2">
-                  <div>
-                    <h3 className="text-lg font-bold text-pink-700">Order #{order.orderId}</h3>
-                    <p className="text-sm text-gray-500">{new Date(order.orderDate).toLocaleDateString()}</p>
-                  </div>
-                  <div className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(order.orderStatus)}`}>
-                    {order.orderStatus}
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Payment:</span>
-                    <span className={`px-2 py-1 rounded text-xs font-medium ${getPaymentStatusColor(order.payment.status)}`}>
-                      {order.payment.status}
-                    </span>
-                  </div>
-
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Total:</span>
-                    <span className="font-bold text-pink-700">₹{order.payment.amount}</span>
-                  </div>
-
-                  <div className="pt-3 border-t border-gray-100">
-                    <h4 className="text-sm font-medium text-gray-700 mb-2">Products:</h4>
-                    <div className="space-y-2">
-                      {order.products.map((product, index) => (
-                        <div key={index} className="flex justify-between text-sm">
-                          <span className="text-gray-600">{product.name} (x{product.quantity})</span>
-                          <span className="font-medium">₹{product.price * product.quantity}</span>
-                        </div>
-                      ))}
+                <div>
+                  <div className="flex flex-wrap justify-between items-start mb-4 gap-2 border-b border-[#FAF5ED] pb-3">
+                    <div>
+                      <h3 className="text-lg font-bold text-[#132E27] font-serif">Order #{order.orderId}</h3>
+                      <p className="text-xs text-gray-500">{new Date(order.orderDate).toLocaleDateString()}</p>
+                    </div>
+                    <div className={`px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider ${getStatusColor(order.orderStatus)}`}>
+                      {order.orderStatus}
                     </div>
                   </div>
 
-                  {order.deliveryDate && (
+                  <div className="space-y-3">
                     <div className="flex justify-between text-sm">
-                      <span className="text-gray-600">Delivery:</span>
-                      <span className="font-medium text-green-600">{new Date(order.deliveryDate).toLocaleDateString()}</span>
+                      <span className="text-[#132E27]/70">Payment:</span>
+                      <span className={`px-2 py-0.5 rounded text-xs font-semibold ${getPaymentStatusColor(order.payment.status)}`}>
+                        {order.payment.status}
+                      </span>
                     </div>
-                  )}
 
-                  {/* Review Section */}
-                  {order.orderStatus === 'delivered' && (
-                    <div className="pt-3 border-t border-gray-100">
-                      {order.review ? (
-                        <div className="space-y-2">
-                          <h4 className="text-sm font-medium text-gray-700">Your Review:</h4>
-                          <div className="flex items-center gap-1">
-                            {[...Array(5)].map((_, i) => (
-                              <span key={i} className={`text-sm ${i < order.review!.rating ? 'text-yellow-400' : 'text-gray-300'}`}>
-                                ★
-                              </span>
-                            ))}
-                            <span className="text-xs text-gray-500 ml-2">
-                              {new Date(order.review!.date).toLocaleDateString()}
-                            </span>
-                          </div>
-                          {order.review!.comment && (
-                            <p className="text-sm text-gray-600 italic">{order.review!.comment}</p>
-                          )}
-                        </div>
-                      ) : (
-                        <button
-                          onClick={() => handleAddReview(order._id)}
-                          className="w-full bg-pink-500 text-white py-2 px-4 rounded-lg hover:bg-pink-600 transition-colors text-sm font-medium"
-                        >
-                          ⭐ Add Review
-                        </button>
-                      )}
+                    <div className="flex justify-between text-sm items-center">
+                      <span className="text-[#132E27]/70">Total:</span>
+                      <span className="font-bold text-[#C59B4E] text-lg">₹{order.payment.amount}</span>
                     </div>
-                  )}
+
+                    <div className="pt-3 border-t border-[#E8DFC8]/60">
+                      <h4 className="text-xs font-semibold text-[#132E27]/80 uppercase tracking-wider mb-2">Products:</h4>
+                      <div className="space-y-1.5">
+                        {order.products.map((product, index) => (
+                          <div key={index} className="flex justify-between text-sm">
+                            <span className="text-[#132E27]/80">{product.name} (x{product.quantity})</span>
+                            <span className="font-medium text-[#132E27]">₹{product.price * product.quantity}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {order.deliveryDate && (
+                      <div className="flex justify-between text-sm pt-2">
+                        <span className="text-[#132E27]/70">Delivery:</span>
+                        <span className="font-medium text-green-700">{new Date(order.deliveryDate).toLocaleDateString()}</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
+
+                {/* Review Section */}
+                {order.orderStatus === 'delivered' && (
+                  <div className="pt-4 border-t border-[#E8DFC8]/60 mt-4">
+                    {order.review ? (
+                      <div className="space-y-1 bg-[#FAF5ED] p-3 rounded-xl">
+                        <h4 className="text-xs font-semibold text-[#132E27]">Your Review:</h4>
+                        <div className="flex items-center gap-1">
+                          {[...Array(5)].map((_, i) => (
+                            <span key={i} className={`text-sm ${i < order.review!.rating ? 'text-[#C59B4E]' : 'text-gray-300'}`}>
+                              ★
+                            </span>
+                          ))}
+                          <span className="text-xs text-gray-500 ml-2">
+                            {new Date(order.review!.date).toLocaleDateString()}
+                          </span>
+                        </div>
+                        {order.review!.comment && (
+                          <p className="text-xs text-[#132E27]/80 italic">&quot;{order.review!.comment}&quot;</p>
+                        )}
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => handleAddReview(order._id)}
+                        className="w-full bg-[#16342E] text-white py-2.5 px-4 rounded-xl hover:bg-[#132E27] transition-colors text-sm font-medium shadow-sm"
+                      >
+                        ⭐ Add Review
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
             ))}
           </div>

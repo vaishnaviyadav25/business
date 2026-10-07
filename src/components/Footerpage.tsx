@@ -1,136 +1,126 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { Instagram, Mail } from "lucide-react";
+import { Instagram, Mail, Phone } from "lucide-react";
 import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="relative bg-pink-50 text-gray-800 py-16 md:py-20 overflow-hidden">
-
-      {/* 🌸 Decorative Top Line */}
-      <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-pink-300 via-pink-500 to-pink-300 animate-pulse"></div>
-
-      {/* 🌈 Floating pastel blobs */}
-      <motion.div
-        className="absolute top-10 left-10 w-24 h-24 bg-pink-200/40 rounded-full blur-3xl"
-        animate={{ y: [0, -30, 0], opacity: [0.7, 1, 0.7] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="absolute bottom-10 right-10 w-32 h-32 bg-pink-300/30 rounded-full blur-3xl"
-        animate={{ y: [0, 25, 0], opacity: [0.6, 1, 0.6] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-      />
-
-      {/* 🌷 Footer Content */}
-      <div className="relative container mx-auto px-6 md:px-20">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 text-center md:text-left">
-
-          {/* 🌼 Left - Logo & About */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="flex flex-col items-center md:items-start text-center md:text-left mb-4">
-              <div className="flex items-center justify-center md:justify-start gap-3 mb-2">
-                <Link href="/" className="flex items-center">
-          <Image
-            src="/Mylogo.png"
-            alt="Shop Logo"
-            width={100}
-            height={50}
-            className="object-contain"
-          />
-        </Link>
-                <div>
-                  <h3 className="text-xl font-bold text-pink-600">Vaishi</h3>
-                  <p className="text-sm text-gray-700 font-medium">by Vaishnavi Yadav</p>
-                </div>
+    <footer className="relative bg-[#132E27] text-white pt-16 pb-12 border-t border-[#1F453D] overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 md:px-8">
+        
+        {/* Footer Top Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#1F453D]">
+          
+          {/* Brand Info */}
+          <div className="lg:col-span-2 space-y-4">
+            <Link href="/" className="flex items-center gap-2">
+              <Image
+                src="/Mylogo.png"
+                alt="Vaishi Handmade"
+                width={100}
+                height={50}
+                className="object-contain brightness-200"
+              />
+              <div className="flex flex-col">
+                <span className="font-serif text-2xl font-bold text-white tracking-tight">
+                  Vaishi<span className="text-[#C59B4E]">.</span>
+                </span>
               </div>
-              <p className="text-gray-600 text-sm md:text-base leading-relaxed max-w-sm mx-auto md:mx-0">
-                Handcrafted treasures made with love — bringing charm and creativity
-                into your everyday life 💖
-              </p>
-            </div>
-          </motion.div>
+            </Link>
 
-          {/* 🌷 Middle Left - Quick Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-            className="space-y-3 md:ml-10 sm:ml-0"
-          >
-            <h3 className="text-lg font-semibold text-pink-600 mb-3">Quick Links</h3>
-            <ul className="space-y-2 text-sm md:text-base">
-              <li><Link href="/" className="hover:text-pink-500 transition">Home</Link></li>
-              <li><Link href="/product" className="hover:text-pink-500 transition">Product</Link></li>
-              <li><Link href="/order" className="hover:text-pink-500 transition">Order</Link></li>
-              <li><Link href="/contact" className="hover:text-pink-500 transition">Contact</Link></li>
-            </ul>
-          </motion.div>
-
-          {/* 🌷 Middle Right - Policies */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.1 }}
-            className="space-y-3"
-          >
-            <h3 className="text-lg font-semibold text-pink-600 mb-3">Policies</h3>
-            <ul className="space-y-2 text-sm md:text-base">
-              <li><Link href="/privacy-policy" className="hover:text-pink-500 transition">Privacy Policy</Link></li>
-              <li><Link href="/terms-and-conditions" className="hover:text-pink-500 transition">Terms & Conditions</Link></li>
-              <li><Link href="/return-policy" className="hover:text-pink-500 transition">Return Policy</Link></li>
-            </ul>
-          </motion.div>
-
-          {/* 🌸 Right - Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2 }}
-            className="space-y-4"
-          >
-            <h3 className="text-lg font-semibold text-pink-600 mb-3">Contact Us</h3>
-            <p className="text-gray-600 text-sm md:text-base">
-              📧 vaishnaviyadav25march@gmail.com
+            <p className="text-gray-300 text-sm leading-relaxed max-w-sm">
+              Handcrafted with love: Crochet flowers, macramé bags, embroidery, keychains &amp; more. Perfect gifts for every occasion.
             </p>
-            <div className="flex justify-center md:justify-start gap-6 text-pink-500 text-2xl mt-4">
-              <motion.a
+
+            {/* Social Icons */}
+            <div className="flex items-center gap-3 pt-2">
+              <a
                 href="https://www.instagram.com/vaishi2059/"
                 target="_blank"
-                whileHover={{ scale: 1.2, rotate: 10 }}
-                transition={{ type: "spring", stiffness: 200 }}
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-[#1E453D] text-[#C59B4E] flex items-center justify-center hover:bg-[#C59B4E] hover:text-[#132E27] transition-colors"
+                aria-label="Instagram"
               >
-                <Instagram />
-              </motion.a>
-              <motion.a
+                <Instagram size={18} />
+              </a>
+              <a
                 href="mailto:vaishnaviyadav25march@gmail.com"
-                whileHover={{ scale: 1.2 }}
-                transition={{ type: "spring", stiffness: 200 }}
+                className="w-9 h-9 rounded-full bg-[#1E453D] text-[#C59B4E] flex items-center justify-center hover:bg-[#C59B4E] hover:text-[#132E27] transition-colors"
+                aria-label="Email"
               >
-                <Mail />
-              </motion.a>
+                <Mail size={18} />
+              </a>
             </div>
-          </motion.div>
+          </div>
+
+          {/* Quick Links */}
+          <div className="space-y-3">
+            <h4 className="font-bold text-[#C59B4E] text-xs uppercase tracking-wider">Quick Links</h4>
+            <ul className="space-y-2 text-sm text-gray-300">
+              <li><Link href="/" className="hover:text-[#C59B4E] transition-colors">Home</Link></li>
+              <li><Link href="/product" className="hover:text-[#C59B4E] transition-colors">Collections</Link></li>
+              <li><Link href="/custom-order" className="hover:text-[#C59B4E] transition-colors">Custom Order Studio</Link></li>
+              <li><a href="#about-section" className="hover:text-[#C59B4E] transition-colors">About Me</a></li>
+              <li><Link href="/contact" className="hover:text-[#C59B4E] transition-colors">Contact Us</Link></li>
+            </ul>
+          </div>
+
+          {/* Collections */}
+          <div className="space-y-3">
+            <h4 className="font-bold text-[#C59B4E] text-xs uppercase tracking-wider">Collections</h4>
+            <ul className="space-y-2 text-sm text-gray-300">
+              <li><Link href="/product?category=crochet" className="hover:text-[#C59B4E] transition-colors">Crochet Flowers</Link></li>
+              <li><Link href="/product?category=bags" className="hover:text-[#C59B4E] transition-colors">Macramé Bags</Link></li>
+              <li><Link href="/product?category=clips" className="hover:text-[#C59B4E] transition-colors">Embroidery &amp; Clips</Link></li>
+              <li><Link href="/product?category=keychains" className="hover:text-[#C59B4E] transition-colors">Keychains &amp; Charms</Link></li>
+              <li><Link href="/product?category=hampers" className="hover:text-[#C59B4E] transition-colors">Gift Hampers</Link></li>
+              <li><Link href="/product?category=rakhi" className="hover:text-[#C59B4E] transition-colors">Rakhi Collection</Link></li>
+            </ul>
+          </div>
+
+          {/* Customer Care & Contact */}
+          <div className="space-y-3">
+            <h4 className="font-bold text-[#C59B4E] text-xs uppercase tracking-wider">Customer Care</h4>
+            <ul className="space-y-2 text-sm text-gray-300 mb-4">
+              <li><Link href="/privacy-policy" className="hover:text-[#C59B4E] transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/terms-and-conditions" className="hover:text-[#C59B4E] transition-colors">Terms &amp; Conditions</Link></li>
+              <li><Link href="/return-policy" className="hover:text-[#C59B4E] transition-colors">Return Policy</Link></li>
+            </ul>
+
+            <h4 className="font-bold text-[#C59B4E] text-xs uppercase tracking-wider pt-2">Contact Us</h4>
+            <div className="space-y-2 text-xs text-gray-300">
+              <div className="flex items-center gap-2">
+                <Phone size={14} className="text-[#C59B4E]" />
+                <span>+91 77228 93524</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Mail size={14} className="text-[#C59B4E]" />
+                <span>vaishnaviyadav25march@gmail.com</span>
+              </div>
+            </div>
+
+            <div className="pt-3">
+              <a
+                href="https://wa.me/917722893524?text=Hi!%20I%20have%20an%20inquiry%20regarding%20handmade%20products"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#C59B4E] text-[#132E27] font-bold text-xs hover:bg-[#b0873a] transition-colors shadow-sm"
+              >
+                💬 Chat on Whatsapp
+              </a>
+            </div>
+          </div>
+
         </div>
 
-        {/* 🌺 Divider Line */}
-        <div className="w-full h-[1px] bg-pink-300/50 my-10"></div>
-
-        {/* Copyright */}
-        <motion.p
-          className="text-gray-500 text-center text-sm"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-        >
-          © {new Date().getFullYear()} <span className="text-pink-600 font-semibold">Vaishi’s Creations</span> | All Rights Reserved 🌷
-        </motion.p>
+        {/* Footer Bottom Bar */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+          <p>© {new Date().getFullYear()} Vaishi Handmade. All Rights Reserved.</p>
+          <p className="flex items-center gap-1">
+            Made with <span className="text-[#C59B4E]">♥</span> for handmade lovers
+          </p>
+        </div>
       </div>
     </footer>
   );
