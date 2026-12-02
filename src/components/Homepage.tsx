@@ -12,6 +12,41 @@ export default function HomePage() {
   const [reviews, setReviews] = useState<Array<{ text: string; name: string; rating: number; date: string; avatar?: string }>>([]);
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [wishlist, setWishlist] = useState<number[]>([]);
+  const [activeHeroIdx, setActiveHeroIdx] = useState(0);
+
+  const heroBouquets = [
+    {
+      name: "Pastel Harmony Bouquet",
+      image: "/uploads/bouquet_pastel_standing.jpeg",
+      tag: "Bestseller 🌸",
+      price: "₹699"
+    },
+    {
+      name: "Luxury Crimson Red Roses",
+      image: "/uploads/bouquet_red_roses.jpeg",
+      tag: "Luxury Edition 🌹",
+      price: "₹899"
+    },
+    {
+      name: "Golden Sunflower Bouquet",
+      image: "/uploads/bouquet_sunflowers.jpeg",
+      tag: "Sunshine Gift 🌻",
+      price: "₹649"
+    },
+    {
+      name: "Deluxe Wildflower Celebration",
+      image: "/uploads/bouquet_wildflower_mix.jpeg",
+      tag: "Artisan Pick 💐",
+      price: "₹749"
+    },
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveHeroIdx(prev => (prev + 1) % heroBouquets.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [heroBouquets.length]);
 
   const toggleWishlist = (id: number) => {
     setWishlist(prev => 
@@ -72,56 +107,10 @@ export default function HomePage() {
 
   // Categories list
   const categories = [
-    { title: "Crochet Flowers", image: "/cat_crochet.jpg", link: "/product?category=crochet" },
-    { title: "Macramé Bags", image: "/Bag.jpeg", link: "/product?category=bags" },
-    { title: "Embroidery & Hair Clips", image: "/Butterflies.jpeg", link: "/product?category=clips" },
-    { title: "Keychains & Charms", image: "/beadskeychain.jpeg", link: "/product?category=keychains" },
-    { title: "Gift Hampers", image: "/potli.jpeg", link: "/product?category=hampers" },
-    { title: "Rakhi Collection", image: "/bracelet.jpeg", link: "/product?category=rakhi" },
-  ];
-
-  // Best Sellers list
-  const bestSellersList = [
-    {
-      id: 1,
-      title: "Crochet Tulip Bouquet",
-      rating: 5.0,
-      reviewsCount: 48,
-      price: "₹599",
-      image: "/hero_crochet_flowers.jpg",
-      badge: "Bestseller",
-      badgeColor: "bg-amber-100 text-amber-900 border-amber-300",
-    },
-    {
-      id: 2,
-      title: "Handmade Embroidered Hair Clip",
-      rating: 4.9,
-      reviewsCount: 38,
-      price: "₹89",
-      image: "/Butterflies.jpeg",
-      badge: "New",
-      badgeColor: "bg-emerald-100 text-emerald-900 border-emerald-300",
-    },
-    {
-      id: 3,
-      title: "Crochet Sunflower",
-      rating: 5.0,
-      reviewsCount: 52,
-      price: "₹120",
-      image: "/rose.jpeg",
-      badge: "Bestseller",
-      badgeColor: "bg-amber-100 text-amber-900 border-amber-300",
-    },
-    {
-      id: 4,
-      title: "Macramé Keychain",
-      rating: 4.8,
-      reviewsCount: 15,
-      price: "₹129",
-      image: "/Keychain.jpeg",
-      badge: "New",
-      badgeColor: "bg-emerald-100 text-emerald-900 border-emerald-300",
-    },
+    { title: "Bouquets", image: "/cat_bouquets.jpg", link: "/product?category=bouquets" },
+    { title: "Crochet Curtains", image: "/cat_curtains.jpg", link: "/product?category=curtains" },
+    { title: "Keychains", image: "/cat_keychains.jpg", link: "/product?category=keychains" },
+    { title: "Bags", image: "/cat_bags.jpg", link: "/product?category=bags" },
   ];
 
   // Why choose handmade
@@ -164,11 +153,11 @@ export default function HomePage() {
 
   // Instagram gallery
   const instagramGallery = [
-    { image: "/rose.jpeg", title: "Crochet Sunflower" },
+    { image: "/uploads/bouquet_red_roses.jpeg", title: "Red Rose Bouquet" },
     { image: "/Bag.jpeg", title: "Macrame Bag" },
-    { image: "/hero_crochet_flowers.jpg", title: "Tulip Bouquet" },
+    { image: "/uploads/bouquet_sunflowers.jpeg", title: "Sunflower Bouquet" },
     { image: "/beadskeychain.jpeg", title: "Beaded Charms" },
-    { image: "/minicharm.jpeg", title: "Mini Charms" },
+    { image: "/uploads/bouquet_pastel_standing.jpeg", title: "Pastel Bouquet" },
     { image: "/potli.jpeg", title: "Gift Potli" },
   ];
 
@@ -176,108 +165,165 @@ export default function HomePage() {
     <div className="bg-[#FAF5ED] text-[#132E27] font-sans">
       
       {/* 🌸 HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#FAF5ED] via-[#F6EFE3] to-[#FAF5ED] pt-4 pb-12 md:py-16">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#FAF5ED] via-[#F6EFE3] to-[#FAF5ED] pt-4 pb-8 sm:pt-6 sm:pb-12 md:py-16">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
           
           {/* Left Column */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="flex flex-col items-start space-y-6 text-left"
+            transition={{ duration: 0.6 }}
+            className="flex flex-col items-start space-y-3 sm:space-y-6 text-left"
           >
             {/* Tag Badge */}
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F2E8D8] border border-[#E0D4BB] text-[#B88E3D] text-xs md:text-sm font-bold tracking-wide">
-              <span>💖</span> MADE WITH LOVE, JUST FOR YOU <span className="text-xs">♡</span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F2E8D8] border border-[#E0D4BB] text-[#B88E3D] text-[11px] sm:text-xs md:text-sm font-bold tracking-wide shadow-xs">
+              <span>💖</span> MADE WITH LOVE, JUST FOR YOU <span className="text-[10px] sm:text-xs">♡</span>
             </span>
 
             {/* Hero Heading */}
-            <h1 className="font-serif text-4xl md:text-6xl lg:text-6xl font-bold tracking-tight text-[#132E27] leading-[1.15]">
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#132E27] leading-tight">
               Handcrafted <br className="hidden sm:inline" />
               Gifts Made <br className="hidden sm:inline" />
-              with <span className="relative text-[#B88E3D] inline-block font-serif italic">
+              with{" "}
+              <span className="relative text-[#B88E3D] inline-block font-serif italic">
                 Love
-                <svg className="absolute -bottom-1 left-0 w-full h-3 text-[#C59B4E]/40" viewBox="0 0 100 20" preserveAspectRatio="none">
+                <svg className="absolute -bottom-1 left-0 w-full h-2.5 sm:h-3 text-[#C59B4E]/40" viewBox="0 0 100 20" preserveAspectRatio="none">
                   <path d="M0 15 Q 50 0, 100 15" stroke="currentColor" strokeWidth="4" fill="none" strokeLinecap="round" />
                 </svg>
-              </span> <span className="text-[#B88E3D] text-3xl md:text-5xl inline-block ml-1">♡</span>
+              </span>{" "}
+              <span className="text-[#B88E3D] text-2xl sm:text-4xl md:text-5xl inline-block ml-1">♡</span>
             </h1>
 
             {/* Subtitle Description */}
-            <p className="text-gray-700 text-base md:text-lg max-w-lg leading-relaxed font-normal">
-              Crochet flowers, macramé bags, embroidery, keychains &amp; more — everything handmade to make your moments special.
+            <p className="text-gray-700 text-xs sm:text-base md:text-lg max-w-lg leading-relaxed font-normal">
+              Crochet flowers, macramé bags, embroidery, keychains &amp; personalized hampers — handmade to make every moment memorable.
             </p>
 
-            {/* Call to Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            {/* Call to Action Buttons: Clean Responsive Layout */}
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-4 pt-1 w-full sm:w-auto">
               <Link
                 href="/product"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#16342E] text-white font-medium text-sm md:text-base hover:bg-[#102722] shadow-lg transition-all duration-300 transform hover:-translate-y-0.5"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-full bg-[#16342E] text-white font-semibold text-xs sm:text-base hover:bg-[#102722] shadow-md transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95"
               >
                 Shop Collection
-                <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs">
+                <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[10px] sm:text-xs">
                   →
                 </span>
               </Link>
 
-              <Link
-                href="/custom-order"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#132E27] border border-[#C59B4E] font-semibold text-sm md:text-base hover:bg-[#F2E8D8] transition-all duration-300 shadow-sm"
+              {/* 🌸 Order on WhatsApp Button in Soft Pink */}
+              <a
+                href="https://wa.me/917722893524?text=Hi%20Vaishi%2C%20I%20want%20to%20place%20an%20order"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:px-6 sm:py-3.5 rounded-full bg-rose-100 hover:bg-rose-200 text-[#D83A56] border border-rose-200 font-semibold text-xs sm:text-base shadow-xs transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95"
               >
-                Custom Order Studio
-                <span className="w-5 h-5 rounded-full bg-[#C59B4E] text-[#132E27] flex items-center justify-center text-[10px] font-bold">
-                  🌿
-                </span>
-              </Link>
+                <svg className="w-4 h-4 fill-current flex-shrink-0" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                </svg>
+                WhatsApp
+              </a>
             </div>
 
-            {/* Trust Highlights Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 w-full border-t border-[#E8DFC8]">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-[#F2E8D8] flex items-center justify-center text-[#132E27] text-sm font-bold">
-                  💖
-                </div>
-                <span className="text-xs text-gray-800 font-medium">100% Handmade</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-[#F2E8D8] flex items-center justify-center text-[#132E27] text-sm font-bold">
-                  💎
-                </div>
-                <span className="text-xs text-gray-800 font-medium">Premium Quality</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-[#F2E8D8] flex items-center justify-center text-[#132E27] text-sm font-bold">
-                  🎁
-                </div>
-                <span className="text-xs text-gray-800 font-medium">Customized Gifts</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-[#F2E8D8] flex items-center justify-center text-[#132E27] text-sm font-bold">
-                  🚚
-                </div>
-                <span className="text-xs text-gray-800 font-medium">Pan India Shipping</span>
-              </div>
+            {/* Trust Highlights Strip */}
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-2 sm:pt-4 w-full border-t border-[#E8DFC8]/70">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F2E8D8]/80 text-[#132E27] text-[11px] font-medium flex-shrink-0">
+                💖 100% Handmade
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F2E8D8]/80 text-[#132E27] text-[11px] font-medium flex-shrink-0">
+                💎 Premium Quality
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F2E8D8]/80 text-[#132E27] text-[11px] font-medium flex-shrink-0">
+                🎁 Customized Gifts
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F2E8D8]/80 text-[#132E27] text-[11px] font-medium flex-shrink-0">
+                🚚 Pan India Shipping
+              </span>
             </div>
           </motion.div>
 
-          {/* Right Column Image */}
+          {/* Right Column Image Showcase */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative flex items-center justify-center"
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="relative flex flex-col items-center justify-center pt-2 lg:pt-0 w-full max-w-sm sm:max-w-md lg:max-w-lg mx-auto"
           >
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white p-2.5 max-w-md w-full">
-              <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden">
+            {/* Main Showcase Frame */}
+            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-white bg-white w-full aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5]">
+              {/* Soft Ambient Blurred Glow Background matching active image */}
+              <div className="absolute inset-0 overflow-hidden">
                 <Image
-                  src="/hero_crochet_flowers.jpg"
-                  alt="Handcrafted Crochet Bouquet"
+                  src={heroBouquets[activeHeroIdx].image}
+                  alt=""
                   fill
-                  sizes="(max-width: 768px) 100vw, 500px"
-                  className="object-cover hover:scale-105 transition-transform duration-700"
+                  className="object-cover blur-2xl scale-125 opacity-35 brightness-105 transition-all duration-700"
+                  aria-hidden="true"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-white/30" />
+              </div>
+
+              {/* Tag Badge Top Right */}
+              <div className="absolute top-3.5 right-3.5 z-10 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-[#E8DFC8] shadow-sm text-[11px] sm:text-xs font-bold text-[#132E27]">
+                {heroBouquets[activeHeroIdx].tag}
+              </div>
+
+              {/* Full Uncropped Foreground Bouquet */}
+              <div className="relative w-full h-full p-3 sm:p-5 flex items-center justify-center z-[2]">
+                <Image
+                  key={heroBouquets[activeHeroIdx].image}
+                  src={heroBouquets[activeHeroIdx].image}
+                  alt={heroBouquets[activeHeroIdx].name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 550px"
+                  className="object-contain drop-shadow-xl hover:scale-105 transition-transform duration-700"
                   priority
                 />
               </div>
+
+              {/* Floating Bottom Card */}
+              <div className="absolute bottom-3 left-3 right-3 z-10 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-white/95 backdrop-blur-md border border-[#E8DFC8] shadow-lg flex items-center justify-between">
+                <div>
+                  <h4 className="font-serif font-bold text-[#132E27] text-xs sm:text-sm line-clamp-1">
+                    {heroBouquets[activeHeroIdx].name}
+                  </h4>
+                  <div className="flex items-center gap-1 text-[10px] sm:text-xs text-amber-500">
+                    <span>★★★★★</span>
+                    <span className="font-semibold text-gray-700">5.0 (48+ reviews)</span>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <span className="font-bold text-[#132E27] text-xs sm:text-base">
+                    {heroBouquets[activeHeroIdx].price}
+                  </span>
+                  <Link
+                    href="/product?category=crochet"
+                    className="block text-[10px] text-[#B88E3D] font-bold hover:underline"
+                  >
+                    View Details →
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Bouquet Thumbnail Switcher Dots/Pills */}
+            <div className="flex items-center justify-center gap-2 mt-3 pt-1">
+              {heroBouquets.map((b, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setActiveHeroIdx(idx)}
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all duration-300 border ${
+                    activeHeroIdx === idx
+                      ? "bg-[#16342E] text-white border-[#16342E] shadow-sm scale-105"
+                      : "bg-white/80 text-gray-700 border-gray-200 hover:bg-white"
+                  }`}
+                  aria-label={`View ${b.name}`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C59B4E]" />
+                  <span className="hidden sm:inline">{b.name.split(" ")[0]}</span>
+                  <span className="sm:hidden">{idx + 1}</span>
+                </button>
+              ))}
             </div>
           </motion.div>
         </div>
@@ -285,45 +331,45 @@ export default function HomePage() {
 
 
       {/* 🌼 SHOP BY CATEGORY SECTION */}
-      <section className="py-16 md:py-20 px-4 md:px-8 max-w-7xl mx-auto text-center">
+      <section className="py-10 sm:py-16 md:py-20 px-4 md:px-8 max-w-7xl mx-auto text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-12"
+          className="mb-6 sm:mb-12"
         >
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#132E27] mb-2">
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-[#132E27] mb-1 sm:mb-2">
             Shop by Category
           </h2>
-          <p className="text-gray-600 text-sm md:text-base">
+          <p className="text-gray-600 text-xs sm:text-sm md:text-base">
             Explore our most-loved handmade collections
           </p>
         </motion.div>
 
-        {/* Categories Circle Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 md:gap-8">
+        {/* Categories Circle Grid - 2 cols on mobile, 4 cols on tablet and desktop */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 md:gap-8 max-w-4xl mx-auto">
           {categories.map((category, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              transition={{ duration: 0.5, delay: idx * 0.05 }}
             >
               <Link href={category.link} className="group flex flex-col items-center">
-                <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[#F2E8D8] p-2 border border-[#E0D4BB] shadow-sm group-hover:shadow-md group-hover:border-[#C59B4E] transition-all duration-300 mb-3 flex items-center justify-center">
+                <div className="relative w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full bg-[#F2E8D8] p-1.5 sm:p-2 border border-[#E0D4BB] shadow-xs group-hover:shadow-md group-hover:border-[#C59B4E] transition-all duration-300 mb-2 sm:mb-3 flex items-center justify-center">
                   <div className="relative w-full h-full rounded-full overflow-hidden">
                     <Image
                       src={category.image}
                       alt={category.title}
                       fill
-                      sizes="144px"
-                      className="object-cover group-hover:scale-110 transition-transform duration-500"
+                      sizes="(max-width: 640px) 96px, 144px"
+                      className="object-cover rounded-full group-hover:scale-110 transition-transform duration-500"
                     />
                   </div>
                 </div>
-                <span className="font-semibold text-xs sm:text-sm text-[#132E27] group-hover:text-[#C59B4E] transition-colors text-center px-1">
+                <span className="font-semibold text-[11px] sm:text-xs md:text-sm text-[#132E27] group-hover:text-[#C59B4E] transition-colors text-center px-0.5 line-clamp-2">
                   {category.title}
                 </span>
               </Link>
@@ -332,108 +378,16 @@ export default function HomePage() {
         </div>
 
         {/* View All Collections Button */}
-        <div className="mt-12">
+        <div className="mt-6 sm:mt-12">
           <Link
             href="/product"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#C59B4E] text-[#132E27] text-sm font-bold hover:bg-[#F2E8D8] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2 sm:px-6 sm:py-2.5 rounded-full border border-[#C59B4E] text-[#132E27] text-xs sm:text-sm font-bold hover:bg-[#F2E8D8] transition-colors"
           >
             View All Collections
-            <span className="w-5 h-5 rounded-full bg-[#C59B4E] text-[#132E27] flex items-center justify-center text-xs">
+            <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#C59B4E] text-[#132E27] flex items-center justify-center text-[10px] sm:text-xs">
               →
             </span>
           </Link>
-        </div>
-      </section>
-
-
-      {/* ✨ BEST SELLERS SECTION */}
-      <section className="py-16 md:py-20 bg-[#F5EFE4] border-y border-[#E8DFC8]">
-        <div className="max-w-7xl mx-auto px-4 md:px-8">
-          
-          <div className="flex items-end justify-between mb-10">
-            <div>
-              <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#132E27] flex items-center gap-2">
-                Best Sellers <span className="text-xl">✨</span>
-              </h2>
-              <p className="text-gray-600 text-sm md:text-base mt-1">
-                Handpicked favorites, just for you
-              </p>
-            </div>
-            <Link
-              href="/product"
-              className="text-xs md:text-sm font-bold text-[#132E27] hover:text-[#C59B4E] flex items-center gap-1 transition-colors"
-            >
-              View all <span className="text-xs">→</span>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {bestSellersList.map((item) => (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="bg-white rounded-2xl border border-[#E8DFC8] shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col group relative"
-              >
-                <div className="relative aspect-square w-full bg-[#FAF5ED] p-4 overflow-hidden">
-                  <span className={`absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${item.badgeColor}`}>
-                    {item.badge}
-                  </span>
-
-                  <button
-                    onClick={() => toggleWishlist(item.id)}
-                    className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-gray-400 hover:text-rose-500 transition-colors shadow-sm"
-                    aria-label="Wishlist"
-                  >
-                    <Heart
-                      size={16}
-                      className={wishlist.includes(item.id) ? "fill-rose-500 text-rose-500" : ""}
-                    />
-                  </button>
-
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 300px"
-                    className="object-cover rounded-xl group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-
-                <div className="p-4 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="font-bold text-[#132E27] text-sm md:text-base mb-1 group-hover:text-[#C59B4E] transition-colors">
-                      {item.title}
-                    </h3>
-                    
-                    <div className="flex items-center gap-1.5 text-xs text-amber-500 mb-3">
-                      <div className="flex text-amber-400">
-                        {"★".repeat(Math.floor(item.rating))}
-                      </div>
-                      <span className="font-semibold text-gray-700">({item.reviewsCount})</span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-                    <span className="font-bold text-[#132E27] text-base md:text-lg">
-                      {item.price}
-                    </span>
-
-                    <div className="flex items-center gap-2">
-                      <Link
-                        href="/product"
-                        className="px-4 py-1.5 rounded-full bg-[#16342E] hover:bg-[#102722] text-white text-xs font-bold shadow-sm transition-colors flex items-center gap-1"
-                      >
-                        Add to Cart
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -623,7 +577,7 @@ export default function HomePage() {
               </p>
             </div>
             <a
-              href="https://www.instagram.com/vaishi2059/"
+              href="https://www.instagram.com/vaishi.crochets/?hl=en"
               target="_blank"
               rel="noopener noreferrer"
               className="px-5 py-2 rounded-full bg-[#16342E] text-white text-xs font-bold hover:bg-[#102722] transition-colors"
@@ -669,23 +623,7 @@ export default function HomePage() {
       </section>
 
 
-      {/* 💬 FLOATING WHATSAPP BUTTON */}
-      <motion.a
-        href="https://wa.me/917722893524?text=Hi!%20I%27m%20interested%20in%20your%20handmade%20products%20%E2%9C%A8"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#C59B4E] hover:bg-[#b0873a] text-[#132E27] rounded-full flex items-center justify-center shadow-2xl transition-all duration-300"
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 0.8, type: "spring", stiffness: 200 }}
-        whileHover={{ scale: 1.1, rotate: 5 }}
-        whileTap={{ scale: 0.9 }}
-        aria-label="Chat on WhatsApp"
-      >
-        <svg className="w-7 h-7 fill-current" viewBox="0 0 24 24">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-        </svg>
-      </motion.a>
+
 
       {/* Review Modal */}
       <ReviewModal

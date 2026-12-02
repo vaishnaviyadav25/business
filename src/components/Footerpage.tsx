@@ -14,17 +14,22 @@ export default function Footer() {
           
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
-            <Link href="/" className="flex items-center gap-2">
+            <Link href="/" className="flex items-center gap-3 group">
               <Image
-                src="/Mylogo.png"
-                alt="Vaishi Handmade"
-                width={100}
-                height={50}
-                className="object-contain brightness-200"
+                src="/uploads/logo.png"
+                alt="Made by Vaishi logo"
+                width={56}
+                height={56}
+                priority
+                unoptimized
+                className="h-[48px] w-[48px] md:h-[56px] md:w-[56px] object-contain flex-shrink-0 transition-transform group-hover:scale-105"
               />
               <div className="flex flex-col">
-                <span className="font-serif text-2xl font-bold text-white tracking-tight">
-                  Vaishi<span className="text-[#C59B4E]">.</span>
+                <span className="font-serif text-2xl font-bold text-white tracking-tight leading-none">
+                  Made by Vaishi<span className="text-[#C59B4E]">.</span>
+                </span>
+                <span className="text-[10px] text-[#C59B4E] uppercase tracking-widest font-semibold mt-1">
+                  Handcrafted
                 </span>
               </div>
             </Link>
@@ -36,7 +41,7 @@ export default function Footer() {
             {/* Social Icons */}
             <div className="flex items-center gap-3 pt-2">
               <a
-                href="https://www.instagram.com/vaishi2059/"
+                href="https://www.instagram.com/vaishi.crochets/?hl=en"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-[#1E453D] text-[#C59B4E] flex items-center justify-center hover:bg-[#C59B4E] hover:text-[#132E27] transition-colors"
@@ -60,7 +65,6 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-gray-300">
               <li><Link href="/" className="hover:text-[#C59B4E] transition-colors">Home</Link></li>
               <li><Link href="/product" className="hover:text-[#C59B4E] transition-colors">Collections</Link></li>
-              <li><Link href="/custom-order" className="hover:text-[#C59B4E] transition-colors">Custom Order Studio</Link></li>
               <li><a href="#about-section" className="hover:text-[#C59B4E] transition-colors">About Me</a></li>
               <li><Link href="/contact" className="hover:text-[#C59B4E] transition-colors">Contact Us</Link></li>
             </ul>
@@ -70,12 +74,10 @@ export default function Footer() {
           <div className="space-y-3">
             <h4 className="font-bold text-[#C59B4E] text-xs uppercase tracking-wider">Collections</h4>
             <ul className="space-y-2 text-sm text-gray-300">
-              <li><Link href="/product?category=crochet" className="hover:text-[#C59B4E] transition-colors">Crochet Flowers</Link></li>
-              <li><Link href="/product?category=bags" className="hover:text-[#C59B4E] transition-colors">Macramé Bags</Link></li>
-              <li><Link href="/product?category=clips" className="hover:text-[#C59B4E] transition-colors">Embroidery &amp; Clips</Link></li>
-              <li><Link href="/product?category=keychains" className="hover:text-[#C59B4E] transition-colors">Keychains &amp; Charms</Link></li>
-              <li><Link href="/product?category=hampers" className="hover:text-[#C59B4E] transition-colors">Gift Hampers</Link></li>
-              <li><Link href="/product?category=rakhi" className="hover:text-[#C59B4E] transition-colors">Rakhi Collection</Link></li>
+              <li><Link href="/product?category=bouquets" className="hover:text-[#C59B4E] transition-colors">Bouquets</Link></li>
+              <li><Link href="/product?category=curtains" className="hover:text-[#C59B4E] transition-colors">Crochet Curtains</Link></li>
+              <li><Link href="/product?category=keychains" className="hover:text-[#C59B4E] transition-colors">Keychains</Link></li>
+              <li><Link href="/product?category=bags" className="hover:text-[#C59B4E] transition-colors">Bags</Link></li>
             </ul>
           </div>
 

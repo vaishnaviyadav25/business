@@ -183,19 +183,22 @@ export default function ProductDetailClient() {
               {/* Thumbnail Images */}
               <div className="flex justify-center mt-6 gap-3 flex-wrap">
                 {product.images.map((img, i) => (
-                  <Image
+                  <div
                     key={i}
-                    src={img}
-                    alt={`${product.name} thumbnail ${i + 1}`}
-                    width={100}
-                    height={100}
                     onClick={() => setActiveImage(i)}
-                    className={`w-20 h-20 object-cover rounded-xl cursor-pointer transition-all duration-300 border-2 ${
+                    className={`w-20 h-20 rounded-xl cursor-pointer transition-all duration-300 border-2 overflow-hidden relative bg-[#FAF5ED] flex items-center justify-center ${
                       activeImage === i
                         ? "border-[#C59B4E] scale-105 shadow-md"
                         : "border-transparent opacity-70 hover:opacity-100"
                     }`}
-                  />
+                  >
+                    <Image
+                      src={img}
+                      alt={`${product.name} thumbnail ${i + 1}`}
+                      fill
+                      className="object-contain p-1"
+                    />
+                  </div>
                 ))}
               </div>
             </div>

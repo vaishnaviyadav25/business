@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navigation } from "@/layout/Navigation";
-
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 
 // ✅ Google Fonts
 const geistSans = Geist({
@@ -20,45 +20,54 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://vaishi.vercel.app"),
 
   title: {
-    default:
-      "Vaishi Handmade Creations – Charms, Earrings & Accessories ",
-    template: "%s | Vaishi Handmade Creations",
+    default: "Made by Vaishi | Crochet & Gift Hampers",
+    template: "%s | Made by Vaishi",
   },
 
   description:
-    "Vaishi Handmade Creations offers handcrafted phone charms, crochet bags, hair accessories, macrame keychains and fridge magnets made with love & care.",
+    "Made by Vaishi: crochet, embroidery and personalised gift hampers made with love. Custom orders available across India.",
 
   keywords: [
-    "Vaishi Handmade Creations",
-    "handmade phone charms",
-    "crochet bags",
-    "hair accessories",
+    "Made by Vaishi",
+    "crochet flowers",
+    "handmade crochet",
+    "embroidery gifts",
+    "gift hampers",
+    "personalised gift hampers",
+    "custom crochet orders",
+    "handmade gifts India",
     "macrame keychains",
-    "handmade gifts",
     "beaded accessories",
   ],
 
-  authors: [{ name: "Vaishi" }],
-  creator: "Vaishi Handmade Creations",
-  publisher: "Vaishi Handmade Creations",
+  authors: [{ name: "Made by Vaishi" }],
+  creator: "Made by Vaishi",
+  publisher: "Made by Vaishi",
 
-  // ✅ CORRECT favicon reference
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
+  manifest: "/site.webmanifest",
 
   openGraph: {
-    title: "Vaishi Handmade Creations – Handcrafted with Love",
+    title: "Made by Vaishi | Crochet & Gift Hampers",
     description:
-      "Discover handcrafted phone charms, crochet bags, hair accessories and more at Vaishi Handmade Creations.",
+      "Made by Vaishi: crochet, embroidery and personalised gift hampers made with love. Custom orders available across India.",
     url: "https://vaishi.vercel.app",
-    siteName: "Vaishi Handmade Creations",
+    siteName: "Made by Vaishi",
     images: [
       {
-        url: "/Mylogo.png",
-        width: 600,
-        height: 600,
-        alt: "Vaishi Handmade Creations Logo",
+        url: "/uploads/logo.png",
+        width: 1200,
+        height: 1200,
+        alt: "Made by Vaishi logo",
       },
     ],
     type: "website",
@@ -66,10 +75,10 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Vaishi Handmade Creations",
+    title: "Made by Vaishi | Crochet & Gift Hampers",
     description:
-      "Explore handmade phone charms, crochet bags & hair accessories by Vaishi Handmade Creations.",
-    images: ["/Mylogo.png"],
+      "Made by Vaishi: crochet, embroidery and personalised gift hampers made with love. Custom orders available across India.",
+    images: ["/uploads/logo.png"],
   },
 
   robots: {
@@ -87,6 +96,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* 🔹 Favicon & App Icons */}
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+
         {/* 🔹 Domain Verifications */}
         <meta
           name="google-site-verification"
@@ -98,7 +114,7 @@ export default function RootLayout({
         />
 
         {/* 🔹 Theme Color */}
-        <meta name="theme-color" content="#fdd835" />
+        <meta name="theme-color" content="#FAF5ED" />
 
         {/* 🔹 Structured Data (Brand Schema) */}
         <script
@@ -107,11 +123,11 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: "Vaishi Handmade Creations",
+              name: "Made by Vaishi",
               url: "https://vaishi.vercel.app",
-              logo: "https://vaishi.vercel.app/Mylogo.png",
+              logo: "https://vaishi.vercel.app/uploads/logo.png",
               sameAs: [
-                "https://www.instagram.com/vaishi2059/",
+                "https://www.instagram.com/vaishi.crochets/?hl=en",
                 "https://www.pinterest.com/vaishiart",
               ],
             }),
@@ -123,7 +139,8 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#FAF5ED] text-[#132E27]`}
       >
         <Navigation />
-        <main className="pt-28 md:pt-32 lg:pt-36">{children}</main>
+        <main className="pt-[86px] sm:pt-28 md:pt-32">{children}</main>
+        <FloatingWhatsApp />
       </body>
     </html>
   );

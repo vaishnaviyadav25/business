@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Productpage from "@/components/Productpage";
+import Footerpage from "@/components/Footerpage";
 
 export const metadata: Metadata = {
   title: "Handmade Products – Phone Charms, Crochet Bags & Accessories",
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     title: "Handmade Products – Vaishi Handmade Creations",
     description:
       "Shop handmade phone charms, crochet bags and hair accessories by Vaishi Handmade Creations.",
-    images: ["/Mylogo.png"],
+    images: ["/uploads/logo.png"],
   },
 
   twitter: {
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     title: "Vaishi Handmade Creations – Handmade Products",
     description:
       "Discover handcrafted phone charms, crochet bags & accessories by Vaishi Handmade Creations.",
-    images: ["/Mylogo.png"],
+    images: ["/uploads/logo.png"],
   },
 };
 
@@ -45,6 +46,7 @@ export default function Product() {
       <Suspense fallback={<div className="p-8 text-center text-gray-500">Loading products...</div>}>
         <Productpage />
       </Suspense>
+      <Footerpage />
     </main>
   );
 }

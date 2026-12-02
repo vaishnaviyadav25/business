@@ -91,7 +91,7 @@ export function Contactpage() {
     <div className="bg-[#FAF6F0] text-[#132E27] min-h-screen font-sans pb-16">
       
       {/* 🌸 HERO INTRO SECTION */}
-      <section className="pt-6 pb-12 px-4 md:px-8 max-w-7xl mx-auto">
+      <section className="pt-12 md:pt-16 pb-12 px-4 md:px-8 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
           {/* Left Hero Text Column */}
@@ -99,7 +99,7 @@ export function Contactpage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="lg:col-span-7 flex flex-col items-start space-y-6 text-left"
+            className="lg:col-span-6 flex flex-col items-start space-y-6 text-left"
           >
             <div>
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-[#132E27] tracking-tight leading-tight">
@@ -132,71 +132,13 @@ export function Contactpage() {
             </div>
           </motion.div>
 
-          {/* Right Hero Image Card */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="lg:col-span-5 flex justify-center"
-          >
-            <div className="relative rounded-3xl overflow-hidden border-4 border-white shadow-xl bg-white p-2.5 w-full max-w-md">
-              <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden">
-                <Image
-                  src="/hero_crochet_flowers.jpg"
-                  alt="Cozy Handcrafted Flowers"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 450px"
-                  className="object-cover hover:scale-105 transition-transform duration-700"
-                  priority
-                />
-              </div>
-            </div>
-          </motion.div>
-
-        </div>
-      </section>
-
-
-      {/* 🎨 INTERACTIVE CUSTOM ORDER STUDIO BANNER */}
-      <section className="px-4 md:px-8 max-w-7xl mx-auto mb-6">
-        <div className="bg-[#16342E] rounded-3xl p-6 sm:p-8 border border-[#16342E] shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 text-white">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-[#C59B4E]/20 border border-[#C59B4E]/40 flex items-center justify-center text-2xl flex-shrink-0">
-              🎨
-            </div>
-            <div className="space-y-1 text-left">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#C59B4E] block">
-                Looking for Custom Crochet, Hankies or Hairclips?
-              </span>
-              <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
-                Try Our Interactive Custom Order Studio
-              </h3>
-              <p className="text-[#FAF5ED]/80 text-xs sm:text-sm">
-                Pick your items, choose flower motifs & thread colors, add monogram text, and see a live preview in real time!
-              </p>
-            </div>
-          </div>
-
-          <Link
-            href="/custom-order"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#C59B4E] hover:bg-[#B88E3D] text-white font-bold text-xs sm:text-sm shadow-md transition-all hover:scale-105 flex-shrink-0"
-          >
-            Open Custom Studio ✨
-          </Link>
-        </div>
-      </section>
-
-      {/* 📩 MAIN FORM & OTHER WAYS TO CONNECT GRID */}
-      <section className="py-4 px-4 md:px-8 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* LEFT FORM COLUMN: Dark Forest Green Card */}
+          {/* Right Hero Form Card: Dark Forest Green Card */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="lg:col-span-7 bg-[#16342E] text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-[#224A42]"
+            className="lg:col-span-6 bg-[#16342E] text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-[#224A42]"
           >
             {/* Header with Icon */}
             <div className="flex items-center gap-3 mb-2">
@@ -350,15 +292,23 @@ export function Contactpage() {
           </motion.div>
 
 
+        </div>
+      </section>
+
+
+      {/* 📩 MAIN FORM & OTHER WAYS TO CONNECT GRID */}
+      <section className="py-4 px-4 md:px-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
           {/* RIGHT COLUMN: Other Ways To Connect */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="lg:col-span-5 space-y-6"
+            className="lg:col-span-12 space-y-6"
           >
-            <div>
+            <div className="text-center">
               <h3 className="font-serif text-2xl font-bold text-[#132E27]">
                 Other Ways To Connect
               </h3>
@@ -366,7 +316,7 @@ export function Contactpage() {
             </div>
 
             {/* 4 Cards */}
-            <div className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               
               {/* WhatsApp */}
               <a
@@ -389,7 +339,7 @@ export function Contactpage() {
 
               {/* Instagram */}
               <a
-                href="https://www.instagram.com/vaishi2059/"
+                href="https://www.instagram.com/vaishi.crochets/?hl=en"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-white rounded-2xl p-4 border border-[#EBE4D8] shadow-sm hover:shadow-md transition-all flex items-center justify-between group"
@@ -400,7 +350,7 @@ export function Contactpage() {
                   </div>
                   <div>
                     <h4 className="font-bold text-gray-900 text-sm">Instagram</h4>
-                    <p className="text-xs text-rose-500 font-medium">@vaishi.handmade</p>
+                    <p className="text-xs text-rose-500 font-medium">@vaishi.crochets</p>
                   </div>
                 </div>
                 <ChevronRight size={18} className="text-gray-400 group-hover:translate-x-1 transition-transform" />
@@ -441,63 +391,6 @@ export function Contactpage() {
           </motion.div>
 
         </div>
-      </section>
-
-
-      {/* 🎁 NEED SOMETHING CUSTOM? BANNER SECTION */}
-      <section className="py-8 px-4 md:px-8 max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="bg-[#16342E] text-white rounded-3xl p-6 sm:p-10 shadow-xl overflow-hidden relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border border-[#224A42]"
-        >
-          {/* Left Text */}
-          <div className="lg:col-span-7 flex flex-col items-start space-y-4">
-            <h3 className="font-serif text-3xl sm:text-4xl font-bold leading-tight">
-              Need Something <span className="text-[#C59B4E] italic font-serif">Custom</span>?
-            </h3>
-            
-            <div className="flex items-center gap-2 text-[#C59B4E] text-xs">
-              <span className="h-[1px] w-8 bg-[#C59B4E]/40"></span>
-              <span>🌿 ♡ 🌿</span>
-              <span className="h-[1px] w-8 bg-[#C59B4E]/40"></span>
-            </div>
-
-            <p className="text-gray-300 text-sm sm:text-base max-w-md leading-relaxed">
-              We create personalized gifts just for you. Let&apos;s make something beautiful together!
-            </p>
-
-            <div className="pt-2">
-              <a
-                href="https://wa.me/917722893524?text=Hi!%20I%20want%20to%20order%20a%20customized%20handmade%20gift"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#132E27] font-bold text-sm hover:bg-gray-100 transition-colors shadow-md"
-              >
-                Let&apos;s Customize
-                <span className="text-xs">→</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Right Packaged Gift Image */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="relative rounded-2xl overflow-hidden border-2 border-white/20 shadow-lg w-full max-w-xs aspect-[4/3]">
-              <Image
-                src="/potli.jpeg"
-                alt="Custom Gift Packaging"
-                fill
-                sizes="300px"
-                className="object-cover"
-              />
-              <div className="absolute bottom-2 right-2 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-[#132E27] shadow">
-                made with ♡
-              </div>
-            </div>
-          </div>
-        </motion.div>
       </section>
 
 
@@ -561,13 +454,15 @@ export function Contactpage() {
           
           <div className="flex items-center gap-3">
             <Image
-              src="/Mylogo.png"
-              alt="Vaishi Logo"
-              width={60}
-              height={30}
-              className="object-contain brightness-200"
+              src="/uploads/logo.png"
+              alt="Made by Vaishi logo"
+              width={40}
+              height={40}
+              priority
+              unoptimized
+              className="w-10 h-10 object-contain flex-shrink-0"
             />
-            <span>© {new Date().getFullYear()} Vaishi Handmade. All Rights Reserved.</span>
+            <span>© {new Date().getFullYear()} Made by Vaishi. All Rights Reserved.</span>
           </div>
 
           {/* Social Icons */}

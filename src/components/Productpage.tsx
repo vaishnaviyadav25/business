@@ -38,17 +38,6 @@ interface PromotionalProduct {
   visible: boolean;
 }
 
-interface BestSellerProduct {
-  title: string;
-  subtitle: string;
-  description: string;
-  image: string;
-  gradient: string;
-  link: string;
-  badge: string;
-  visible: boolean;
-}
-
 const createProductSlug = (name: string): string => {
   return name
     .toLowerCase()
@@ -64,10 +53,18 @@ const createProductUrl = (product: Product): string => {
 };
 
 const categoryIcons: { [key: string]: string } = {
+  "Keychains & Charms": "🔑",
+  "Yarn Flowers & Bouquets": "🌸",
+  "Bouquets": "🌸",
+  "Crochet Curtains": "🪟",
+  "Curtains": "🪟",
+  "Bags & Pouches": "👜",
+  "Bags": "👜",
+  "Earbuds & Tech Covers": "🎧",
+  "Hair Accessories & Jewelry": "💇‍♀️",
   "Macramé": "🧵",
   "Beaded Art": "💎",
   "Keychains": "🔑",
-  "Bags & Pouches": "👜",
   "Wall Hangings": "🖼️",
   "Jewelry": "💍",
   "Hair Clips": "💇‍♀️",
@@ -89,7 +86,6 @@ export default function Productpage() {
 
   const [likedProducts, setLikedProducts] = useState<string[]>([]);
   const [promotionalProducts, setPromotionalProducts] = useState<PromotionalProduct[]>([]);
-  const [bestSellerProducts, setBestSellerProducts] = useState<BestSellerProduct[]>([]);
   const [formData, setFormData] = useState({
     category: "",
     name: "",
@@ -165,17 +161,7 @@ export default function Productpage() {
       }
     };
 
-    const fetchBestSellerProducts = async () => {
-      try {
-        const response = await axios.get<BestSellerProduct[]>('/api/best-sellers');
-        setBestSellerProducts(response.data);
-      } catch (error) {
-        console.error('Error fetching best seller products:', error);
-      }
-    };
-
     fetchPromotionalProducts();
-    fetchBestSellerProducts();
   }, []);
 
   const toggleLike = (productId: number | string, e: React.MouseEvent) => {
@@ -219,41 +205,6 @@ export default function Productpage() {
     } catch (error) {
       console.error('Error updating promotional:', error);
       alert('Failed to update promotional banner.');
-    }
-  };
-
-  const addToBestSellers = async (product: Product, e: React.MouseEvent) => {
-    e.stopPropagation();
-    const isAlreadyAdded = bestSellerProducts.some(p => p.title === product.name);
-
-    try {
-      if (isAlreadyAdded) {
-        if (!window.confirm(`Are you sure you want to remove "${product.name}" from best sellers?`)) {
-          return;
-        }
-        await axios.request({ method: 'DELETE', url: '/api/best-sellers', data: { title: product.name } });
-        alert('Product removed from best sellers successfully!');
-        const response = await axios.get<BestSellerProduct[]>('/api/best-sellers');
-        setBestSellerProducts(response.data);
-      } else {
-        const bestSellerData = {
-          title: product.name,
-          subtitle: `₹${product.price}`,
-          description: product.desc,
-          image: product.images[0],
-          gradient: "from-yellow-300 via-orange-300 to-red-300",
-          link: createProductUrl(product),
-          badge: product.category,
-          visible: true,
-        };
-        await axios.post('/api/best-sellers', bestSellerData);
-        alert('Product added to best sellers successfully!');
-        const response = await axios.get<BestSellerProduct[]>('/api/best-sellers');
-        setBestSellerProducts(response.data);
-      }
-    } catch (error) {
-      console.error('Error updating best sellers:', error);
-      alert('Failed to update best sellers.');
     }
   };
 
@@ -366,41 +317,43 @@ export default function Productpage() {
 
   return (
     <div className="min-h-screen bg-[#FAF5ED] text-[#132E27] font-sans pb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-12 pb-16">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-8 md:pt-10 pb-16">
         
-        {/* 🌸 HERO HEADER SECTION */}
+        {/* 🌸 HERO HEADER SECTION (Mobile Optimized & Above-the-Fold) */}
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center max-w-3xl mx-auto mb-14 md:mb-16"
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-3xl mx-auto mb-5 sm:mb-8"
         >
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#132E27] leading-[1.2]">
-            Discover <br />
-            <span className="text-[#E94D65] font-serif italic">Beautiful</span> <br />
-            Creations That Inspire 🌸
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 sm:py-1 rounded-full bg-rose-100/80 text-[#E94D65] text-[10px] sm:text-xs font-semibold mb-2 shadow-xs">
+            ✨ Handcrafted with love & care
+          </div>
+
+          <h1 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#132E27] leading-snug sm:leading-tight">
+            Discover <span className="text-[#E94D65] font-serif italic">Beautiful</span> Creations That Inspire 🌸
           </h1>
 
           {/* Heart Flourish Divider */}
-          <div className="flex items-center justify-center gap-2 text-[#E94D65] my-4">
-            <span className="h-[1px] w-12 bg-rose-200"></span>
+          <div className="flex items-center justify-center gap-2 text-[#E94D65] my-2 sm:my-3">
+            <span className="h-[1px] w-8 sm:w-12 bg-rose-200"></span>
             <span className="text-xs">♡</span>
-            <span className="h-[1px] w-12 bg-rose-200"></span>
+            <span className="h-[1px] w-8 sm:w-12 bg-rose-200"></span>
           </div>
 
-          <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-lg mx-auto my-4">
-            Handcrafted with love, made to make every moment special.
+          <p className="text-gray-600 text-xs sm:text-sm leading-relaxed max-w-md mx-auto mb-3">
+            Handcrafted crochet, embroidery, and personalized gifts made to brighten every moment.
           </p>
 
           {/* 3 Feature Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 mt-6 md:mt-8">
-            <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-rose-100/70 border border-rose-200/60 text-[#E94D65] text-xs font-semibold shadow-sm">
+          <div className="flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1 rounded-full bg-rose-100/70 border border-rose-200/60 text-[#E94D65] text-[10px] sm:text-xs font-semibold shadow-xs">
               💖 100% Handmade
             </span>
-            <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-rose-100/70 border border-rose-200/60 text-[#E94D65] text-xs font-semibold shadow-sm">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1 rounded-full bg-rose-100/70 border border-rose-200/60 text-[#E94D65] text-[10px] sm:text-xs font-semibold shadow-xs">
               🎁 Custom Orders
             </span>
-            <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-rose-100/70 border border-rose-200/60 text-[#E94D65] text-xs font-semibold shadow-sm">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1 rounded-full bg-rose-100/70 border border-rose-200/60 text-[#E94D65] text-[10px] sm:text-xs font-semibold shadow-xs">
               🚚 PAN India Delivery
             </span>
           </div>
@@ -408,36 +361,36 @@ export default function Productpage() {
 
         {/* ADMIN ACTION BAR */}
         {isAdminUser(currentUser) && (
-          <div className="text-center mb-12">
+          <div className="text-center mb-6">
             <button
               onClick={() => setShowAddForm(true)}
-              className="bg-[#16342E] hover:bg-[#102722] text-white px-7 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all duration-300 font-semibold text-sm"
+              className="bg-[#16342E] hover:bg-[#102722] text-white px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all duration-300 font-semibold text-xs sm:text-sm"
             >
               ➕ Add New Product
             </button>
           </div>
         )}
 
-        {/* CATEGORY SELECTOR TABS CONTAINER */}
-        <div className="bg-white/70 backdrop-blur-md rounded-3xl p-3 sm:p-4 border border-[#E8DFC8]/70 shadow-sm max-w-4xl mx-auto mb-16 md:mb-20">
-          <div className="flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
+        {/* CATEGORY SELECTOR - HORIZONTAL SWIPE ON MOBILE */}
+        <div className="bg-white/80 backdrop-blur-md rounded-2xl sm:rounded-3xl p-1.5 sm:p-2.5 border border-[#E8DFC8]/80 shadow-sm max-w-5xl mx-auto mb-6 sm:mb-10 sticky top-[58px] sm:top-20 z-20">
+          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar scroll-smooth px-1 sm:justify-center py-0.5">
             <button
               onClick={() => setSelectedCategory("All")}
-              className={`px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+              className={`whitespace-nowrap px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all flex-shrink-0 ${
                 selectedCategory === "All"
-                  ? "bg-[#E94D65] text-white shadow-md"
+                  ? "bg-[#E94D65] text-white shadow-md shadow-rose-500/20"
                   : "bg-white text-gray-700 hover:bg-rose-50 border border-rose-100/80"
               }`}
             >
-              All Products
+              🌸 All Products
             </button>
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+                className={`whitespace-nowrap px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all flex-shrink-0 ${
                   selectedCategory === cat
-                    ? "bg-[#E94D65] text-white shadow-md"
+                    ? "bg-[#E94D65] text-white shadow-md shadow-rose-500/20"
                     : "bg-white text-gray-700 hover:bg-rose-50 border border-rose-100/80"
                 }`}
               >
@@ -453,41 +406,38 @@ export default function Productpage() {
           .map((cat, i) => (
             <motion.div
               key={cat}
-              className="mb-20 md:mb-24 pt-4"
-              initial={{ opacity: 0, y: 30 }}
+              className="mb-10 sm:mb-16 pt-1 sm:pt-2"
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: i * 0.1 }}
+              transition={{ duration: 0.5, delay: i * 0.05 }}
               viewport={{ once: true }}
             >
               {/* Category Title Header */}
-              <div className="flex items-center justify-between mb-8 md:mb-10 border-b border-[#E8DFC8] pb-4">
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#132E27] flex items-center gap-2">
+              <div className="flex items-center justify-between mb-3 sm:mb-5 border-b border-[#E8DFC8]/70 pb-2 sm:pb-3">
+                <h2 className="font-serif text-lg sm:text-2xl font-bold text-[#132E27] flex items-center gap-2">
                   <span>{categoryIcons[cat] || "📦"}</span> {cat} Collection
                 </h2>
+                <span className="text-[10px] sm:text-xs text-rose-700 bg-rose-50 border border-rose-200/60 px-2.5 py-0.5 rounded-full font-medium">
+                  {products.filter((p) => p.category === cat).length} items
+                </span>
               </div>
 
               {/* Product Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-8">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-5">
                 {products
                   .filter((p) => p.category === cat)
                   .map((product, idx) => (
                     <motion.div
                       key={product.id}
                       onClick={() => router.push(createProductUrl(product))}
-                      className="group relative rounded-3xl bg-white border border-[#E8DFC8] shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer overflow-hidden flex flex-col justify-between p-4 sm:p-5"
-                      whileHover={{ y: -4 }}
+                      className="group relative rounded-xl sm:rounded-2xl bg-white border border-[#E8DFC8] shadow-xs hover:shadow-md transition-all duration-300 cursor-pointer overflow-hidden flex flex-col justify-between p-2 sm:p-3"
+                      whileHover={{ y: -3 }}
+                      whileTap={{ scale: 0.98 }}
                     >
-                      {/* Top Badge (Bestseller / New) */}
-                      <span className={`absolute top-4 left-4 z-10 px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold border shadow-sm ${
-                        idx % 2 === 0 ? "bg-amber-100 text-amber-900 border-amber-300" : "bg-rose-100 text-rose-800 border-rose-200"
-                      }`}>
-                        {idx % 2 === 0 ? "Best Seller" : "New Arrival"}
-                      </span>
-
                       {/* Wishlist Like Button */}
                       <button
                         onClick={(e) => toggleLike(product.id, e)}
-                        className={`absolute top-4 right-4 z-10 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 shadow-sm ${
+                        className={`absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 z-10 w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center transition-all duration-300 shadow-xs ${
                           likedProducts.includes(String(product.id))
                             ? "bg-rose-500 text-white"
                             : "bg-white/90 backdrop-blur-sm text-gray-400 hover:text-rose-500 hover:bg-white"
@@ -495,49 +445,42 @@ export default function Productpage() {
                         aria-label="Wishlist"
                       >
                         <Heart
-                          size={16}
-                          className={likedProducts.includes(String(product.id)) ? "fill-white" : ""}
+                          size={12}
+                          className={likedProducts.includes(String(product.id)) ? "fill-white" : "sm:w-3.5 sm:h-3.5"}
                         />
                       </button>
 
                       {/* Product Image Box */}
-                      <div className="relative w-full h-44 sm:h-56 bg-[#FAF5ED] rounded-2xl p-3 flex items-center justify-center overflow-hidden mb-4">
+                      <div className="relative w-full aspect-square bg-[#FAF5ED] rounded-lg sm:rounded-xl p-1 sm:p-2 flex items-center justify-center overflow-hidden mb-1.5 sm:mb-2">
                         <Image
                           src={product.images[0]}
                           alt={product.name}
                           fill
                           sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
-                          className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
+                          className="object-contain p-1 group-hover:scale-105 transition-transform duration-500"
                         />
                       </div>
 
                       {/* Admin Controls */}
                       {isAdminUser(currentUser) && (
-                        <div className="flex gap-1.5 mb-3 justify-center">
+                        <div className="flex gap-1 mb-1.5 justify-center flex-wrap">
                           <button
                             onClick={(e) => addToPromotional(product, e)}
-                            className="p-1.5 rounded-full bg-emerald-500 text-white text-xs"
+                            className="p-1 rounded-full bg-emerald-500 text-white text-[9px]"
                             title="Add to Promo"
                           >
                             📢
                           </button>
                           <button
-                            onClick={(e) => addToBestSellers(product, e)}
-                            className="p-1.5 rounded-full bg-amber-500 text-white text-xs"
-                            title="Add to Bestsellers"
-                          >
-                            ⭐
-                          </button>
-                          <button
                             onClick={(e) => handleEdit(product, e)}
-                            className="p-1.5 rounded-full bg-purple-500 text-white text-xs"
+                            className="p-1 rounded-full bg-purple-500 text-white text-[9px]"
                             title="Edit"
                           >
                             ✏️
                           </button>
                           <button
                             onClick={(e) => handleDelete(product, e)}
-                            className="p-1.5 rounded-full bg-red-500 text-white text-xs"
+                            className="p-1 rounded-full bg-red-500 text-white text-[9px]"
                             title="Delete"
                           >
                             🗑️
@@ -546,28 +489,30 @@ export default function Productpage() {
                       )}
 
                       {/* Product Details Content */}
-                      <div className="text-center flex flex-col justify-between flex-1">
-                        <div>
-                          <h3 className="text-xs sm:text-base font-bold text-[#132E27] mb-1.5 group-hover:text-[#E94D65] transition-colors line-clamp-1">
-                            {product.name}
-                          </h3>
-                          <p className="text-[11px] sm:text-xs text-gray-500 line-clamp-1 mb-3">
-                            {product.desc}
-                          </p>
-                        </div>
+                      <div className="flex flex-col justify-between flex-1">
+                        <h3 className="text-[11px] sm:text-xs font-bold text-[#132E27] group-hover:text-[#E94D65] transition-colors line-clamp-2 leading-snug min-h-[28px] sm:min-h-[32px] flex items-center">
+                          {product.name}
+                        </h3>
 
-                        <div className="pt-3 border-t border-gray-100 mt-2">
-                          <div className="font-bold text-[#E94D65] text-sm sm:text-lg mb-2.5">
-                            ₹{product.price}
+                        {/* Price & Action Row (Horizontal) */}
+                        <div className="pt-1.5 border-t border-rose-100/60 mt-1.5 flex items-center justify-between">
+                          <div>
+                            <div className="font-extrabold text-[#E94D65] text-xs sm:text-sm leading-none">
+                              ₹{product.price}
+                            </div>
+                            <span className="text-[9px] text-gray-400 font-medium hidden sm:inline">Handcrafted</span>
                           </div>
 
-                          <Link
-                            href={createProductUrl(product)}
-                            onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center justify-center gap-1 w-full py-2 px-4 rounded-full border border-rose-300 text-[#E94D65] hover:bg-rose-50 text-xs font-bold transition-colors shadow-sm"
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              addToCart(product);
+                            }}
+                            className="inline-flex items-center gap-1 py-1 px-2.5 sm:py-1 sm:px-3 rounded-full bg-[#16342E] hover:bg-[#E94D65] text-white text-[10px] sm:text-[11px] font-bold transition-all shadow-xs active:scale-95"
                           >
-                            View Details
-                          </Link>
+                            <ShoppingBag size={10} />
+                            <span>Buy</span>
+                          </button>
                         </div>
                       </div>
                     </motion.div>
@@ -625,24 +570,15 @@ export default function Productpage() {
               <p className="text-[#FAF5ED]/80 text-xs sm:text-sm leading-relaxed">
                 Get personalized handcrafted gifts made just for your loved ones with customized colors & designs.
               </p>
-              <div className="pt-2">
-                <Link
-                  href="/custom-order"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C59B4E] hover:bg-[#B88E3D] text-white font-bold text-xs sm:text-sm shadow-md transition-all hover:scale-105"
-                >
-                  Design Custom Order
-                  <ArrowRight size={16} />
-                </Link>
-              </div>
             </div>
 
-            <div className="relative w-44 h-36 sm:w-56 sm:h-44 rounded-2xl overflow-hidden shadow-md flex-shrink-0">
+            <div className="relative w-44 h-36 sm:w-56 sm:h-44 rounded-2xl overflow-hidden shadow-md flex-shrink-0 bg-[#FAF5ED] p-1 flex items-center justify-center">
               <Image
                 src="/potli.jpeg"
                 alt="Personalized Gifts"
                 fill
                 sizes="250px"
-                className="object-cover"
+                className="object-contain"
               />
             </div>
           </div>
@@ -768,11 +704,11 @@ export default function Productpage() {
                       <div
                         key={i}
                         onClick={() => setActiveImage(i)}
-                        className={`relative w-14 h-14 rounded-xl overflow-hidden cursor-pointer border-2 ${
+                        className={`relative w-14 h-14 rounded-xl overflow-hidden cursor-pointer border-2 bg-[#FAF5ED] flex items-center justify-center ${
                           activeImage === i ? "border-rose-500 scale-105" : "border-gray-200 opacity-70"
                         }`}
                       >
-                        <Image src={img} alt="thumb" fill className="object-cover" />
+                        <Image src={img} alt="thumb" fill className="object-contain p-0.5" />
                       </div>
                     ))}
                   </div>

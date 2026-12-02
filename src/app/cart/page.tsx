@@ -1,4 +1,5 @@
 import Mycartpage from "@/components/Mycartpage";
+import Footerpage from "@/components/Footerpage";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     title: "Your Cart – Vaishi Handmade Creations",
     description:
       "Review and manage your selected handmade items before checkout.",
-    images: ["/Smalllogo.png"],
+    images: ["/uploads/logo.png"],
   },
 
   twitter: {
@@ -30,10 +31,15 @@ export const metadata: Metadata = {
     title: "Your Cart – Vaishi Handmade Creations",
     description:
       "Check your selected handmade items and proceed to checkout securely.",
-    images: ["/Smalllogo.png"],
+    images: ["/uploads/logo.png"],
   },
 };
 
 export default function CartPage() {
-  return <Mycartpage />;
+  return (
+    <main>
+      <Mycartpage />
+      <Footerpage />
+    </main>
+  );
 }

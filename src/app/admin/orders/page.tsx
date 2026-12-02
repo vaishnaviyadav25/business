@@ -544,7 +544,7 @@ export default function AdminOrdersPage() {
                                       alt={p.name}
                                       width={28}
                                       height={28}
-                                      className="w-7 h-7 object-cover rounded-md border border-[#E8DFC8] flex-shrink-0"
+                                      className="w-7 h-7 object-contain bg-[#FAF5ED] rounded-md border border-[#E8DFC8] flex-shrink-0"
                                     />
                                   ) : (
                                     <div className="w-7 h-7 bg-gray-100 rounded-md border flex items-center justify-center text-[10px]">
