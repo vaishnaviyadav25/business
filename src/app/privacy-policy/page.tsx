@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: "Privacy Policy – Vaishi Handmade Creations",
     description:
       "Learn how Vaishi Handmade Creations protects your personal data and privacy.",
-    images: ["/uploads/logo.png"],
+    images: ["/logo.png"],
   },
 
   twitter: {
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: "Privacy Policy – Vaishi Handmade Creations",
     description:
       "Understand how Vaishi Handmade Creations safeguards your personal information.",
-    images: ["/uploads/logo.png"],
+    images: ["/logo.png"],
   },
 
   robots: {

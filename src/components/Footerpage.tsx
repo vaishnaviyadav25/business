@@ -16,7 +16,7 @@ export default function Footer() {
           <div className="lg:col-span-2 space-y-4">
             <Link href="/" className="flex items-center gap-3 group">
               <Image
-                src="/uploads/logo.png"
+                src="/logo.png"
                 alt="Made by Vaishi logo"
                 width={56}
                 height={56}

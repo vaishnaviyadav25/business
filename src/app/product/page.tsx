@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: "Handmade Products – Vaishi Handmade Creations",
     description:
       "Shop handmade phone charms, crochet bags and hair accessories by Vaishi Handmade Creations.",
-    images: ["/uploads/logo.png"],
+    images: ["/logo.png"],
   },
 
   twitter: {
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: "Vaishi Handmade Creations – Handmade Products",
     description:
       "Discover handcrafted phone charms, crochet bags & accessories by Vaishi Handmade Creations.",
-    images: ["/uploads/logo.png"],
+    images: ["/logo.png"],
   },
 };
 

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     title: "Contact Us – Vaishi Handmade Creations",
     description:
       "Get in touch with Vaishi Handmade Creations for support, queries or collaborations.",
-    images: ["/uploads/logo.png"],
+    images: ["/logo.png"],
   },
 
   twitter: {
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     title: "Contact Vaishi Handmade Creations",
     description:
       "Reach out for handmade product inquiries, custom orders or feedback.",
-    images: ["/uploads/logo.png"],
+    images: ["/logo.png"],
   },
 
   robots: {

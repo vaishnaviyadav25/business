@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     title: "Your Cart – Vaishi Handmade Creations",
     description:
       "Review and manage your selected handmade items before checkout.",
-    images: ["/uploads/logo.png"],
+    images: ["/logo.png"],
   },
 
   twitter: {
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     title: "Your Cart – Vaishi Handmade Creations",
     description:
       "Check your selected handmade items and proceed to checkout securely.",
-    images: ["/uploads/logo.png"],
+    images: ["/logo.png"],
   },
 };
 

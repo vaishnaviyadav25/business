@@ -454,7 +454,7 @@ export function Contactpage() {
           
           <div className="flex items-center gap-3">
             <Image
-              src="/uploads/logo.png"
+              src="/logo.png"
               alt="Made by Vaishi logo"
               width={40}
               height={40}

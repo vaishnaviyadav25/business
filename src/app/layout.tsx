@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     siteName: "Made by Vaishi",
     images: [
       {
-        url: "/uploads/logo.png",
+        url: "/logo.png",
         width: 1200,
         height: 1200,
         alt: "Made by Vaishi logo",
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     title: "Made by Vaishi | Crochet & Gift Hampers",
     description:
       "Made by Vaishi: crochet, embroidery and personalised gift hampers made with love. Custom orders available across India.",
-    images: ["/uploads/logo.png"],
+    images: ["/logo.png"],
   },
 
   robots: {
@@ -125,7 +125,7 @@ export default function RootLayout({
               "@type": "Organization",
               name: "Made by Vaishi",
               url: "https://vaishi.vercel.app",
-              logo: "https://vaishi.vercel.app/uploads/logo.png",
+              logo: "https://vaishi.vercel.app/logo.png",
               sameAs: [
                 "https://www.instagram.com/vaishi.crochets/?hl=en",
                 "https://www.pinterest.com/vaishiart",

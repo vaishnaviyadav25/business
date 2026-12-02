@@ -100,7 +100,7 @@ export const Navigation = () => {
             aria-label="Made by Vaishi logo"
           >
             <Image
-              src="/uploads/logo.png"
+              src="/logo.png"
               alt="Made by Vaishi logo"
               width={56}
               height={56}
