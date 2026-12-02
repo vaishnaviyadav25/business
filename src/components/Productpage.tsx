@@ -809,21 +809,29 @@ export default function Productpage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1">Category</label>
-                    <select
+                    <input
+                      type="text"
+                      list="category-suggestions"
                       value={formData.category}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                       className="w-full px-3 py-2 text-sm border rounded-xl"
+                      placeholder="Select or type any category"
                       required
-                    >
-                      <option value="">Select a category</option>
-                      <option value="Macramé">Macramé</option>
-                      <option value="Beaded Art">Beaded Art</option>
-                      <option value="Keychains">Keychains</option>
-                      <option value="Bags & Pouches">Bags & Pouches</option>
-                      <option value="Wall Hangings">Wall Hangings</option>
-                      <option value="Jewelry">Jewelry</option>
-                      <option value="Hair Clips">Hair Clips</option>
-                    </select>
+                    />
+                    <datalist id="category-suggestions">
+                      {Array.from(new Set([
+                        "Macramé",
+                        "Beaded Art",
+                        "Keychains",
+                        "Bags & Pouches",
+                        "Wall Hangings",
+                        "Jewelry",
+                        "Hair Clips",
+                        ...categories,
+                      ])).map((cat) => (
+                        <option key={cat} value={cat} />
+                      ))}
+                    </datalist>
                   </div>
 
                   <div>
