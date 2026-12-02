@@ -17,25 +17,25 @@ export default function HomePage() {
   const heroBouquets = [
     {
       name: "Pastel Harmony Bouquet",
-      image: "/uploads/bouquet_pastel_standing.jpeg",
+      image: "/cat_bouquets.jpg",
       tag: "Bestseller 🌸",
       price: "₹699"
     },
     {
       name: "Luxury Crimson Red Roses",
-      image: "/uploads/bouquet_red_roses.jpeg",
+      image: "/rose.jpeg",
       tag: "Luxury Edition 🌹",
       price: "₹899"
     },
     {
       name: "Golden Sunflower Bouquet",
-      image: "/uploads/bouquet_sunflowers.jpeg",
+      image: "/hero_crochet_flowers.jpg",
       tag: "Sunshine Gift 🌻",
       price: "₹649"
     },
     {
       name: "Deluxe Wildflower Celebration",
-      image: "/uploads/bouquet_wildflower_mix.jpeg",
+      image: "/custom_white_lily.jpg",
       tag: "Artisan Pick 💐",
       price: "₹749"
     },
@@ -153,11 +153,11 @@ export default function HomePage() {
 
   // Instagram gallery
   const instagramGallery = [
-    { image: "/uploads/bouquet_red_roses.jpeg", title: "Red Rose Bouquet" },
+    { image: "/rose.jpeg", title: "Red Rose Bouquet" },
     { image: "/Bag.jpeg", title: "Macrame Bag" },
-    { image: "/uploads/bouquet_sunflowers.jpeg", title: "Sunflower Bouquet" },
+    { image: "/hero_crochet_flowers.jpg", title: "Sunflower Bouquet" },
     { image: "/beadskeychain.jpeg", title: "Beaded Charms" },
-    { image: "/uploads/bouquet_pastel_standing.jpeg", title: "Pastel Bouquet" },
+    { image: "/cat_bouquets.jpg", title: "Pastel Bouquet" },
     { image: "/potli.jpeg", title: "Gift Potli" },
   ];
 
