@@ -513,6 +513,18 @@ export default function HomePage() {
           ))}
         </div>
 
+        {isAdmin && hiddenCategories.length > 0 && (
+          <div className="mt-4">
+            <button
+              type="button"
+              onClick={resetHiddenCategories}
+              className="text-xs font-semibold text-[#C59B4E] hover:underline"
+            >
+              Show {hiddenCategories.length} hidden {hiddenCategories.length === 1 ? "category" : "categories"}
+            </button>
+          </div>
+        )}
+
         {/* View All Collections Button */}
         <div className="mt-6 sm:mt-12">
           <Link
