@@ -148,13 +148,30 @@ export default function HomePage() {
 
   const [categories, setCategories] = useState(defaultCategories);
   const [hiddenCategories, setHiddenCategories] = useState<string[]>([]);
+  const [categoryCovers, setCategoryCovers] = useState<Record<string, string>>({});
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem("vaishi_hidden_home_categories");
       if (saved) setHiddenCategories(JSON.parse(saved));
+      const savedCovers = localStorage.getItem("vaishi_category_covers");
+      if (savedCovers) setCategoryCovers(JSON.parse(savedCovers));
     } catch {}
   }, []);
+
+  const changeCategoryCover = (title: string, currentImg: string, e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const url = window.prompt(`Enter cover image URL for "${title}" (e.g. /rose.jpeg or https://...):`, currentImg);
+    if (!url || !url.trim()) return;
+    setCategoryCovers((prev) => {
+      const next = { ...prev, [title]: url.trim() };
+      try {
+        localStorage.setItem("vaishi_category_covers", JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
 
   const hideCategory = (title: string, e: React.MouseEvent) => {
     e.preventDefault();
@@ -448,21 +465,32 @@ export default function HomePage() {
               className="relative"
             >
               {isAdmin && (
-                <button
-                  type="button"
-                  onClick={(e) => hideCategory(category.title, e)}
-                  title={`Remove ${category.title} from homepage`}
-                  aria-label={`Remove ${category.title}`}
-                  className="absolute top-0 right-2 sm:right-3 z-20 w-6 h-6 rounded-full bg-white/90 hover:bg-rose-500 text-gray-500 hover:text-white border border-[#E0D4BB] shadow-xs flex items-center justify-center text-xs font-bold transition-colors"
-                >
-                  ✕
-                </button>
+                <>
+                  <button
+                    type="button"
+                    onClick={(e) => changeCategoryCover(category.title, categoryCovers[category.title] || category.image, e)}
+                    title={`Change cover photo for ${category.title}`}
+                    aria-label={`Change cover photo for ${category.title}`}
+                    className="absolute top-0 left-2 sm:left-3 z-20 w-6 h-6 rounded-full bg-white/90 hover:bg-[#132E27] text-gray-600 hover:text-white border border-[#E0D4BB] shadow-xs flex items-center justify-center text-[10px] transition-colors"
+                  >
+                    📷
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => hideCategory(category.title, e)}
+                    title={`Remove ${category.title} from homepage`}
+                    aria-label={`Remove ${category.title}`}
+                    className="absolute top-0 right-2 sm:right-3 z-20 w-6 h-6 rounded-full bg-white/90 hover:bg-rose-500 text-gray-500 hover:text-white border border-[#E0D4BB] shadow-xs flex items-center justify-center text-xs font-bold transition-colors"
+                  >
+                    ✕
+                  </button>
+                </>
               )}
               <Link href={category.link} className="group flex flex-col items-center">
                 <div className="relative w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full bg-[#F2E8D8] p-1.5 sm:p-2 border border-[#E0D4BB] shadow-xs group-hover:shadow-md group-hover:border-[#C59B4E] transition-all duration-300 mb-2 sm:mb-3 flex items-center justify-center">
                   <div className="relative w-full h-full rounded-full overflow-hidden">
                     <Image
-                      src={category.image}
+                      src={categoryCovers[category.title] || category.image}
                       alt={category.title}
                       fill
                       sizes="(max-width: 640px) 96px, 144px"
@@ -667,14 +695,34 @@ export default function HomePage() {
                 Behind the scenes, new creations &amp; happy moments
               </p>
             </div>
-            <a
-              href="https://www.instagram.com/vaishi.crochets/?hl=en"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2 rounded-full bg-[#16342E] text-white text-xs font-bold hover:bg-[#102722] transition-colors"
-            >
-              Follow Us
-            </a>
+            <div className="flex items-center gap-2">
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const image = window.prompt("Enter image URL (e.g. /rose.jpeg or https://...):");
+                    if (!image || !image.trim()) return;
+                    const title = window.prompt("Enter photo title:", "Handmade Creation") || "Handmade Creation";
+                    const next = [...instagramGallery, { image: image.trim(), title: title.trim() }];
+                    try {
+                      localStorage.setItem("vaishi_journey_gallery", JSON.stringify(next));
+                      window.location.reload();
+                    } catch {}
+                  }}
+                  className="px-4 py-2 rounded-full bg-[#C59B4E] text-[#132E27] text-xs font-bold hover:bg-[#b58c41] transition-colors"
+                >
+                  + Add Photo
+                </button>
+              )}
+              <a
+                href="https://www.instagram.com/vaishi.crochets/?hl=en"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2 rounded-full bg-[#16342E] text-white text-xs font-bold hover:bg-[#102722] transition-colors"
+              >
+                Follow Us
+              </a>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">

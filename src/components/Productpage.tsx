@@ -38,6 +38,17 @@ interface PromotionalProduct {
   visible: boolean;
 }
 
+interface BestSellerProduct {
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  gradient: string;
+  link: string;
+  badge: string;
+  visible: boolean;
+}
+
 const createProductSlug = (name: string): string => {
   return name
     .toLowerCase()
@@ -86,6 +97,7 @@ export default function Productpage() {
 
   const [likedProducts, setLikedProducts] = useState<string[]>([]);
   const [promotionalProducts, setPromotionalProducts] = useState<PromotionalProduct[]>([]);
+  const [bestSellerProducts, setBestSellerProducts] = useState<BestSellerProduct[]>([]);
   const [formData, setFormData] = useState({
     category: "",
     name: "",
@@ -161,7 +173,17 @@ export default function Productpage() {
       }
     };
 
+    const fetchBestSellerProducts = async () => {
+      try {
+        const response = await axios.get<BestSellerProduct[]>('/api/best-sellers');
+        setBestSellerProducts(response.data);
+      } catch (error) {
+        console.error('Error fetching best seller products:', error);
+      }
+    };
+
     fetchPromotionalProducts();
+    fetchBestSellerProducts();
   }, []);
 
   const toggleLike = (productId: number | string, e: React.MouseEvent) => {
@@ -205,6 +227,41 @@ export default function Productpage() {
     } catch (error) {
       console.error('Error updating promotional:', error);
       alert('Failed to update promotional banner.');
+    }
+  };
+
+  const addToBestSellers = async (product: Product, e: React.MouseEvent) => {
+    e.stopPropagation();
+    const isAlreadyAdded = bestSellerProducts.some(p => p.title === product.name);
+
+    try {
+      if (isAlreadyAdded) {
+        if (!window.confirm(`Are you sure you want to remove "${product.name}" from best sellers?`)) {
+          return;
+        }
+        await axios.request({ method: 'DELETE', url: '/api/best-sellers', data: { title: product.name } });
+        alert('Product removed from best sellers successfully!');
+        const response = await axios.get<BestSellerProduct[]>('/api/best-sellers');
+        setBestSellerProducts(response.data);
+      } else {
+        const bestSellerData = {
+          title: product.name,
+          subtitle: `₹${product.price}`,
+          description: product.desc,
+          image: product.images[0],
+          gradient: "from-yellow-300 via-orange-300 to-red-300",
+          link: createProductUrl(product),
+          badge: product.category,
+          visible: true,
+        };
+        await axios.post('/api/best-sellers', bestSellerData);
+        alert('Product added to best sellers successfully!');
+        const response = await axios.get<BestSellerProduct[]>('/api/best-sellers');
+        setBestSellerProducts(response.data);
+      }
+    } catch (error) {
+      console.error('Error updating best sellers:', error);
+      alert('Failed to update best sellers.');
     }
   };
 
@@ -441,6 +498,13 @@ export default function Productpage() {
                             title="Add to Promo"
                           >
                             📢
+                          </button>
+                          <button
+                            onClick={(e) => addToBestSellers(product, e)}
+                            className="p-1 rounded-full bg-amber-500 text-white text-[9px]"
+                            title="Add to Bestsellers"
+                          >
+                            ⭐
                           </button>
                           <button
                             onClick={(e) => handleEdit(product, e)}
@@ -853,18 +917,6 @@ export default function Productpage() {
                       onChange={(e) => setFormData({ ...formData, size: e.target.value })}
                       className="w-full px-3 py-2 text-sm border rounded-xl"
                       placeholder="10cm x 6cm"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1">Care</label>
-                    <input
-                      type="text"
-                      value={formData.care}
-                      onChange={(e) => setFormData({ ...formData, care: e.target.value })}
-                      className="w-full px-3 py-2 text-sm border rounded-xl"
-                      placeholder="Gentle wipe"
                       required
                     />
                   </div>
