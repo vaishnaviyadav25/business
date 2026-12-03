@@ -151,12 +151,13 @@ export default function HomePage() {
   const [categoryCovers, setCategoryCovers] = useState<Record<string, string>>({});
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("vaishi_hidden_home_categories");
-      if (saved) setHiddenCategories(JSON.parse(saved));
-      const savedCovers = localStorage.getItem("vaishi_category_covers");
-      if (savedCovers) setCategoryCovers(JSON.parse(savedCovers));
-    } catch {}
+    fetch('/api/home-settings')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data.hiddenCategories)) setHiddenCategories(data.hiddenCategories);
+        if (data.categoryCovers && typeof data.categoryCovers === "object") setCategoryCovers(data.categoryCovers);
+      })
+      .catch((err) => console.error('Failed to load home settings:', err));
   }, []);
 
   const changeCategoryCover = (title: string, currentImg: string, e: React.MouseEvent) => {
@@ -166,9 +167,11 @@ export default function HomePage() {
     if (!url || !url.trim()) return;
     setCategoryCovers((prev) => {
       const next = { ...prev, [title]: url.trim() };
-      try {
-        localStorage.setItem("vaishi_category_covers", JSON.stringify(next));
-      } catch {}
+      fetch('/api/home-settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ categoryCovers: next }),
+      }).catch((err) => console.error('Failed to save category cover:', err));
       return next;
     });
   };
@@ -178,18 +181,22 @@ export default function HomePage() {
     e.stopPropagation();
     setHiddenCategories((prev) => {
       const next = [...prev, title];
-      try {
-        localStorage.setItem("vaishi_hidden_home_categories", JSON.stringify(next));
-      } catch {}
+      fetch('/api/home-settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ hiddenCategories: next }),
+      }).catch((err) => console.error('Failed to save hidden categories:', err));
       return next;
     });
   };
 
   const resetHiddenCategories = () => {
     setHiddenCategories([]);
-    try {
-      localStorage.removeItem("vaishi_hidden_home_categories");
-    } catch {}
+    fetch('/api/home-settings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ hiddenCategories: [] }),
+    }).catch((err) => console.error('Failed to reset hidden categories:', err));
   };
 
   useEffect(() => {
