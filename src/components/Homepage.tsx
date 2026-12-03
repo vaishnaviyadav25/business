@@ -17,7 +17,7 @@ export default function HomePage() {
   useEffect(() => {
     if (!auth) return;
     const unsub = onAuthStateChanged(auth, (user) => {
-      setIsAdmin(isAdminUser(user?.email));
+      setIsAdmin(isAdminUser(user));
     });
     return () => unsub();
   }, []);
