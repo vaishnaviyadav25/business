@@ -265,6 +265,20 @@ export default function Productpage() {
     }
   };
 
+  const setAsCategoryCover = async (product: Product, e: React.MouseEvent) => {
+    e.stopPropagation();
+    try {
+      const res = await axios.get('/api/home-settings');
+      const currentCovers = res.data?.categoryCovers || {};
+      const nextCovers = { ...currentCovers, [product.category]: product.images[0] };
+      await axios.post('/api/home-settings', { categoryCovers: nextCovers });
+      alert(`"${product.name}" set as cover photo for "${product.category}"!`);
+    } catch (error) {
+      console.error('Error setting category cover:', error);
+      alert('Failed to update category cover photo.');
+    }
+  };
+
   const addToCart = (product: Product) => {
     const cart: (Product & { quantity: number })[] = JSON.parse(
       localStorage.getItem("cart") || "[]"
@@ -505,6 +519,13 @@ export default function Productpage() {
                             title="Add to Bestsellers"
                           >
                             ⭐
+                          </button>
+                          <button
+                            onClick={(e) => setAsCategoryCover(product, e)}
+                            className="p-1 rounded-full bg-sky-500 text-white text-[9px]"
+                            title="Set as Category Cover"
+                          >
+                            🖼️
                           </button>
                           <button
                             onClick={(e) => handleEdit(product, e)}
