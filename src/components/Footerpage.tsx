@@ -65,7 +65,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-gray-300">
               <li><Link href="/" className="hover:text-[#C59B4E] transition-colors">Home</Link></li>
               <li><Link href="/product" className="hover:text-[#C59B4E] transition-colors">Collections</Link></li>
-              <li><a href="#about-section" className="hover:text-[#C59B4E] transition-colors">About Me</a></li>
+              <li><Link href="/#about-section" className="hover:text-[#C59B4E] transition-colors">About Me</Link></li>
               <li><Link href="/contact" className="hover:text-[#C59B4E] transition-colors">Contact Us</Link></li>
             </ul>
           </div>

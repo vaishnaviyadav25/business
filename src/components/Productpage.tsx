@@ -560,31 +560,6 @@ export default function Productpage() {
         </section>
 
 
-        {/* 🎁 LOOKING FOR SOMETHING SPECIAL BANNER CARD */}
-        <section className="my-16 md:my-20">
-          <div className="bg-[#16342E] rounded-3xl p-6 sm:p-10 border border-[#16342E] shadow-xl flex flex-col sm:flex-row items-center justify-between gap-8 text-white">
-            <div className="flex flex-col items-start text-left space-y-3 max-w-md">
-              <h3 className="font-serif text-2xl sm:text-4xl font-bold text-[#FAF5ED]">
-                Looking for <span className="text-[#C59B4E]">Something</span> Special?
-              </h3>
-              <p className="text-[#FAF5ED]/80 text-xs sm:text-sm leading-relaxed">
-                Get personalized handcrafted gifts made just for your loved ones with customized colors & designs.
-              </p>
-            </div>
-
-            <div className="relative w-44 h-36 sm:w-56 sm:h-44 rounded-2xl overflow-hidden shadow-md flex-shrink-0 bg-[#FAF5ED] p-1 flex items-center justify-center">
-              <Image
-                src="/potli.jpeg"
-                alt="Personalized Gifts"
-                fill
-                sizes="250px"
-                className="object-contain"
-              />
-            </div>
-          </div>
-        </section>
-
-
         {/* 💖 WHY SHOP WITH US? SECTION */}
         <section className="my-16 md:my-24 text-center max-w-4xl mx-auto">
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#132E27] mb-1">

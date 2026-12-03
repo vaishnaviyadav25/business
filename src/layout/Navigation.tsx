@@ -177,12 +177,12 @@ export const Navigation = () => {
               </AnimatePresence>
             </div>
 
-            <a
-              href="#about-section"
+            <Link
+              href="/#about-section"
               className="transition-colors hover:text-[#C59B4E]"
             >
               About Me
-            </a>
+            </Link>
 
             <Link
               href="/contact"
@@ -352,7 +352,7 @@ export const Navigation = () => {
               </div>
 
               <a
-                href="#about-section"
+                href="/#about-section"
                 onClick={() => setMenuOpen(false)}
                 className="py-1.5 hover:text-[#C59B4E] font-semibold"
               >

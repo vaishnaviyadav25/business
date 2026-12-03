@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Footerpage from "./Footerpage";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -448,48 +449,7 @@ export function Contactpage() {
       </section>
 
 
-      {/* 🌲 DARK FOOTER BAR */}
-      <footer className="bg-[#132E27] text-white py-6 px-4 md:px-8 border-t border-[#1E453C]">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-300">
-          
-          <div className="flex items-center gap-3">
-            <Image
-              src="/logo.png"
-              alt="Made by Vaishi logo"
-              width={40}
-              height={40}
-              priority
-              unoptimized
-              className="w-10 h-10 object-contain flex-shrink-0"
-            />
-            <span>© {new Date().getFullYear()} Made by Vaishi. All Rights Reserved.</span>
-          </div>
-
-          {/* Social Icons */}
-          <div className="flex items-center gap-4 text-gray-300">
-            <a href="https://www.instagram.com/vaishi2059/" target="_blank" rel="noopener noreferrer" className="hover:text-[#C59B4E] transition-colors">
-              <Instagram size={16} />
-            </a>
-            <a href="mailto:vaishnaviyadav25march@gmail.com" className="hover:text-[#C59B4E] transition-colors">
-              <Mail size={16} />
-            </a>
-            <a href="https://wa.me/917722893524" target="_blank" rel="noopener noreferrer" className="hover:text-[#C59B4E] transition-colors">
-              <Phone size={16} />
-            </a>
-          </div>
-
-          {/* Bronze WhatsApp Chat Pill */}
-          <a
-            href="https://wa.me/917722893524?text=Hi!%20I%20want%20to%20chat%20regarding%20handmade%20products"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#C59B4E] hover:bg-[#b58c41] text-[#132E27] font-bold text-xs shadow-md transition-colors"
-          >
-            <span>💬</span> Chat on WhatsApp
-          </a>
-
-        </div>
-      </footer>
+      <Footerpage />
 
     </div>
   );

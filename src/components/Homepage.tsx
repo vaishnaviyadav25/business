@@ -7,9 +7,9 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { Heart, ShieldCheck, RotateCcw, PackageCheck, Truck, Award } from "lucide-react";
 import ReviewModal from "./ReviewModal";
-import { auth } from "@/lib/firebase";
+import { auth } from "@/context/firebase";
 import { onAuthStateChanged } from "firebase/auth";
-import { isAdminEmail } from "@/utils/admin";
+import { isAdminUser } from "@/utils/admin";
 
 export default function HomePage() {
   const [isAdmin, setIsAdmin] = useState(false);
@@ -17,7 +17,7 @@ export default function HomePage() {
   useEffect(() => {
     if (!auth) return;
     const unsub = onAuthStateChanged(auth, (user) => {
-      setIsAdmin(isAdminEmail(user?.email));
+      setIsAdmin(isAdminUser(user?.email));
     });
     return () => unsub();
   }, []);
@@ -591,16 +591,6 @@ export default function HomePage() {
             <p className="text-gray-700 text-sm md:text-base leading-relaxed">
               My goal is to turn simple materials into meaningful keep-sakes that bring joy and add a touch of magic everyday life. ✨
             </p>
-
-            <div className="pt-2">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#16342E] hover:bg-[#102722] text-white text-sm font-bold shadow-md transition-colors"
-              >
-                Read My Story
-                <span className="text-xs">→</span>
-              </Link>
-            </div>
           </motion.div>
         </div>
       </section>
