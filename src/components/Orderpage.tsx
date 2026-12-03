@@ -107,8 +107,37 @@ export default function OrderPage() {
     );
   };
 
+  const [validationError, setValidationError] = useState<string | null>(null);
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setValidationError(null);
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const rawPhone = String(formData.get("phone") || "").trim();
+    const cleanPhone = rawPhone.replace(/[\s\-()]/g, "").replace(/^\+91/, "");
+    const addr = String(formData.get("address") || "").trim();
+
+    if (!/^[a-zA-Z\s.'-]{2,}$/.test(name)) {
+      setValidationError("Please enter a valid full name (letters only, at least 2 characters).");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setValidationError("Please enter a valid email address.");
+      return;
+    }
+    if (!/^\d{10}$/.test(cleanPhone)) {
+      setValidationError("Please enter a valid 10-digit phone number.");
+      return;
+    }
+    if (addr.length < 10) {
+      setValidationError("Please enter a complete delivery address (at least 10 characters).");
+      return;
+    }
+
     setStatus("loading");
 
     if (!itemsToShow?.length) {
@@ -123,10 +152,16 @@ export default function OrderPage() {
 
       const orderData = {
         orderId,
-        customerName: formData.get("name"),
-        customerEmail: formData.get("email"),
-        customerPhone: formData.get("phone"),
-        address: formData.get("address"),
+        customer: {
+          name,
+          email,
+          phone: cleanPhone,
+          address: addr,
+        },
+        payment: {
+          method: paymentMethod,
+          amount: grandTotal,
+        },
         specialInstructions: formData.get("message"),
         products: itemsToShow.map(item => ({
           name: item.name,
@@ -136,7 +171,6 @@ export default function OrderPage() {
         })),
         grandTotal,
         totalQuantity,
-        paymentMethod,
         orderDate: new Date().toISOString(),
         orderStatus: paymentMethod === "Online" ? "Payment Pending" : "Pending"
       };
@@ -311,6 +345,7 @@ export default function OrderPage() {
               type="text"
               name="name"
               required
+              minLength={2}
               placeholder="Full name"
               className="w-full border border-[#E0D4BB] rounded-xl p-3 text-sm focus:outline-none focus:border-[#C59B4E] bg-[#FAF5ED]"
             />
@@ -327,7 +362,8 @@ export default function OrderPage() {
               type="tel"
               name="phone"
               required
-              placeholder="Phone number"
+              maxLength={15}
+              placeholder="10-digit phone number"
               className="w-full border border-[#E0D4BB] rounded-xl p-3 text-sm focus:outline-none focus:border-[#C59B4E] bg-[#FAF5ED]"
             />
 
@@ -335,12 +371,16 @@ export default function OrderPage() {
               <textarea
                 name="address"
                 required
+                minLength={10}
                 rows={3}
-                placeholder="Delivery address"
+                placeholder="Delivery address (house no, street, city, pincode)"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 className="w-full border border-[#E0D4BB] rounded-xl p-3 text-sm focus:outline-none focus:border-[#C59B4E] bg-[#FAF5ED] resize-none"
               />
+              {validationError && (
+                <p className="mt-2 text-xs text-rose-600 font-semibold">{validationError}</p>
+              )}
               <button
                 type="button"
                 onClick={handleGetLocation}

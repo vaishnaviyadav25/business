@@ -7,14 +7,26 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { Heart, ShieldCheck, RotateCcw, PackageCheck, Truck, Award } from "lucide-react";
 import ReviewModal from "./ReviewModal";
+import { auth } from "@/lib/firebase";
+import { onAuthStateChanged } from "firebase/auth";
+import { isAdminEmail } from "@/utils/admin";
 
 export default function HomePage() {
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    if (!auth) return;
+    const unsub = onAuthStateChanged(auth, (user) => {
+      setIsAdmin(isAdminEmail(user?.email));
+    });
+    return () => unsub();
+  }, []);
   const [reviews, setReviews] = useState<Array<{ text: string; name: string; rating: number; date: string; avatar?: string }>>([]);
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [wishlist, setWishlist] = useState<number[]>([]);
   const [activeHeroIdx, setActiveHeroIdx] = useState(0);
 
-  const heroBouquets = [
+  const defaultHeroBouquets = [
     {
       name: "Pastel Harmony Bouquet",
       image: "/cat_bouquets.jpg",
@@ -40,6 +52,27 @@ export default function HomePage() {
       price: "₹749"
     },
   ];
+
+  const [heroBouquets, setHeroBouquets] = useState(defaultHeroBouquets);
+
+  useEffect(() => {
+    fetch('/api/promotional')
+      .then((res) => res.json())
+      .then((data: Array<{ title?: string; image?: string; badge?: string; subtitle?: string }>) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setHeroBouquets(
+            data.map((p) => ({
+              name: p.title || "Featured Creation",
+              image: p.image || "/cat_bouquets.jpg",
+              tag: p.badge || "Featured ✨",
+              price: p.subtitle || "",
+            }))
+          );
+          setActiveHeroIdx(0);
+        }
+      })
+      .catch((err) => console.error('Failed to fetch promotional products:', err));
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -105,13 +138,67 @@ export default function HomePage() {
     }
   };
 
-  // Categories list
-  const categories = [
+  // Categories list (dynamic from added products, with fallback)
+  const defaultCategories = [
     { title: "Bouquets", image: "/cat_bouquets.jpg", link: "/product?category=bouquets" },
     { title: "Crochet Curtains", image: "/cat_curtains.jpg", link: "/product?category=curtains" },
     { title: "Keychains", image: "/cat_keychains.jpg", link: "/product?category=keychains" },
     { title: "Bags", image: "/cat_bags.jpg", link: "/product?category=bags" },
   ];
+
+  const [categories, setCategories] = useState(defaultCategories);
+  const [hiddenCategories, setHiddenCategories] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("vaishi_hidden_home_categories");
+      if (saved) setHiddenCategories(JSON.parse(saved));
+    } catch {}
+  }, []);
+
+  const hideCategory = (title: string, e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setHiddenCategories((prev) => {
+      const next = [...prev, title];
+      try {
+        localStorage.setItem("vaishi_hidden_home_categories", JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
+
+  const resetHiddenCategories = () => {
+    setHiddenCategories([]);
+    try {
+      localStorage.removeItem("vaishi_hidden_home_categories");
+    } catch {}
+  };
+
+  useEffect(() => {
+    fetch('/api/products')
+      .then((res) => res.json())
+      .then((data: Array<{ category?: string; images?: string[] }>) => {
+        if (Array.isArray(data) && data.length > 0) {
+          const catMap = new Map<string, string>();
+          for (const p of data) {
+            if (p.category && !catMap.has(p.category)) {
+              catMap.set(p.category, p.images?.[0] || "/cat_bouquets.jpg");
+            }
+          }
+          if (catMap.size > 0) {
+            setCategories(
+              Array.from(catMap.entries()).map(([title, image]) => ({
+                title,
+                image,
+                link: `/product?category=${encodeURIComponent(title)}`,
+              }))
+            );
+          }
+        }
+      })
+      .catch((err) => console.error('Failed to fetch categories:', err));
+  }, []);
 
   // Why choose handmade
   const whyHandmadeFeatures = [
@@ -349,14 +436,28 @@ export default function HomePage() {
 
         {/* Categories Circle Grid - 2 cols on mobile, 4 cols on tablet and desktop */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 md:gap-8 max-w-4xl mx-auto">
-          {categories.map((category, idx) => (
+          {categories
+            .filter((category) => !hiddenCategories.includes(category.title))
+            .map((category, idx) => (
             <motion.div
-              key={idx}
+              key={category.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.05 }}
+              className="relative"
             >
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={(e) => hideCategory(category.title, e)}
+                  title={`Remove ${category.title} from homepage`}
+                  aria-label={`Remove ${category.title}`}
+                  className="absolute top-0 right-2 sm:right-3 z-20 w-6 h-6 rounded-full bg-white/90 hover:bg-rose-500 text-gray-500 hover:text-white border border-[#E0D4BB] shadow-xs flex items-center justify-center text-xs font-bold transition-colors"
+                >
+                  ✕
+                </button>
+              )}
               <Link href={category.link} className="group flex flex-col items-center">
                 <div className="relative w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full bg-[#F2E8D8] p-1.5 sm:p-2 border border-[#E0D4BB] shadow-xs group-hover:shadow-md group-hover:border-[#C59B4E] transition-all duration-300 mb-2 sm:mb-3 flex items-center justify-center">
                   <div className="relative w-full h-full rounded-full overflow-hidden">

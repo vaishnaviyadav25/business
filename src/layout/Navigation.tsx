@@ -19,14 +19,26 @@ export const Navigation = () => {
   const [cartCount, setCartCount] = useState(0);
   const pathname = usePathname();
 
-  const collectionsList = [
+  const [collectionsList, setCollectionsList] = useState([
     { name: "All Collections", slug: "all" },
-    { name: "Keychains & Charms", slug: "Keychains & Charms" },
-    { name: "Yarn Flowers & Bouquets", slug: "Yarn Flowers & Bouquets" },
-    { name: "Bags & Pouches", slug: "Bags & Pouches" },
-    { name: "Earbuds & Tech Covers", slug: "Earbuds & Tech Covers" },
-    { name: "Hair Accessories & Jewelry", slug: "Hair Accessories & Jewelry" },
-  ];
+  ]);
+
+  useEffect(() => {
+    fetch('/api/products')
+      .then((res) => res.json())
+      .then((data: { category?: string }[]) => {
+        if (Array.isArray(data)) {
+          const uniqueCats = Array.from(
+            new Set(data.map((p) => p.category).filter((c): c is string => Boolean(c)))
+          );
+          setCollectionsList([
+            { name: "All Collections", slug: "all" },
+            ...uniqueCats.map((cat) => ({ name: cat, slug: cat })),
+          ]);
+        }
+      })
+      .catch((err) => console.error('Failed to load collection categories:', err));
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -97,11 +109,11 @@ export const Navigation = () => {
           <Link
             href="/"
             className="flex items-center gap-1.5 sm:gap-2 group flex-shrink min-w-0"
-            aria-label="Made by Vaishi logo"
+            aria-label="Vaishi Crochets logo"
           >
             <Image
               src="/logo.png"
-              alt="Made by Vaishi logo"
+              alt="Vaishi Crochets logo"
               width={56}
               height={56}
               priority
@@ -110,10 +122,7 @@ export const Navigation = () => {
             />
             <div className="flex flex-col truncate">
               <span className="font-serif text-base sm:text-xl md:text-2xl font-bold text-[#132E27] tracking-tight leading-none truncate">
-                Made by Vaishi<span className="text-[#C59B4E]">.</span>
-              </span>
-              <span className="text-[8px] sm:text-[9px] md:text-[10px] text-[#C59B4E] uppercase tracking-widest font-semibold mt-0.5">
-                Handcrafted
+                Vaishi Crochets<span className="text-[#C59B4E]">.</span>
               </span>
             </div>
           </Link>

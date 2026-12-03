@@ -139,7 +139,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#FAF5ED] text-[#132E27]`}
       >
         <Navigation />
-        <main className="pt-[86px] sm:pt-28 md:pt-32">{children}</main>
+        <main className="pt-[82px] sm:pt-24 md:pt-28 bg-[#FAF5ED]">{children}</main>
         <FloatingWhatsApp />
       </body>
     </html>
