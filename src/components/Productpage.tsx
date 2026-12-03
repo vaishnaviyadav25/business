@@ -317,36 +317,36 @@ export default function Productpage() {
 
   return (
     <div className="min-h-screen bg-[#FAF5ED] text-[#132E27] font-sans pb-20">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-8 md:pt-10 pb-16">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-2 sm:pt-8 md:pt-10 pb-16">
         
         {/* 🌸 HERO HEADER SECTION (Mobile Optimized & Above-the-Fold) */}
         <motion.div
           initial={{ opacity: 0, y: -15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-5 sm:mb-8"
+          className="text-center max-w-3xl mx-auto mb-3 sm:mb-8"
         >
-          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 sm:py-1 rounded-full bg-rose-100/80 text-[#E94D65] text-[10px] sm:text-xs font-semibold mb-2 shadow-xs">
+          <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100/80 text-[#E94D65] text-xs font-semibold mb-2 shadow-xs">
             ✨ Handcrafted with love & care
           </div>
 
-          <h1 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#132E27] leading-snug sm:leading-tight">
+          <h1 className="font-serif text-xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#132E27] leading-snug sm:leading-tight">
             Discover <span className="text-[#E94D65] font-serif italic">Beautiful</span> Creations That Inspire 🌸
           </h1>
 
           {/* Heart Flourish Divider */}
-          <div className="flex items-center justify-center gap-2 text-[#E94D65] my-2 sm:my-3">
-            <span className="h-[1px] w-8 sm:w-12 bg-rose-200"></span>
+          <div className="hidden sm:flex items-center justify-center gap-2 text-[#E94D65] my-3">
+            <span className="h-[1px] w-12 bg-rose-200"></span>
             <span className="text-xs">♡</span>
-            <span className="h-[1px] w-8 sm:w-12 bg-rose-200"></span>
+            <span className="h-[1px] w-12 bg-rose-200"></span>
           </div>
 
-          <p className="text-gray-600 text-xs sm:text-sm leading-relaxed max-w-md mx-auto mb-3">
+          <p className="text-gray-600 text-[11px] sm:text-sm leading-relaxed max-w-md mx-auto mt-1 sm:mt-0 mb-1 sm:mb-3">
             Handcrafted crochet, embroidery, and personalized gifts made to brighten every moment.
           </p>
 
           {/* 3 Feature Pills */}
-          <div className="flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
+          <div className="hidden sm:flex items-center justify-center gap-3 flex-wrap">
             <span className="inline-flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1 rounded-full bg-rose-100/70 border border-rose-200/60 text-[#E94D65] text-[10px] sm:text-xs font-semibold shadow-xs">
               💖 100% Handmade
             </span>
@@ -361,7 +361,7 @@ export default function Productpage() {
 
         {/* ADMIN ACTION BAR */}
         {isAdminUser(currentUser) && (
-          <div className="text-center mb-6">
+          <div className="text-center mb-3 sm:mb-6">
             <button
               onClick={() => setShowAddForm(true)}
               className="bg-[#16342E] hover:bg-[#102722] text-white px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all duration-300 font-semibold text-xs sm:text-sm"
@@ -370,35 +370,6 @@ export default function Productpage() {
             </button>
           </div>
         )}
-
-        {/* CATEGORY SELECTOR - HORIZONTAL SWIPE ON MOBILE */}
-        <div className="bg-white/80 backdrop-blur-md rounded-2xl sm:rounded-3xl p-1.5 sm:p-2.5 border border-[#E8DFC8]/80 shadow-sm max-w-5xl mx-auto mb-6 sm:mb-10 sticky top-[58px] sm:top-20 z-20">
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar scroll-smooth px-1 sm:justify-center py-0.5">
-            <button
-              onClick={() => setSelectedCategory("All")}
-              className={`whitespace-nowrap px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all flex-shrink-0 ${
-                selectedCategory === "All"
-                  ? "bg-[#E94D65] text-white shadow-md shadow-rose-500/20"
-                  : "bg-white text-gray-700 hover:bg-rose-50 border border-rose-100/80"
-              }`}
-            >
-              🌸 All Products
-            </button>
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`whitespace-nowrap px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all flex-shrink-0 ${
-                  selectedCategory === cat
-                    ? "bg-[#E94D65] text-white shadow-md shadow-rose-500/20"
-                    : "bg-white text-gray-700 hover:bg-rose-50 border border-rose-100/80"
-                }`}
-              >
-                {categoryIcons[cat] || "📦"} {cat}
-              </button>
-            ))}
-          </div>
-        </div>
 
         {/* 🛍️ PRODUCT CATEGORY SECTIONS */}
         {categories
@@ -417,8 +388,8 @@ export default function Productpage() {
                 <h2 className="font-serif text-lg sm:text-2xl font-bold text-[#132E27] flex items-center gap-2">
                   <span>{categoryIcons[cat] || "📦"}</span> {cat} Collection
                 </h2>
-                <span className="text-[10px] sm:text-xs text-rose-700 bg-rose-50 border border-rose-200/60 px-2.5 py-0.5 rounded-full font-medium">
-                  {products.filter((p) => p.category === cat).length} items
+                <span className="text-[10px] sm:text-xs text-rose-700 bg-rose-50 border border-rose-200/60 px-2.5 py-0.5 rounded-full font-medium whitespace-nowrap flex-shrink-0">
+                  {products.filter((p) => p.category === cat).length} {products.filter((p) => p.category === cat).length === 1 ? "item" : "items"}
                 </span>
               </div>
 
