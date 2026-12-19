@@ -268,7 +268,7 @@ export default function Productpage() {
   const setAsCategoryCover = async (product: Product, e: React.MouseEvent) => {
     e.stopPropagation();
     try {
-      const res = await axios.get('/api/home-settings');
+      const res = await axios.get<{ categoryCovers?: Record<string, string> }>('/api/home-settings');
       const currentCovers = res.data?.categoryCovers || {};
       const nextCovers = { ...currentCovers, [product.category]: product.images[0] };
       await axios.post('/api/home-settings', { categoryCovers: nextCovers });
